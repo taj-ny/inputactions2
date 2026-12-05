@@ -87,7 +87,7 @@ QFuture<void> ConfigLoader::doLoad()
             executor.setupPluginPhase<Plugin, &Plugin::inputActionsInit, PluginInitEvent>([&config](auto &plugin, auto &instance) {
                 return std::make_unique<PluginInitEvent>(config.inputBackend());
             });
-            executor.setupScriptPhase("inputActionsInit");
+            executor.setupScriptPhase();
 
             return executor.execute();
         })
