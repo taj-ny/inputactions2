@@ -57,7 +57,6 @@ target_sources(InputActions
         src/scripts/modules/inputactions/input/JsInputEventHandler.cpp
         src/scripts/modules/inputactions/InputActionsModule.cpp
         src/scripts/modules/linux-input-event-codes/LinuxInputEventCodesModule.cpp
-        src/scripts/ScriptInitEvent.cpp
         src/InputActionsHost.cpp
         src/PointF.cpp
     PUBLIC

@@ -1,6 +1,5 @@
 #include "ConfigLoader.h"
 #include "Config.h"
-#include "scripts/ScriptInitEvent.h"
 #include <QDBusMessage>
 #include <QDir>
 #include <QFileInfo>
@@ -88,9 +87,7 @@ QFuture<void> ConfigLoader::doLoad()
             executor.setupPluginPhase<Plugin, &Plugin::inputActionsInit, PluginInitEvent>([&config](auto &plugin, auto &instance) {
                 return std::make_unique<PluginInitEvent>(config.inputBackend());
             });
-            executor.setupScriptPhase<ScriptInitEvent>("inputActionsInit", [&config](auto &script) {
-                return std::make_unique<ScriptInitEvent>(std::make_unique<PluginInitEvent>(config.inputBackend()), config.jsEngine());
-            });
+            executor.setupScriptPhase("inputActionsInit");
 
             return executor.execute();
         })
