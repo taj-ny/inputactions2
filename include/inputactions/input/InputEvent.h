@@ -1,7 +1,8 @@
 #pragma once
 
-#include <inputactions/PointF.h>
+#include <cstdint>
 #include <inputactions/inputactions_export.h>
+#include <memory>
 
 namespace InputActions
 {

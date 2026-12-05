@@ -58,7 +58,6 @@ target_sources(InputActions
         src/scripts/modules/inputactions/InputActionsModule.cpp
         src/scripts/modules/linux-input-event-codes/LinuxInputEventCodesModule.cpp
         src/InputActionsHost.cpp
-        src/PointF.cpp
     PUBLIC
         FILE_SET public_headers
         TYPE HEADERS
@@ -72,7 +71,6 @@ target_sources(InputActions
             include/inputactions/plugins/Plugin.h
             include/inputactions/plugins/PluginInitEvent.h
             include/inputactions/InputActionsHost.h
-            include/inputactions/PointF.h
 )
 target_include_directories(InputActions
     PRIVATE
