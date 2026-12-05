@@ -11,6 +11,7 @@
 #include <inputactions/input/InputBackend.h>
 #include <inputactions/plugins/Plugin.h>
 #include <inputactions/plugins/PluginInitEvent.h>
+#include <inputactions/plugins/PluginPostInitEvent.h>
 
 namespace InputActions
 {
@@ -104,14 +105,26 @@ QFuture<void> ConfigLoader::doLoad()
             return QtFuture::makeReadyVoidFuture();
         })
         .unwrap()
-        .then([this, &config]() {
+        .then([this, &extensionManager, &config]() {
             m_currentConfig = &config;
             config.inputBackend().initialize();
-            // config activation phase
+
+            Andromeda::ExtensionLifecyclePhaseExecutor executor("inputActionsPostInit", extensionManager, config.jsEngine());
+
+            executor.setupPluginPhase<Plugin, &Plugin::inputActionsPostInit, PluginPostInitEvent>([](auto &plugin, auto &instance) {
+                return std::make_unique<PluginPostInitEvent>();
+            });
+            executor.setupScriptPhase();
+
+            return executor.execute();
         })
-        .onFailed([&config, promise](const Andromeda::ExtensionLifecyclePhaseException &e) {
+        .unwrap()
+        .onFailed([this, &config, promise](const Andromeda::ExtensionLifecyclePhaseException &e) {
             qWarning() << e.what();
             config.destroyAndDeleteLater();
+            if (&config == m_currentConfig) {
+                m_currentConfig = {};
+            }
             promise->finish();
         });
     return promise->future();
