@@ -1,0 +1,146 @@
+cmake_minimum_required(VERSION 3.23)
+
+project(inputactions VERSION 1.0.0)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS ON)
+
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose Release or Debug" FORCE)
+endif()
+set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O2 -DQT_NO_DEBUG_OUTPUT")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Bsymbolic-functions -Wall -Wextra -Wpedantic -Wno-unused-parameter -Wno-missing-field-initializers -Wno-switch -Wl,--no-undefined")
+
+find_package(ECM REQUIRED NO_MODULE)
+set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${ECM_MODULE_PATH} ${ECM_KDE_MODULE_DIR})
+
+include(KDEInstallDirs)
+include(KDECMakeSettings)
+
+find_package(Qt6 CONFIG REQUIRED COMPONENTS
+    Core
+    DBus
+    Qml
+)
+if(NOT TARGET Andromeda)
+    find_package(Andromeda CONFIG REQUIRED)
+endif()
+
+# The following is AI-generated with minor changes
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+include(GenerateExportHeader)
+
+option(BUILD_SHARED_LIBS "Build as a shared library" ON)
+
+set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
+set(CMAKE_INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}")
+
+add_library(InputActions)
+target_sources(InputActions
+    PRIVATE
+        src/config/Config.cpp
+        src/config/ConfigLoader.cpp
+        src/input/InputBackend.cpp
+        src/input/InputDevice.cpp
+        src/input/InputEvent.cpp
+        src/input/InputEventContext.cpp
+        src/input/SyntheticInputEventEmitter.cpp
+        src/plugins/PluginInitEvent.cpp
+        src/runtime-plugin/RuntimePlugin.cpp
+        src/scripts/modules/inputactions/input/JsInputBackend.cpp
+        src/scripts/modules/inputactions/input/JsInputDevice.cpp
+        src/scripts/modules/inputactions/input/JsInputEvent.cpp
+        src/scripts/modules/inputactions/input/JsInputEventContext.cpp
+        src/scripts/modules/inputactions/input/JsInputEventHandler.cpp
+        src/scripts/modules/inputactions/InputActionsModule.cpp
+        src/scripts/modules/linux-input-event-codes/LinuxInputEventCodesModule.cpp
+        src/scripts/ScriptInitEvent.cpp
+        src/InputActionsHost.cpp
+        src/PointF.cpp
+    PUBLIC
+        FILE_SET public_headers
+        TYPE HEADERS
+        BASE_DIRS include
+        FILES
+            include/inputactions/input/InputBackend.h
+            include/inputactions/input/InputDevice.h
+            include/inputactions/input/InputEvent.h
+            include/inputactions/input/InputEventContext.h
+            include/inputactions/input/InputEventHandler.h
+            include/inputactions/plugins/Plugin.h
+            include/inputactions/plugins/PluginInitEvent.h
+            include/inputactions/InputActionsHost.h
+            include/inputactions/PointF.h
+)
+target_include_directories(InputActions
+    PRIVATE
+        src
+)
+target_link_libraries(InputActions
+    PUBLIC
+        Qt6::Core
+    PRIVATE
+        Andromeda
+        Qt6::DBus
+        Qt6::Qml
+)
+
+generate_export_header(InputActions
+    BASE_NAME INPUTACTIONS
+    EXPORT_FILE_NAME ${CMAKE_CURRENT_BINARY_DIR}/include/inputactions/inputactions_export.h
+)
+target_sources(InputActions
+    PUBLIC
+        FILE_SET generated_headers
+        TYPE HEADERS
+        BASE_DIRS ${CMAKE_CURRENT_BINARY_DIR}/include
+        FILES ${CMAKE_CURRENT_BINARY_DIR}/include/inputactions/inputactions_export.h
+)
+
+set_target_properties(InputActions PROPERTIES
+    VERSION   ${PROJECT_VERSION}            # libInputActionsCore.so.1.0.0
+    SOVERSION ${PROJECT_VERSION_MAJOR}      # libInputActionsCore.so.1
+    EXPORT_NAME Runtime
+)
+
+install(TARGETS InputActions
+    EXPORT InputActionsTargets
+    LIBRARY  DESTINATION ${CMAKE_INSTALL_LIBDIR}
+             COMPONENT Runtime NAMELINK_COMPONENT Development
+    ARCHIVE  DESTINATION ${CMAKE_INSTALL_LIBDIR}   COMPONENT Development
+    RUNTIME  DESTINATION ${CMAKE_INSTALL_BINDIR}   COMPONENT Runtime
+    FILE_SET public_headers    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} COMPONENT Development
+    FILE_SET generated_headers DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} COMPONENT Development
+)
+
+export(EXPORT InputActionsTargets
+    FILE ${CMAKE_CURRENT_BINARY_DIR}/InputActionsTargets.cmake
+    NAMESPACE InputActions::)
+
+install(EXPORT InputActionsTargets
+    FILE InputActionsTargets.cmake
+    NAMESPACE InputActions::
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/InputActions
+    COMPONENT Development
+)
+
+configure_package_config_file(
+    cmake/InputActionsConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/InputActionsConfig.cmake
+    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/InputActions
+)
+write_basic_package_version_file(
+    ${CMAKE_CURRENT_BINARY_DIR}/InputActionsConfigVersion.cmake
+    VERSION ${PROJECT_VERSION}
+    COMPATIBILITY SameMajorVersion
+)
+
+install(FILES
+    ${CMAKE_CURRENT_BINARY_DIR}/InputActionsConfig.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/InputActionsConfigVersion.cmake
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/InputActions
+    COMPONENT Development
+)
