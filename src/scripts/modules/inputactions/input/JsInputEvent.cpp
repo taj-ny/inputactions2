@@ -88,8 +88,8 @@ JsPointerMotionEvent::JsPointerMotionEvent(JsInputDevice *sender)
 
 JsPointerMotionEvent::JsPointerMotionEvent(PointerMotionEvent parent)
     : m_parent(std::move(parent))
-    , m_delta(JsPoint::wrap(parent.delta()))
-    , m_deltaUnaccelerated(JsPoint::wrap(parent.deltaUnaccelerated()))
+    , m_delta(JsPoint::wrap(parent.deltaRef()))
+    , m_deltaUnaccelerated(JsPoint::wrap(parent.deltaUnacceleratedRef()))
 {
 }
 
@@ -98,7 +98,7 @@ JsPoint JsPointerMotionEvent::delta() const
     return m_delta;
 }
 
-void JsPointerMotionEvent::setDelta(const JsPoint &value)
+void JsPointerMotionEvent::setDelta(JsPoint value)
 {
     m_delta.setX(value.x());
     m_delta.setY(value.y());
@@ -109,7 +109,7 @@ JsPoint JsPointerMotionEvent::deltaUnaccelerated() const
     return m_deltaUnaccelerated;
 }
 
-void JsPointerMotionEvent::setDeltaUnaccelerated(const JsPoint &value)
+void JsPointerMotionEvent::setDeltaUnaccelerated(JsPoint value)
 {
     m_deltaUnaccelerated.setX(value.x());
     m_deltaUnaccelerated.setY(value.y());

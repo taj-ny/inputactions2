@@ -6,7 +6,7 @@ namespace InputActions
 {
 
 InputActionsHost::InputActionsHost(InputBackendFactory inputBackendFactory)
-    : m_inputBackendFactory(std::move(inputBackendFactory))
+    : m_inputBackendFactory(inputBackendFactory)
 {
     s_instance = this;
     ConfigLoader::instance().load();

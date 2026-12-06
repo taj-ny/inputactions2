@@ -23,7 +23,7 @@ class INPUTACTIONS_EXPORT JsInputEventHandler : public InputEventHandler
 public:
     JsInputEventHandler(QJSValue object, Andromeda::Engine &engine);
 
-    const QJSValue &object() const { return m_object; }
+    QJSValue object() const { return m_object; }
 
     void initialize();
 

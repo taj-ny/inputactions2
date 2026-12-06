@@ -15,7 +15,7 @@ class INPUTACTIONS_EXPORT InputEvent
 public:
     virtual ~InputEvent() = default;
 
-    const std::shared_ptr<InputDevice> &sender() const { return m_sender; }
+    std::shared_ptr<InputDevice> sender() const { return m_sender; }
     void setSender(std::shared_ptr<InputDevice> value) { m_sender = std::move(value); }
 
 protected:
@@ -62,13 +62,13 @@ class INPUTACTIONS_EXPORT PointerMotionEvent : public InputEvent
 public:
     PointerMotionEvent(std::shared_ptr<InputDevice> sender);
 
-    QPointF &delta() { return m_delta; }
-    const QPointF &delta() const { return m_delta; }
-    void setDelta(QPointF value) { m_delta = std::move(value); }
+    QPointF delta() const { return m_delta; }
+    QPointF &deltaRef() { return m_delta; }
+    void setDelta(QPointF value) { m_delta = value; }
 
-    QPointF &deltaUnaccelerated() { return m_deltaUnaccelerated; }
-    const QPointF &deltaUnaccelerated() const { return m_deltaUnaccelerated; }
-    void setDeltaUnaccelerated(QPointF value) { m_deltaUnaccelerated = std::move(value); }
+    QPointF deltaUnaccelerated() const { return m_deltaUnaccelerated; }
+    QPointF &deltaUnacceleratedRef() { return m_deltaUnaccelerated; }
+    void setDeltaUnaccelerated(QPointF value) { m_deltaUnaccelerated = value; }
 
 private:
     QPointF m_delta;

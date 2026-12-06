@@ -19,8 +19,8 @@ Config::Config()
     m_extensionManager->addBuiltinExtension(RuntimePlugin::metadata(), std::make_unique<RuntimePlugin>(*m_inputBackend));
 
     Andromeda::ExtensionMetadata inputActionsExtension("org.inputactions");
-    inputActionsExtension.dependencies().emplace_back(RuntimePlugin::metadata().id());
-    inputActionsExtension.dependencies().emplace_back("org.inputactions.user-config", true);
+    inputActionsExtension.dependenciesRef().emplace_back(RuntimePlugin::metadata().id());
+    inputActionsExtension.dependenciesRef().emplace_back("org.inputactions.user-config", true);
     m_extensionManager->addBuiltinExtension(inputActionsExtension);
     m_extensionManager->addDependency(inputActionsExtension.id());
 }

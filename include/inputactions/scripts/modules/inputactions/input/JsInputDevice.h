@@ -17,9 +17,9 @@ class INPUTACTIONS_EXPORT JsInputDevice : public QObject
 public:
     JsInputDevice(std::shared_ptr<InputDevice> parent);
 
-    const QString &name() const;
+    QString name() const;
 
-    const std::shared_ptr<InputDevice> &parent() const { return m_parent; }
+    std::shared_ptr<InputDevice> parent() const { return m_parent; }
 
 private:
     std::shared_ptr<InputDevice> m_parent;

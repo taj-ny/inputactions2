@@ -15,7 +15,7 @@ public:
     InputDevice(QString name);
     virtual ~InputDevice();
 
-    const QString &name() const { return m_name; }
+    QString name() const { return m_name; }
 
 private:
     QString m_name;

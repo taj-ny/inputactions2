@@ -119,6 +119,9 @@ QFuture<void> ConfigLoader::doLoad()
             return executor.execute();
         })
         .unwrap()
+        .then([promise]() {
+            promise->finish();
+        })
         .onFailed([this, &config, promise](const Andromeda::ExtensionLifecyclePhaseException &e) {
             qWarning() << e.what();
             config.destroyAndDeleteLater();

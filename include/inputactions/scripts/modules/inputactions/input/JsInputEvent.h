@@ -97,10 +97,10 @@ public:
     JsPointerMotionEvent(PointerMotionEvent parent);
 
     JsPoint delta() const;
-    void setDelta(const JsPoint &value);
+    void setDelta(JsPoint value);
 
     JsPoint deltaUnaccelerated() const;
-    void setDeltaUnaccelerated(const JsPoint &value);
+    void setDeltaUnaccelerated(JsPoint value);
 
     InputEvent &parent() override { return m_parent; }
     const InputEvent &parent() const override { return m_parent; }
