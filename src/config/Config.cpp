@@ -4,19 +4,19 @@
 #include <andromeda/Engine.h>
 #include <andromeda/extensions/ExtensionManager.h>
 #include <andromeda/extensions/ExtensionMetadata.h>
-#include <inputactions/input/InputBackend.h>
+#include <inputactions/input/Input.h>
 
 namespace InputActions
 {
 
 Config::Config()
-    : m_inputBackend(InputActionsHost::instance().createInputBackend())
+    : m_input(InputActionsHost::instance().createInput())
     , m_jsEngine(std::make_unique<Andromeda::Engine>())
     , m_extensionManager(std::make_unique<Andromeda::ExtensionManager>(*m_jsEngine))
 {
     m_jsEngine->qtEngine().installExtensions(QJSEngine::ConsoleExtension);
 
-    m_extensionManager->addBuiltinExtension(RuntimePlugin::metadata(), std::make_unique<RuntimePlugin>(*m_inputBackend));
+    m_extensionManager->addBuiltinExtension(RuntimePlugin::metadata(), std::make_unique<RuntimePlugin>(*m_input));
 
     Andromeda::ExtensionMetadata inputActionsExtension("org.inputactions");
     inputActionsExtension.dependenciesRef().emplace_back(RuntimePlugin::metadata().id());
@@ -34,9 +34,9 @@ QFuture<void> Config::destroyAndDeleteLater()
     });
 }
 
-InputBackend &Config::inputBackend() const
+Input &Config::input() const
 {
-    return *m_inputBackend;
+    return *m_input;
 }
 
 Andromeda::Engine &Config::jsEngine() const

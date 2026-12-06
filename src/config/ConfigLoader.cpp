@@ -8,7 +8,7 @@
 #include <andromeda/extensions/ExtensionLifecyclePhaseExecutor.h>
 #include <andromeda/extensions/ExtensionManager.h>
 #include <andromeda/promises/Promises.h>
-#include <inputactions/input/InputBackend.h>
+#include <inputactions/input/Input.h>
 #include <inputactions/plugins/Plugin.h>
 #include <inputactions/plugins/PluginInitEvent.h>
 #include <inputactions/plugins/PluginPostInitEvent.h>
@@ -86,7 +86,7 @@ QFuture<void> ConfigLoader::doLoad()
             Andromeda::ExtensionLifecyclePhaseExecutor executor("inputActionsInit", extensionManager, config.jsEngine());
 
             executor.setupPluginPhase<Plugin, &Plugin::inputActionsInit, PluginInitEvent>([&config](auto &plugin, auto &instance) {
-                return std::make_unique<PluginInitEvent>(config.inputBackend());
+                return std::make_unique<PluginInitEvent>(config.input());
             });
             executor.setupScriptPhase();
 
@@ -107,7 +107,7 @@ QFuture<void> ConfigLoader::doLoad()
         .unwrap()
         .then([this, &extensionManager, &config]() {
             m_currentConfig = &config;
-            config.inputBackend().initialize();
+            config.input().initialize();
 
             Andromeda::ExtensionLifecyclePhaseExecutor executor("inputActionsPostInit", extensionManager, config.jsEngine());
 

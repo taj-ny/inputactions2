@@ -5,17 +5,17 @@
 namespace InputActions
 {
 
-class InputBackend;
+class Input;
 
 class SyntheticInputEventEmitter : public InputEventHandler
 {
 public:
-    SyntheticInputEventEmitter(InputBackend &inputBackend);
+    SyntheticInputEventEmitter(Input &input);
 
     void event(const InputEvent &event, InputEventContext &context) override;
 
 private:
-    InputBackend &m_inputBackend;
+    Input &m_input;
 };
 
 }

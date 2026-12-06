@@ -1,12 +1,12 @@
 #include "config/ConfigLoader.h"
 #include <inputactions/InputActionsHost.h>
-#include <inputactions/input/InputBackend.h>
+#include <inputactions/input/Input.h>
 
 namespace InputActions
 {
 
-InputActionsHost::InputActionsHost(InputBackendFactory inputBackendFactory)
-    : m_inputBackendFactory(inputBackendFactory)
+InputActionsHost::InputActionsHost(InputFactory inputFactory)
+    : m_inputFactory(inputFactory)
 {
     s_instance = this;
     ConfigLoader::instance().load();
@@ -17,9 +17,9 @@ InputActionsHost::~InputActionsHost()
     ConfigLoader::destroyInstance();
 }
 
-std::unique_ptr<InputBackend> InputActionsHost::createInputBackend()
+std::unique_ptr<Input> InputActionsHost::createInput()
 {
-    return m_inputBackendFactory();
+    return m_inputFactory();
 }
 
 }

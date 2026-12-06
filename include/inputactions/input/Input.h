@@ -16,13 +16,13 @@ class SyntheticInputEventEmitter;
 
 struct InstalledInputEventHandler;
 
-class INPUTACTIONS_EXPORT InputBackend : public QObject
+class INPUTACTIONS_EXPORT Input : public QObject
 {
     Q_OBJECT
 
 public:
-    InputBackend();
-    ~InputBackend() override;
+    Input();
+    ~Input() override;
 
     void installInputEventHandler(InputEventHandler &handler, uint32_t position);
     void uninstallInputEventHandler(InputEventHandler &handler);

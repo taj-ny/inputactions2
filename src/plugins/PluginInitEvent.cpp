@@ -3,8 +3,8 @@
 namespace InputActions
 {
 
-PluginInitEvent::PluginInitEvent(InputBackend &inputBackend)
-    : m_inputBackend(inputBackend)
+PluginInitEvent::PluginInitEvent(Input &input)
+    : m_input(input)
 {
 }
 

@@ -43,14 +43,14 @@ target_sources(InputActions
     PRIVATE
         src/config/Config.cpp
         src/config/ConfigLoader.cpp
-        src/input/InputBackend.cpp
+        src/input/Input.cpp
         src/input/InputDevice.cpp
         src/input/InputEvent.cpp
         src/input/InputEventContext.cpp
         src/input/SyntheticInputEventEmitter.cpp
         src/plugins/PluginInitEvent.cpp
         src/runtime-plugin/RuntimePlugin.cpp
-        src/scripts/modules/inputactions/input/JsInputBackend.cpp
+        src/scripts/modules/inputactions/input/JsInput.cpp
         src/scripts/modules/inputactions/input/JsInputDevice.cpp
         src/scripts/modules/inputactions/input/JsInputEvent.cpp
         src/scripts/modules/inputactions/input/JsInputEventContext.cpp
@@ -64,14 +64,14 @@ target_sources(InputActions
         TYPE HEADERS
         BASE_DIRS include
         FILES
-            include/inputactions/input/InputBackend.h
+            include/inputactions/input/Input.h
             include/inputactions/input/InputDevice.h
             include/inputactions/input/InputEvent.h
             include/inputactions/input/InputEventContext.h
             include/inputactions/input/InputEventHandler.h
             include/inputactions/plugins/Plugin.h
             include/inputactions/plugins/PluginInitEvent.h
-            include/inputactions/scripts/modules/inputactions/input/JsInputBackend.h
+            include/inputactions/scripts/modules/inputactions/input/JsInput.h
             include/inputactions/scripts/modules/inputactions/input/JsInputDevice.h
             include/inputactions/scripts/modules/inputactions/input/JsInputEvent.h
             include/inputactions/scripts/modules/inputactions/input/JsInputEventContext.h

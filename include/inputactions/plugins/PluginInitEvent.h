@@ -6,19 +6,19 @@
 namespace InputActions
 {
 
-class InputBackend;
+class Input;
 
 class INPUTACTIONS_EXPORT PluginInitEvent
 {
 public:
-    PluginInitEvent(InputBackend &inputBackend);
+    PluginInitEvent(Input &input);
 
-    InputBackend &inputBackend() { return m_inputBackend; }
+    Input &input() { return m_input; }
 
 private:
     Q_DISABLE_COPY_MOVE(PluginInitEvent)
 
-    InputBackend &m_inputBackend;
+    Input &m_input;
 };
 
 }

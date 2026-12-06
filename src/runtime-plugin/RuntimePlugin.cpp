@@ -8,14 +8,14 @@
 namespace InputActions
 {
 
-RuntimePlugin::RuntimePlugin(InputBackend &inputBackend)
-    : m_inputBackend(inputBackend)
+RuntimePlugin::RuntimePlugin(Input &input)
+    : m_input(input)
 {
 }
 
 QFuture<void> RuntimePlugin::runtimeInit(Andromeda::RuntimePluginInitEvent &event)
 {
-    event.builtinModulesRef().push_back(std::make_unique<InputActionsModule>(m_inputBackend, event.engine()));
+    event.builtinModulesRef().push_back(std::make_unique<InputActionsModule>(m_input, event.engine()));
     event.builtinModulesRef().push_back(std::make_unique<LinuxInputEventCodesModule>());
     return QtFuture::makeReadyVoidFuture();
 }

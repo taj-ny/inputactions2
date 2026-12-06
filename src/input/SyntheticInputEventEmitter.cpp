@@ -1,19 +1,19 @@
 #include "SyntheticInputEventEmitter.h"
-#include <inputactions/input/InputBackend.h>
+#include <inputactions/input/Input.h>
 #include <inputactions/input/InputEventContext.h>
 
 namespace InputActions
 {
 
-SyntheticInputEventEmitter::SyntheticInputEventEmitter(InputBackend &inputBackend)
-    : m_inputBackend(inputBackend)
+SyntheticInputEventEmitter::SyntheticInputEventEmitter(Input &input)
+    : m_input(input)
 {
 }
 
 void SyntheticInputEventEmitter::event(const InputEvent &event, InputEventContext &context)
 {
     if (context.synthetic()) {
-        m_inputBackend.emitSyntheticEvent(event);
+        m_input.emitSyntheticEvent(event);
     }
 }
 

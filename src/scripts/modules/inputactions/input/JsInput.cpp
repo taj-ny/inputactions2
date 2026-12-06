@@ -1,20 +1,20 @@
-#include <inputactions/input/InputBackend.h>
-#include <inputactions/scripts/modules/inputactions/input/JsInputBackend.h>
+#include <inputactions/input/Input.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInput.h>
 #include <inputactions/scripts/modules/inputactions/input/JsInputEvent.h>
 #include <inputactions/scripts/modules/inputactions/input/JsInputEventHandler.h>
 
 namespace InputActions
 {
 
-JsInputBackend::JsInputBackend(InputBackend &parent, Andromeda::Engine &engine)
+JsInput::JsInput(Input &parent, Andromeda::Engine &engine)
     : m_parent(parent)
     , m_engine(engine)
 {
 }
 
-JsInputBackend::~JsInputBackend() = default;
+JsInput::~JsInput() = default;
 
-void JsInputBackend::installInputEventHandler(const QJSValue &handler, uint32_t position)
+void JsInput::installInputEventHandler(const QJSValue &handler, uint32_t position)
 {
     auto eventHandler = std::make_unique<JsInputEventHandler>(handler, m_engine);
     eventHandler->initialize();
@@ -22,7 +22,7 @@ void JsInputBackend::installInputEventHandler(const QJSValue &handler, uint32_t 
     m_eventHandlers.push_back(std::move(eventHandler));
 }
 
-void JsInputBackend::uninstallInputEventHandler(const QJSValue &handler)
+void JsInput::uninstallInputEventHandler(const QJSValue &handler)
 {
     std::erase_if(m_eventHandlers, [this, handler](const auto &eventHandler) {
         if (eventHandler->object().strictlyEquals(handler)) {
@@ -33,7 +33,7 @@ void JsInputBackend::uninstallInputEventHandler(const QJSValue &handler)
     });
 }
 
-void JsInputBackend::processEvent(QJSValue event, QJSValue startObject, bool skipOne)
+void JsInput::processEvent(QJSValue event, QJSValue startObject, bool skipOne)
 {
     InputEventHandler *start{};
     if (!startObject.isUndefined()) {

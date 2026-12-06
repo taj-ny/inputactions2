@@ -7,12 +7,12 @@
 namespace InputActions
 {
 
-InputActionsModule::InputActionsModule(InputBackend &inputBackend, Andromeda::Engine &engine)
+InputActionsModule::InputActionsModule(Input &input, Andromeda::Engine &engine)
     : Andromeda::QObjectBuiltinModule("inputactions")
-    , m_inputBackend(inputBackend, engine)
+    , m_input(input, engine)
     , m_engine(engine)
 {
-    QJSEngine::setObjectOwnership(&m_inputBackend, QJSEngine::CppOwnership);
+    QJSEngine::setObjectOwnership(&m_input, QJSEngine::CppOwnership);
 }
 
 void InputActionsModule::initialize(QJSValue &self)

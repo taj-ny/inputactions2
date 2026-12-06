@@ -1,29 +1,29 @@
 #pragma once
 
 #include <andromeda/modules/QObjectBuiltinModule.h>
-#include <inputactions/scripts/modules/inputactions/input/JsInputBackend.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInput.h>
 
 namespace InputActions
 {
 
 class ConfigWatcher;
-class InputBackend;
+class Input;
 
 class InputActionsModule : public Andromeda::QObjectBuiltinModule
 {
     Q_OBJECT
 
-    Q_PROPERTY(JsInputBackend *inputBackend READ inputBackend)
+    Q_PROPERTY(JsInput *input READ input)
 
 public:
-    InputActionsModule(InputBackend &inputBackend, Andromeda::Engine &engine);
+    InputActionsModule(Input &input, Andromeda::Engine &engine);
 
-    JsInputBackend *inputBackend() { return &m_inputBackend; }
+    JsInput *input() { return &m_input; }
 
     void initialize(QJSValue &self) override;
 
 private:
-    JsInputBackend m_inputBackend;
+    JsInput m_input;
     Andromeda::Engine &m_engine;
 };
 

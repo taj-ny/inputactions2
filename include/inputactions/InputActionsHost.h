@@ -7,22 +7,22 @@ namespace InputActions
 {
 
 class Config;
-class InputBackend;
+class Input;
 
 class INPUTACTIONS_EXPORT InputActionsHost
 {
-    using InputBackendFactory = std::function<std::unique_ptr<InputBackend>()>;
+    using InputFactory = std::function<std::unique_ptr<Input>()>;
 
 public:
-    InputActionsHost(InputBackendFactory inputBackendFactory);
+    InputActionsHost(InputFactory inputFactory);
     ~InputActionsHost();
 
     static InputActionsHost &instance() { return *s_instance; }
 
-    std::unique_ptr<InputBackend> createInputBackend();
+    std::unique_ptr<Input> createInput();
 
 private:
-    InputBackendFactory m_inputBackendFactory;
+    InputFactory m_inputFactory;
 
     inline static InputActionsHost *s_instance;
 };

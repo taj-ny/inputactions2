@@ -11,7 +11,7 @@ class ExtensionMetadata;
 namespace InputActions
 {
 
-class InputBackend;
+class Input;
 
 class RuntimePlugin
     : public QObject
@@ -20,14 +20,14 @@ class RuntimePlugin
     Q_OBJECT
 
 public:
-    RuntimePlugin(InputBackend &inputBackend);
+    RuntimePlugin(Input &input);
 
     QFuture<void> runtimeInit(Andromeda::RuntimePluginInitEvent &event) override;
 
     static Andromeda::ExtensionMetadata metadata();
 
 private:
-    InputBackend &m_inputBackend;
+    Input &m_input;
 };
 
 }

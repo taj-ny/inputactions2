@@ -1,6 +1,6 @@
 #include "input/SyntheticInputEventEmitter.h"
 #include <QObject>
-#include <inputactions/input/InputBackend.h>
+#include <inputactions/input/Input.h>
 #include <inputactions/input/InputEvent.h>
 #include <inputactions/input/InputEventContext.h>
 #include <inputactions/input/InputEventHandler.h>
@@ -14,15 +14,15 @@ struct InstalledInputEventHandler
     uint32_t position;
 };
 
-InputBackend::InputBackend()
+Input::Input()
     : m_syntheticInputEventEmitter(std::make_unique<SyntheticInputEventEmitter>(*this))
 {
     installInputEventHandler(*m_syntheticInputEventEmitter, UINT32_MAX);
 }
 
-InputBackend::~InputBackend() = default;
+Input::~Input() = default;
 
-void InputBackend::installInputEventHandler(InputEventHandler &handler, uint32_t position)
+void Input::installInputEventHandler(InputEventHandler &handler, uint32_t position)
 {
     auto it = std::upper_bound(m_eventHandlerChain.begin(), m_eventHandlerChain.end(), position, [](uint32_t position, const auto &handler) {
         return handler->position < position;
@@ -31,46 +31,46 @@ void InputBackend::installInputEventHandler(InputEventHandler &handler, uint32_t
     m_eventHandlerChain.insert(it, std::make_unique<InstalledInputEventHandler>(InstalledInputEventHandler{.handler = handler, .position = position}));
 }
 
-void InputBackend::uninstallInputEventHandler(InputEventHandler &handler)
+void Input::uninstallInputEventHandler(InputEventHandler &handler)
 {
     std::erase_if(m_eventHandlerChain, [handler](const auto &installedHandler) {
         return &installedHandler->handler == &handler;
     });
 }
 
-std::vector<InputDevice *> InputBackend::devices()
+std::vector<InputDevice *> Input::devices()
 {
     return m_devices;
 }
 
-void InputBackend::initialize()
+void Input::initialize()
 {
     doInitialize();
     m_initialized = true;
 }
 
-void InputBackend::reset()
+void Input::reset()
 {
     m_initialized = false;
     m_eventHandlerChain.clear();
 }
 
-void InputBackend::addDevice(InputDevice *device)
+void Input::addDevice(InputDevice *device)
 {
     m_devices.push_back(device);
 }
 
-void InputBackend::removeDevice(const InputDevice *device)
+void Input::removeDevice(const InputDevice *device)
 {
     std::erase(m_devices, device);
 }
 
-void InputBackend::processEvent(const InputEvent &event, InputEventHandler *start, bool skipOne)
+void Input::processEvent(const InputEvent &event, InputEventHandler *start, bool skipOne)
 {
     processEventInternal(event, true, start, skipOne);
 }
 
-bool InputBackend::processEventInternal(const InputEvent &event, bool synthetic, InputEventHandler *start, bool omitStart)
+bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputEventHandler *start, bool omitStart)
 {
     std::function<void(InputEventHandler & handler, InputEventContext & context)> caller;
     if (const auto *keyboardKeyEvent = dynamic_cast<const KeyboardKeyEvent *>(&event)) {
@@ -114,14 +114,14 @@ bool InputBackend::processEventInternal(const InputEvent &event, bool synthetic,
     return false;
 }
 
-void InputBackend::emitSyntheticEvent(const InputEvent &event)
+void Input::emitSyntheticEvent(const InputEvent &event)
 {
     m_ignoreEventsFromSource = true;
     doEmitSyntheticEvent(event);
     m_ignoreEventsFromSource = false;
 }
 
-bool InputBackend::keyboardKey(std::shared_ptr<InputDevice> sender, uint32_t key, bool state)
+bool Input::keyboardKey(std::shared_ptr<InputDevice> sender, uint32_t key, bool state)
 {
     if (shouldIgnoreEvent(sender)) {
         return false;
@@ -133,7 +133,7 @@ bool InputBackend::keyboardKey(std::shared_ptr<InputDevice> sender, uint32_t key
     return processEventInternal(event);
 }
 
-bool InputBackend::pointerButton(std::shared_ptr<InputDevice> sender, uint32_t button, bool state)
+bool Input::pointerButton(std::shared_ptr<InputDevice> sender, uint32_t button, bool state)
 {
     if (shouldIgnoreEvent(sender)) {
         return false;
@@ -145,7 +145,7 @@ bool InputBackend::pointerButton(std::shared_ptr<InputDevice> sender, uint32_t b
     return processEventInternal(event);
 }
 
-bool InputBackend::pointerFrame(std::shared_ptr<InputDevice> sender)
+bool Input::pointerFrame(std::shared_ptr<InputDevice> sender)
 {
     if (shouldIgnoreEvent(sender)) {
         return false;
@@ -155,7 +155,7 @@ bool InputBackend::pointerFrame(std::shared_ptr<InputDevice> sender)
     return processEventInternal(event);
 }
 
-bool InputBackend::pointerMotion(std::shared_ptr<InputDevice> sender, QPointF delta, QPointF deltaUnaccelerated)
+bool Input::pointerMotion(std::shared_ptr<InputDevice> sender, QPointF delta, QPointF deltaUnaccelerated)
 {
     if (shouldIgnoreEvent(sender)) {
         return false;
@@ -167,7 +167,7 @@ bool InputBackend::pointerMotion(std::shared_ptr<InputDevice> sender, QPointF de
     return processEventInternal(event);
 }
 
-bool InputBackend::shouldIgnoreEvent(std::shared_ptr<InputDevice> sender)
+bool Input::shouldIgnoreEvent(std::shared_ptr<InputDevice> sender)
 {
     return m_ignoreEventsFromSource || !sender;
 }

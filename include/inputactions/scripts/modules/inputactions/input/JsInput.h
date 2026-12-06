@@ -12,17 +12,17 @@ class Engine;
 namespace InputActions
 {
 
-class InputBackend;
+class Input;
 class JsInputEvent;
 class JsInputEventHandler;
 
-class INPUTACTIONS_EXPORT JsInputBackend : public QObject
+class INPUTACTIONS_EXPORT JsInput : public QObject
 {
     Q_OBJECT
 
 public:
-    JsInputBackend(InputBackend &parent, Andromeda::Engine &engine);
-    ~JsInputBackend();
+    JsInput(Input &parent, Andromeda::Engine &engine);
+    ~JsInput();
 
     Q_INVOKABLE void installInputEventHandler(const QJSValue &handler, uint32_t position);
     Q_INVOKABLE void uninstallInputEventHandler(const QJSValue &handler);
@@ -31,7 +31,7 @@ public:
 
 private:
     std::vector<std::unique_ptr<JsInputEventHandler>> m_eventHandlers;
-    InputBackend &m_parent;
+    Input &m_parent;
     Andromeda::Engine &m_engine;
 };
 

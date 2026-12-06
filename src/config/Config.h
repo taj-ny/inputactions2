@@ -14,7 +14,7 @@ namespace InputActions
 
 class ConfigWatcher;
 class CoreJSModule;
-class InputBackend;
+class Input;
 
 class Config : public QObject
 {
@@ -24,14 +24,14 @@ public:
     Config();
     ~Config() override;
 
-    InputBackend &inputBackend() const;
+    Input &input() const;
     Andromeda::Engine &jsEngine() const;
     Andromeda::ExtensionManager &extensionManager();
 
     QFuture<void> destroyAndDeleteLater();
 
 private:
-    std::unique_ptr<InputBackend> m_inputBackend;
+    std::unique_ptr<Input> m_input;
     std::unique_ptr<Andromeda::Engine> m_jsEngine;
     std::unique_ptr<Andromeda::ExtensionManager> m_extensionManager;
 };
