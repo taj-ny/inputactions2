@@ -16,6 +16,11 @@ void JsInputEvent::setSender(JsInputDevice *sender)
     parent().setSender(sender->parent());
 }
 
+JsKeyboardKeyEvent::JsKeyboardKeyEvent()
+    : m_parent({})
+{
+}
+
 JsKeyboardKeyEvent::JsKeyboardKeyEvent(JsInputDevice *sender)
     : m_parent(sender->parent())
 {
@@ -44,6 +49,11 @@ bool JsKeyboardKeyEvent::state() const
 void JsKeyboardKeyEvent::setState(bool value)
 {
     m_parent.setState(value);
+}
+
+JsPointerButtonEvent::JsPointerButtonEvent()
+    : m_parent({})
+{
 }
 
 JsPointerButtonEvent::JsPointerButtonEvent(JsInputDevice *sender)
@@ -84,13 +94,25 @@ JsPointerMotionEvent::JsPointerMotionEvent()
 JsPointerMotionEvent::JsPointerMotionEvent(JsInputDevice *sender)
     : m_parent(sender->parent())
 {
+    setupPointWrappers();
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent(PointerMotionEvent parent)
     : m_parent(std::move(parent))
-    , m_delta(JsPoint::wrap(parent.deltaRef()))
-    , m_deltaUnaccelerated(JsPoint::wrap(parent.deltaUnacceleratedRef()))
 {
+    setupPointWrappers();
+}
+
+JsPointerMotionEvent::JsPointerMotionEvent(const JsPointerMotionEvent &other)
+    : m_parent({})
+{
+    *this = other;
+}
+
+JsPointerMotionEvent::JsPointerMotionEvent(JsPointerMotionEvent &&other)
+    : m_parent({})
+{
+    *this = other;
 }
 
 JsPoint JsPointerMotionEvent::delta() const
@@ -113,6 +135,32 @@ void JsPointerMotionEvent::setDeltaUnaccelerated(JsPoint value)
 {
     m_deltaUnaccelerated.setX(value.x());
     m_deltaUnaccelerated.setY(value.y());
+}
+
+void JsPointerMotionEvent::setupPointWrappers()
+{
+    m_delta = JsPoint::wrap(m_parent.deltaRef());
+    m_deltaUnaccelerated = JsPoint::wrap(m_parent.deltaUnacceleratedRef());
+}
+
+JsPointerMotionEvent &JsPointerMotionEvent::operator=(const JsPointerMotionEvent &other)
+{
+    m_parent = other.m_parent;
+    setupPointWrappers();
+    return *this;
+}
+
+JsPointerMotionEvent &JsPointerMotionEvent::operator=(JsPointerMotionEvent &&other)
+{
+    std::swap(m_parent, other.m_parent);
+    std::swap(m_delta, other.m_delta);
+    std::swap(m_deltaUnaccelerated, other.m_deltaUnaccelerated);
+    return *this;
+}
+
+JsPointerFrameEvent::JsPointerFrameEvent()
+    : m_parent({})
+{
 }
 
 JsPointerFrameEvent::JsPointerFrameEvent(JsInputDevice *sender)

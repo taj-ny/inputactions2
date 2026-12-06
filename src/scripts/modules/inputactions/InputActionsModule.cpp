@@ -19,6 +19,10 @@ void InputActionsModule::initialize(QJSValue &self)
 {
     Andromeda::QObjectBuiltinModule::initialize(self);
 
+    self.setProperty("KeyboardKeyEvent", m_engine.qtEngine().newQMetaObject(&JsKeyboardKeyEvent::staticMetaObject));
+    self.setProperty("PointerButtonEvent", m_engine.qtEngine().newQMetaObject(&JsPointerButtonEvent::staticMetaObject));
+    self.setProperty("PointerMotionEvent", m_engine.qtEngine().newQMetaObject(&JsPointerMotionEvent::staticMetaObject));
+    self.setProperty("PointerFrameEvent", m_engine.qtEngine().newQMetaObject(&JsPointerFrameEvent::staticMetaObject));
     self.setProperty("Point", m_engine.qtEngine().newQMetaObject(&JsPoint::staticMetaObject));
 }
 

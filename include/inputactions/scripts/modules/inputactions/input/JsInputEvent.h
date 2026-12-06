@@ -40,6 +40,11 @@ class INPUTACTIONS_EXPORT JsKeyboardKeyEvent : public JsInputEvent
     Q_PROPERTY(bool state READ state WRITE setState)
 
 public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsKeyboardKeyEvent();
+
     Q_INVOKABLE JsKeyboardKeyEvent(JsInputDevice *sender);
     JsKeyboardKeyEvent(KeyboardKeyEvent parent);
 
@@ -64,6 +69,11 @@ class INPUTACTIONS_EXPORT JsPointerButtonEvent : public JsInputEvent
     Q_PROPERTY(bool state READ state WRITE setState)
 
 public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsPointerButtonEvent();
+
     Q_INVOKABLE JsPointerButtonEvent(JsInputDevice *sender);
     JsPointerButtonEvent(PointerButtonEvent parent);
 
@@ -96,6 +106,9 @@ public:
     Q_INVOKABLE JsPointerMotionEvent(JsInputDevice *sender);
     JsPointerMotionEvent(PointerMotionEvent parent);
 
+    JsPointerMotionEvent(const JsPointerMotionEvent &);
+    JsPointerMotionEvent(JsPointerMotionEvent &&);
+
     JsPoint delta() const;
     void setDelta(JsPoint value);
 
@@ -105,7 +118,12 @@ public:
     InputEvent &parent() override { return m_parent; }
     const InputEvent &parent() const override { return m_parent; }
 
+    JsPointerMotionEvent &operator=(const JsPointerMotionEvent &);
+    JsPointerMotionEvent &operator=(JsPointerMotionEvent &&);
+
 private:
+    void setupPointWrappers();
+
     PointerMotionEvent m_parent;
     JsPoint m_delta;
     JsPoint m_deltaUnaccelerated;
@@ -116,6 +134,11 @@ class INPUTACTIONS_EXPORT JsPointerFrameEvent : public JsInputEvent
     Q_GADGET
 
 public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsPointerFrameEvent();
+
     Q_INVOKABLE JsPointerFrameEvent(JsInputDevice *sender);
     JsPointerFrameEvent(PointerFrameEvent parent);
 
