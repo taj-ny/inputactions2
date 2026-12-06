@@ -85,6 +85,10 @@ bool InputBackend::processEventInternal(const InputEvent &event, bool synthetic,
         caller = [pointerFrameEvent](auto &handler, auto &context) {
             handler.pointerFrame(*pointerFrameEvent, context);
         };
+    } else if (const auto *pointerMotionEvent = dynamic_cast<const PointerMotionEvent *>(&event)) {
+        caller = [pointerMotionEvent](auto &handler, auto &context) {
+            handler.pointerMotion(*pointerMotionEvent, context);
+        };
     }
 
     bool reachedStart = start == nullptr;
@@ -110,9 +114,16 @@ bool InputBackend::processEventInternal(const InputEvent &event, bool synthetic,
     return false;
 }
 
+void InputBackend::emitSyntheticEvent(const InputEvent &event)
+{
+    m_ignoreEventsFromSource = true;
+    doEmitSyntheticEvent(event);
+    m_ignoreEventsFromSource = false;
+}
+
 bool InputBackend::keyboardKey(std::shared_ptr<InputDevice> sender, uint32_t key, bool state)
 {
-    if (m_ignoreCompositorEvents || !sender) {
+    if (shouldIgnoreEvent(sender)) {
         return false;
     }
 
@@ -124,7 +135,7 @@ bool InputBackend::keyboardKey(std::shared_ptr<InputDevice> sender, uint32_t key
 
 bool InputBackend::pointerButton(std::shared_ptr<InputDevice> sender, uint32_t button, bool state)
 {
-    if (m_ignoreCompositorEvents || !sender) {
+    if (shouldIgnoreEvent(sender)) {
         return false;
     }
 
@@ -136,12 +147,29 @@ bool InputBackend::pointerButton(std::shared_ptr<InputDevice> sender, uint32_t b
 
 bool InputBackend::pointerFrame(std::shared_ptr<InputDevice> sender)
 {
-    if (m_ignoreCompositorEvents || !sender) {
+    if (shouldIgnoreEvent(sender)) {
         return false;
     }
 
     PointerFrameEvent event(sender);
     return processEventInternal(event);
+}
+
+bool InputBackend::pointerMotion(std::shared_ptr<InputDevice> sender, QPointF delta, QPointF deltaUnaccelerated)
+{
+    if (shouldIgnoreEvent(sender)) {
+        return false;
+    }
+
+    PointerMotionEvent event(sender);
+    event.setDelta(std::move(delta));
+    event.setDeltaUnaccelerated(std::move(delta));
+    return processEventInternal(event);
+}
+
+bool InputBackend::shouldIgnoreEvent(std::shared_ptr<InputDevice> sender)
+{
+    return m_ignoreEventsFromSource || !sender;
 }
 
 }

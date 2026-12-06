@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QObject>
+#include <inputactions/inputactions_export.h>
 
 namespace Andromeda
 {
@@ -12,7 +13,7 @@ namespace InputActions
 
 class InputEventContext;
 
-class JsInputEventContext : public QObject
+class INPUTACTIONS_EXPORT JsInputEventContext : public QObject
 {
     Q_OBJECT
 

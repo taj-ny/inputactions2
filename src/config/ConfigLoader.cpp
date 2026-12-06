@@ -20,7 +20,7 @@ ConfigLoader::ConfigLoader()
     : m_bus(QDBusConnection::sessionBus())
 {
     m_bus.registerService("dev.taj-ny.inputactions");
-    m_bus.registerObject("/dev/taj-ny/inputactions/ConfigLoader", this, QDBusConnection::ExportAllSlots);
+    m_bus.registerObject("/dev/taj_ny/inputactions/ConfigLoader", this, QDBusConnection::ExportAllSlots);
 }
 
 ConfigLoader::~ConfigLoader()
@@ -29,7 +29,7 @@ ConfigLoader::~ConfigLoader()
         m_currentConfig->destroyAndDeleteLater();
     }
     m_bus.unregisterService("dev.taj-ny.inputactions");
-    m_bus.unregisterObject("/dev/taj-ny/inputactions/ConfigLoader");
+    m_bus.unregisterObject("/dev/taj_ny/inputactions/ConfigLoader");
 }
 
 void ConfigLoader::load(const QDBusMessage &message)

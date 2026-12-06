@@ -56,6 +56,7 @@ target_sources(InputActions
         src/scripts/modules/inputactions/input/JsInputEventContext.cpp
         src/scripts/modules/inputactions/input/JsInputEventHandler.cpp
         src/scripts/modules/inputactions/InputActionsModule.cpp
+        src/scripts/modules/inputactions/JsPoint.cpp
         src/scripts/modules/linux-input-event-codes/LinuxInputEventCodesModule.cpp
         src/InputActionsHost.cpp
     PUBLIC
@@ -70,6 +71,12 @@ target_sources(InputActions
             include/inputactions/input/InputEventHandler.h
             include/inputactions/plugins/Plugin.h
             include/inputactions/plugins/PluginInitEvent.h
+            include/inputactions/scripts/modules/inputactions/input/JsInputBackend.h
+            include/inputactions/scripts/modules/inputactions/input/JsInputDevice.h
+            include/inputactions/scripts/modules/inputactions/input/JsInputEvent.h
+            include/inputactions/scripts/modules/inputactions/input/JsInputEventContext.h
+            include/inputactions/scripts/modules/inputactions/input/JsInputEventHandler.h
+            include/inputactions/scripts/modules/inputactions/JsPoint.h
             include/inputactions/InputActionsHost.h
 )
 target_include_directories(InputActions

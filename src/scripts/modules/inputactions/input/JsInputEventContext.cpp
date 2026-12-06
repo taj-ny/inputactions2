@@ -1,6 +1,6 @@
-#include "JsInputEventContext.h"
 #include <andromeda/Engine.h>
 #include <inputactions/input/InputEventContext.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInputEventContext.h>
 
 namespace InputActions
 {

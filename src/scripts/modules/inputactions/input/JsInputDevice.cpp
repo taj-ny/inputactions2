@@ -1,5 +1,5 @@
-#include "JsInputDevice.h"
 #include <inputactions/input/InputDevice.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInputDevice.h>
 
 namespace InputActions
 {

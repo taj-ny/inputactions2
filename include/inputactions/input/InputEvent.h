@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QPointF>
 #include <cstdint>
 #include <inputactions/inputactions_export.h>
 #include <memory>
@@ -24,7 +25,7 @@ private:
     std::shared_ptr<InputDevice> m_sender;
 };
 
-class KeyboardKeyEvent : public InputEvent
+class INPUTACTIONS_EXPORT KeyboardKeyEvent : public InputEvent
 {
 public:
     KeyboardKeyEvent(std::shared_ptr<InputDevice> sender);
@@ -40,7 +41,7 @@ private:
     bool m_state{};
 };
 
-class PointerButtonEvent : public InputEvent
+class INPUTACTIONS_EXPORT PointerButtonEvent : public InputEvent
 {
 public:
     PointerButtonEvent(std::shared_ptr<InputDevice> sender);
@@ -56,7 +57,25 @@ private:
     bool m_state{};
 };
 
-class PointerFrameEvent : public InputEvent
+class INPUTACTIONS_EXPORT PointerMotionEvent : public InputEvent
+{
+public:
+    PointerMotionEvent(std::shared_ptr<InputDevice> sender);
+
+    QPointF &delta() { return m_delta; }
+    const QPointF &delta() const { return m_delta; }
+    void setDelta(QPointF value) { m_delta = std::move(value); }
+
+    QPointF &deltaUnaccelerated() { return m_deltaUnaccelerated; }
+    const QPointF &deltaUnaccelerated() const { return m_deltaUnaccelerated; }
+    void setDeltaUnaccelerated(QPointF value) { m_deltaUnaccelerated = std::move(value); }
+
+private:
+    QPointF m_delta;
+    QPointF m_deltaUnaccelerated;
+};
+
+class INPUTACTIONS_EXPORT PointerFrameEvent : public InputEvent
 {
 public:
     PointerFrameEvent(std::shared_ptr<InputDevice> sender);

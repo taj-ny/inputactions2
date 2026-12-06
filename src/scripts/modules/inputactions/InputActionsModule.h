@@ -1,7 +1,7 @@
 #pragma once
 
-#include "input/JsInputBackend.h"
 #include <andromeda/modules/QObjectBuiltinModule.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInputBackend.h>
 
 namespace InputActions
 {
@@ -20,8 +20,11 @@ public:
 
     JsInputBackend *inputBackend() { return &m_inputBackend; }
 
+    void initialize(QJSValue &self) override;
+
 private:
     JsInputBackend m_inputBackend;
+    Andromeda::Engine &m_engine;
 };
 
 }

@@ -1,7 +1,7 @@
-#include "JsInputBackend.h"
-#include "JsInputEvent.h"
-#include "JsInputEventHandler.h"
 #include <inputactions/input/InputBackend.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInputBackend.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInputEvent.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInputEventHandler.h>
 
 namespace InputActions
 {

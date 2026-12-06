@@ -28,8 +28,7 @@ public:
     void uninstallInputEventHandler(InputEventHandler &handler);
 
     void processEvent(const InputEvent &event, InputEventHandler *start = {}, bool omitStart = true);
-
-    virtual void emitSyntheticEvent(const InputEvent &event) = 0;
+    void emitSyntheticEvent(const InputEvent &event);
 
     /**
      * Detects and adds devices.
@@ -51,15 +50,19 @@ protected:
     bool keyboardKey(std::shared_ptr<InputDevice> sender, uint32_t key, bool state);
     bool pointerButton(std::shared_ptr<InputDevice> sender, uint32_t button, bool state);
     bool pointerFrame(std::shared_ptr<InputDevice> sender);
+    bool pointerMotion(std::shared_ptr<InputDevice> sender, QPointF delta, QPointF deltaUnaccelerated);
+
+    virtual void doEmitSyntheticEvent(const InputEvent &event) = 0;
 
     virtual void doInitialize() {}
     virtual void removeDevice(const InputDevice *device);
 
 private:
     bool processEventInternal(const InputEvent &event, bool synthetic = false, InputEventHandler *start = {}, bool skipOne = false);
+    bool shouldIgnoreEvent(std::shared_ptr<InputDevice> sender);
 
     bool m_initialized{};
-    bool m_ignoreCompositorEvents{};
+    bool m_ignoreEventsFromSource{};
     std::vector<std::unique_ptr<InstalledInputEventHandler>> m_eventHandlerChain;
     std::vector<InputDevice *> m_devices;
     std::unique_ptr<SyntheticInputEventEmitter> m_syntheticInputEventEmitter;

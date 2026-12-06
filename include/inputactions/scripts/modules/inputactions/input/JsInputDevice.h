@@ -1,13 +1,14 @@
 #pragma once
 
 #include <QObject>
+#include <inputactions/inputactions_export.h>
 
 namespace InputActions
 {
 
 class InputDevice;
 
-class JsInputDevice : public QObject
+class INPUTACTIONS_EXPORT JsInputDevice : public QObject
 {
     Q_OBJECT
 

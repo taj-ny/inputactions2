@@ -2,6 +2,7 @@
 
 #include <QJSValue>
 #include <QObject>
+#include <inputactions/inputactions_export.h>
 
 namespace Andromeda
 {
@@ -15,7 +16,7 @@ class InputBackend;
 class JsInputEvent;
 class JsInputEventHandler;
 
-class JsInputBackend : public QObject
+class INPUTACTIONS_EXPORT JsInputBackend : public QObject
 {
     Q_OBJECT
 

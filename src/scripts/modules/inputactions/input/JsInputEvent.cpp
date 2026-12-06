@@ -1,6 +1,7 @@
-#include "JsInputEvent.h"
-#include "JsInputDevice.h"
+#include <andromeda/Engine.h>
 #include <inputactions/input/InputDevice.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInputDevice.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInputEvent.h>
 
 namespace InputActions
 {
@@ -15,72 +16,111 @@ void JsInputEvent::setSender(JsInputDevice *sender)
     parent().setSender(sender->parent());
 }
 
-JSKeyboardKeyEvent::JSKeyboardKeyEvent(JsInputDevice *sender)
+JsKeyboardKeyEvent::JsKeyboardKeyEvent(JsInputDevice *sender)
     : m_parent(sender->parent())
 {
 }
 
-JSKeyboardKeyEvent::JSKeyboardKeyEvent(KeyboardKeyEvent parent)
+JsKeyboardKeyEvent::JsKeyboardKeyEvent(KeyboardKeyEvent parent)
     : m_parent(std::move(parent))
 {
 }
 
-uint32_t JSKeyboardKeyEvent::key() const
+uint32_t JsKeyboardKeyEvent::key() const
 {
     return m_parent.key();
 }
 
-void JSKeyboardKeyEvent::setKey(uint32_t value)
+void JsKeyboardKeyEvent::setKey(uint32_t value)
 {
     m_parent.setKey(value);
 }
 
-bool JSKeyboardKeyEvent::state() const
+bool JsKeyboardKeyEvent::state() const
 {
     return m_parent.state();
 }
 
-void JSKeyboardKeyEvent::setState(bool value)
+void JsKeyboardKeyEvent::setState(bool value)
 {
     m_parent.setState(value);
 }
 
-JSPointerButtonEvent::JSPointerButtonEvent(JsInputDevice *sender)
+JsPointerButtonEvent::JsPointerButtonEvent(JsInputDevice *sender)
     : m_parent(sender->parent())
 {
 }
 
-JSPointerButtonEvent::JSPointerButtonEvent(PointerButtonEvent parent)
+JsPointerButtonEvent::JsPointerButtonEvent(PointerButtonEvent parent)
     : m_parent(std::move(parent))
 {
 }
 
-uint32_t JSPointerButtonEvent::button() const
+uint32_t JsPointerButtonEvent::button() const
 {
     return m_parent.button();
 }
 
-void JSPointerButtonEvent::setButton(uint32_t value)
+void JsPointerButtonEvent::setButton(uint32_t value)
 {
     m_parent.setButton(value);
 }
 
-bool JSPointerButtonEvent::state() const
+bool JsPointerButtonEvent::state() const
 {
     return m_parent.state();
 }
 
-void JSPointerButtonEvent::setState(bool value)
+void JsPointerButtonEvent::setState(bool value)
 {
     m_parent.setState(value);
 }
 
-JSPointerFrameEvent::JSPointerFrameEvent(JsInputDevice *sender)
+JsPointerMotionEvent::JsPointerMotionEvent()
+    : m_parent({})
+{
+}
+
+JsPointerMotionEvent::JsPointerMotionEvent(JsInputDevice *sender)
     : m_parent(sender->parent())
 {
 }
 
-JSPointerFrameEvent::JSPointerFrameEvent(PointerFrameEvent parent)
+JsPointerMotionEvent::JsPointerMotionEvent(PointerMotionEvent parent)
+    : m_parent(std::move(parent))
+    , m_delta(JsPoint::wrap(parent.delta()))
+    , m_deltaUnaccelerated(JsPoint::wrap(parent.deltaUnaccelerated()))
+{
+}
+
+JsPoint JsPointerMotionEvent::delta() const
+{
+    return m_delta;
+}
+
+void JsPointerMotionEvent::setDelta(const JsPoint &value)
+{
+    m_delta.setX(value.x());
+    m_delta.setY(value.y());
+}
+
+JsPoint JsPointerMotionEvent::deltaUnaccelerated() const
+{
+    return m_deltaUnaccelerated;
+}
+
+void JsPointerMotionEvent::setDeltaUnaccelerated(const JsPoint &value)
+{
+    m_deltaUnaccelerated.setX(value.x());
+    m_deltaUnaccelerated.setY(value.y());
+}
+
+JsPointerFrameEvent::JsPointerFrameEvent(JsInputDevice *sender)
+    : m_parent(sender->parent())
+{
+}
+
+JsPointerFrameEvent::JsPointerFrameEvent(PointerFrameEvent parent)
     : m_parent(std::move(parent))
 {
 }

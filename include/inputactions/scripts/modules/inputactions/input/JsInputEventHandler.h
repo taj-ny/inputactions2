@@ -2,6 +2,7 @@
 
 #include <QJSValue>
 #include <inputactions/input/InputEventHandler.h>
+#include <inputactions/inputactions_export.h>
 
 namespace Andromeda
 {
@@ -12,11 +13,12 @@ namespace InputActions
 {
 
 class JsInputEventContext;
-class JSKeyboardKeyEvent;
-class JSPointerButtonEvent;
-class JSPointerFrameEvent;
+class JsKeyboardKeyEvent;
+class JsPointerButtonEvent;
+class JsPointerFrameEvent;
+class JsPointerMotionEvent;
 
-class JsInputEventHandler : public InputEventHandler
+class INPUTACTIONS_EXPORT JsInputEventHandler : public InputEventHandler
 {
 public:
     JsInputEventHandler(QJSValue object, Andromeda::Engine &engine);
@@ -30,13 +32,15 @@ public:
     void keyboardKey(const KeyboardKeyEvent &event, InputEventContext &context) override;
     void pointerButton(const PointerButtonEvent &event, InputEventContext &context) override;
     void pointerFrame(const PointerFrameEvent &event, InputEventContext &context) override;
+    void pointerMotion(const PointerMotionEvent &event, InputEventContext &context) override;
 
 private:
     QJSValue m_object;
     std::function<bool(const InputEvent &)> m_acceptsEventHandler;
-    std::function<void(const JSKeyboardKeyEvent &, JsInputEventContext &)> m_keyboardKeyHandler;
-    std::function<void(const JSPointerButtonEvent &, JsInputEventContext &)> m_pointerButtonHandler;
-    std::function<void(const JSPointerFrameEvent &, JsInputEventContext &)> m_pointerFrameHandler;
+    std::function<void(const JsKeyboardKeyEvent &, JsInputEventContext &)> m_keyboardKeyHandler;
+    std::function<void(const JsPointerButtonEvent &, JsInputEventContext &)> m_pointerButtonHandler;
+    std::function<void(const JsPointerFrameEvent &, JsInputEventContext &)> m_pointerFrameHandler;
+    std::function<void(const JsPointerMotionEvent &, JsInputEventContext &)> m_pointerMotionHandler;
 
     Andromeda::Engine &m_engine;
 };

@@ -18,6 +18,11 @@ PointerButtonEvent::PointerButtonEvent(std::shared_ptr<InputDevice> sender)
 {
 }
 
+PointerMotionEvent::PointerMotionEvent(std::shared_ptr<InputDevice> sender)
+    : InputEvent(std::move(sender))
+{
+}
+
 PointerFrameEvent::PointerFrameEvent(std::shared_ptr<InputDevice> sender)
     : InputEvent(std::move(sender))
 {
