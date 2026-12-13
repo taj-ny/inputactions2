@@ -1,6 +1,7 @@
 #include "InputActionsModule.h"
 #include <QJSEngine>
 #include <andromeda/Engine.h>
+#include <andromeda/type-builders/QMetaObjectBuilder.h>
 #include <inputactions/scripts/modules/inputactions/JsPoint.h>
 #include <inputactions/scripts/modules/inputactions/input/JsInputEvent.h>
 
@@ -19,11 +20,27 @@ void InputActionsModule::initialize(QJSValue &self)
 {
     Andromeda::QObjectBuiltinModule::initialize(self);
 
-    self.setProperty("KeyboardKeyEvent", m_engine.qtEngine().newQMetaObject(&JsKeyboardKeyEvent::staticMetaObject));
-    self.setProperty("PointerButtonEvent", m_engine.qtEngine().newQMetaObject(&JsPointerButtonEvent::staticMetaObject));
-    self.setProperty("PointerMotionEvent", m_engine.qtEngine().newQMetaObject(&JsPointerMotionEvent::staticMetaObject));
-    self.setProperty("PointerFrameEvent", m_engine.qtEngine().newQMetaObject(&JsPointerFrameEvent::staticMetaObject));
-    self.setProperty("Point", m_engine.qtEngine().newQMetaObject(&JsPoint::staticMetaObject));
+    // clang-format off
+    Andromeda::QMetaObjectBuilder::create<JsKeyboardKeyEvent>()
+        .setName("KeyboardKeyEvent")
+        .buildAndSetOn(self, m_engine);
+
+    Andromeda::QMetaObjectBuilder::create<JsPointerButtonEvent>()
+        .setName("PointerButtonEvent")
+        .buildAndSetOn(self, m_engine);
+
+    Andromeda::QMetaObjectBuilder::create<JsPointerMotionEvent>()
+        .setName("PointerMotionEvent")
+        .buildAndSetOn(self, m_engine);
+
+    Andromeda::QMetaObjectBuilder::create<JsPointerFrameEvent>()
+        .setName("PointerFrameEvent")
+        .buildAndSetOn(self, m_engine);
+
+    Andromeda::QMetaObjectBuilder::create<JsPoint>()
+        .setName("Point")
+        .buildAndSetOn(self, m_engine);
+    // clang-format on
 }
 
 }

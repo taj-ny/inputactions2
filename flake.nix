@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/55bfb4d7437bd4e09ab7cba58a43bd68eb310044";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     andromeda = {
       url = "git+https://codeberg.org/taj_ny/andromeda";
       inputs.nixpkgs.follows = "nixpkgs";

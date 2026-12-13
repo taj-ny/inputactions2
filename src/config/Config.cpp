@@ -2,6 +2,7 @@
 #include "inputactions/InputActionsHost.h"
 #include "runtime-plugin/RuntimePlugin.h"
 #include <andromeda/Engine.h>
+#include <andromeda/Error.h>
 #include <andromeda/extensions/ExtensionManager.h>
 #include <andromeda/extensions/ExtensionMetadata.h>
 #include <inputactions/input/Input.h>
@@ -14,7 +15,12 @@ Config::Config()
     , m_jsEngine(std::make_unique<Andromeda::Engine>())
     , m_extensionManager(std::make_unique<Andromeda::ExtensionManager>(*m_jsEngine))
 {
-    m_jsEngine->qtEngine().installExtensions(QJSEngine::ConsoleExtension);
+    m_jsEngine->qtEngine().installExtensions(QJSEngine::ConsoleExtension | QJSEngine::GarbageCollectionExtension);
+
+    // temporary solution
+    connect(m_jsEngine.get(), &Andromeda::Engine::unhandledError, this, [](const auto &e) {
+        qWarning() << e.what();
+    });
 
     m_extensionManager->addBuiltinExtension(RuntimePlugin::metadata(), std::make_unique<RuntimePlugin>(*m_input));
 

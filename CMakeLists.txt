@@ -21,9 +21,8 @@ include(KDECMakeSettings)
 find_package(Qt6 CONFIG REQUIRED COMPONENTS
     Core
     DBus
-    Qml
 )
-if(NOT TARGET Andromeda)
+if(NOT TARGET Andromeda::Andromeda)
     find_package(Andromeda CONFIG REQUIRED)
 endif()
 
@@ -39,6 +38,7 @@ set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
 set(CMAKE_INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}")
 
 add_library(InputActions)
+add_library(InputActions::InputActions ALIAS InputActions)
 target_sources(InputActions
     PRIVATE
         src/config/Config.cpp
@@ -87,9 +87,8 @@ target_link_libraries(InputActions
     PUBLIC
         Qt6::Core
     PRIVATE
-        Andromeda
+        Andromeda::Andromeda
         Qt6::DBus
-        Qt6::Qml
 )
 
 generate_export_header(InputActions
@@ -105,9 +104,8 @@ target_sources(InputActions
 )
 
 set_target_properties(InputActions PROPERTIES
-    VERSION   ${PROJECT_VERSION}            # libInputActionsCore.so.1.0.0
-    SOVERSION ${PROJECT_VERSION_MAJOR}      # libInputActionsCore.so.1
-    EXPORT_NAME Runtime
+    VERSION   ${PROJECT_VERSION}
+    SOVERSION ${PROJECT_VERSION_MAJOR}
 )
 
 install(TARGETS InputActions

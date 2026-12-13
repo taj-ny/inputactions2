@@ -18,14 +18,14 @@ void JsInputEventHandler::initialize()
 {
     if (const auto acceptsEventFunc = m_object.property("acceptsEvent"); acceptsEventFunc.isCallable()) {
         m_acceptsEventHandler = [this, acceptsEventFunc = std::move(acceptsEventFunc)](const auto &event) {
-            return m_engine.call(acceptsEventFunc, {m_engine.qtEngine().toScriptValue(event)}).toBool();
+            return m_engine.catchCall(acceptsEventFunc, {m_engine.qtEngine().toScriptValue(event)}).toBool();
         };
     }
 
     const auto setupHandler = [this](auto &handler, const QString &name) {
         if (const auto handlerFunc = m_object.property(name); handlerFunc.isCallable()) {
             handler = [this, handlerFunc = std::move(handlerFunc)](const auto &event, auto &context) {
-                m_engine.call(handlerFunc, {m_engine.qtEngine().toScriptValue(event), m_engine.qtEngine().newQObject(&context)});
+                m_engine.catchCall(handlerFunc, {m_engine.qtEngine().toScriptValue(event), m_engine.qtEngine().newQObject(&context)});
             };
         }
     };
