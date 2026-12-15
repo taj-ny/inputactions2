@@ -25,8 +25,8 @@ public:
     JsInputDevice *sender() const;
     void setSender(JsInputDevice *value);
 
-    virtual InputEvent &parent() = 0;
-    virtual const InputEvent &parent() const = 0;
+    virtual InputEvent &wrappee() = 0;
+    virtual const InputEvent &wrappee() const = 0;
 
 protected:
     JsInputEvent() = default;
@@ -46,7 +46,7 @@ public:
     JsKeyboardKeyEvent();
 
     Q_INVOKABLE JsKeyboardKeyEvent(JsInputDevice *sender);
-    JsKeyboardKeyEvent(KeyboardKeyEvent parent);
+    JsKeyboardKeyEvent(KeyboardKeyEvent wrappee);
 
     uint32_t key() const;
     void setKey(uint32_t value);
@@ -54,11 +54,11 @@ public:
     bool state() const;
     void setState(bool value);
 
-    InputEvent &parent() override { return m_parent; }
-    const InputEvent &parent() const override { return m_parent; }
+    InputEvent &wrappee() override { return m_wrappee; }
+    const InputEvent &wrappee() const override { return m_wrappee; }
 
 private:
-    KeyboardKeyEvent m_parent;
+    KeyboardKeyEvent m_wrappee;
 };
 
 class INPUTACTIONS_EXPORT JsPointerButtonEvent : public JsInputEvent
@@ -75,7 +75,7 @@ public:
     JsPointerButtonEvent();
 
     Q_INVOKABLE JsPointerButtonEvent(JsInputDevice *sender);
-    JsPointerButtonEvent(PointerButtonEvent parent);
+    JsPointerButtonEvent(PointerButtonEvent wrappee);
 
     uint32_t button() const;
     void setButton(uint32_t value);
@@ -83,11 +83,11 @@ public:
     bool state() const;
     void setState(bool value);
 
-    InputEvent &parent() override { return m_parent; }
-    const InputEvent &parent() const override { return m_parent; }
+    InputEvent &wrappee() override { return m_wrappee; }
+    const InputEvent &wrappee() const override { return m_wrappee; }
 
 private:
-    PointerButtonEvent m_parent;
+    PointerButtonEvent m_wrappee;
 };
 
 class INPUTACTIONS_EXPORT JsPointerMotionEvent : public JsInputEvent
@@ -104,7 +104,7 @@ public:
     JsPointerMotionEvent();
 
     Q_INVOKABLE JsPointerMotionEvent(JsInputDevice *sender);
-    JsPointerMotionEvent(PointerMotionEvent parent);
+    JsPointerMotionEvent(PointerMotionEvent wrappee);
 
     JsPointerMotionEvent(const JsPointerMotionEvent &);
     JsPointerMotionEvent(JsPointerMotionEvent &&);
@@ -115,8 +115,8 @@ public:
     JsPoint deltaUnaccelerated() const;
     void setDeltaUnaccelerated(JsPoint value);
 
-    InputEvent &parent() override { return m_parent; }
-    const InputEvent &parent() const override { return m_parent; }
+    InputEvent &wrappee() override { return m_wrappee; }
+    const InputEvent &wrappee() const override { return m_wrappee; }
 
     JsPointerMotionEvent &operator=(const JsPointerMotionEvent &);
     JsPointerMotionEvent &operator=(JsPointerMotionEvent &&);
@@ -124,7 +124,7 @@ public:
 private:
     void setupPointWrappers();
 
-    PointerMotionEvent m_parent;
+    PointerMotionEvent m_wrappee;
     JsPoint m_delta;
     JsPoint m_deltaUnaccelerated;
 };
@@ -140,13 +140,13 @@ public:
     JsPointerFrameEvent();
 
     Q_INVOKABLE JsPointerFrameEvent(JsInputDevice *sender);
-    JsPointerFrameEvent(PointerFrameEvent parent);
+    JsPointerFrameEvent(PointerFrameEvent wrappee);
 
-    InputEvent &parent() override { return m_parent; }
-    const InputEvent &parent() const override { return m_parent; }
+    InputEvent &wrappee() override { return m_wrappee; }
+    const InputEvent &wrappee() const override { return m_wrappee; }
 
 private:
-    PointerFrameEvent m_parent;
+    PointerFrameEvent m_wrappee;
 };
 
 }

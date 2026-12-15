@@ -6,8 +6,8 @@
 namespace InputActions
 {
 
-JsInput::JsInput(Input &parent, Andromeda::Engine &engine)
-    : m_parent(parent)
+JsInput::JsInput(Input &wrappee, Andromeda::Engine &engine)
+    : m_wrappee(wrappee)
     , m_engine(engine)
 {
 }
@@ -18,7 +18,7 @@ void JsInput::installInputEventHandler(const QJSValue &handler, uint32_t positio
 {
     auto eventHandler = std::make_unique<JsInputEventHandler>(handler, m_engine);
     eventHandler->initialize();
-    m_parent.installInputEventHandler(*eventHandler, position);
+    m_wrappee.installInputEventHandler(*eventHandler, position);
     m_eventHandlers.push_back(std::move(eventHandler));
 }
 
@@ -26,7 +26,7 @@ void JsInput::uninstallInputEventHandler(const QJSValue &handler)
 {
     std::erase_if(m_eventHandlers, [this, handler](const auto &eventHandler) {
         if (eventHandler->object().strictlyEquals(handler)) {
-            m_parent.uninstallInputEventHandler(*eventHandler);
+            m_wrappee.uninstallInputEventHandler(*eventHandler);
             return true;
         }
         return false;
@@ -46,7 +46,7 @@ void JsInput::processEvent(QJSValue event, QJSValue startObject, bool skipOne)
 
     const auto variant = event.toVariant();
     const auto &actualEvent = *static_cast<const JsInputEvent *>(variant.data());
-    m_parent.processEvent(actualEvent.parent(), start, skipOne);
+    m_wrappee.processEvent(actualEvent.wrappee(), start, skipOne);
 }
 
 }

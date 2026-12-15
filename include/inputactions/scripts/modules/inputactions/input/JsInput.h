@@ -21,7 +21,7 @@ class INPUTACTIONS_EXPORT JsInput : public QObject
     Q_OBJECT
 
 public:
-    JsInput(Input &parent, Andromeda::Engine &engine);
+    JsInput(Input &wrappee, Andromeda::Engine &engine);
     ~JsInput();
 
     Q_INVOKABLE void installInputEventHandler(const QJSValue &handler, uint32_t position);
@@ -31,7 +31,7 @@ public:
 
 private:
     std::vector<std::unique_ptr<JsInputEventHandler>> m_eventHandlers;
-    Input &m_parent;
+    Input &m_wrappee;
     Andromeda::Engine &m_engine;
 };
 

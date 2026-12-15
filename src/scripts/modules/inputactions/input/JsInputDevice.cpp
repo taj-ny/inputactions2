@@ -4,14 +4,14 @@
 namespace InputActions
 {
 
-JsInputDevice::JsInputDevice(std::shared_ptr<InputDevice> parent)
-    : m_parent(parent)
+JsInputDevice::JsInputDevice(std::shared_ptr<InputDevice> wrappee)
+    : m_wrappee(wrappee)
 {
 }
 
 QString JsInputDevice::name() const
 {
-    return m_parent->name();
+    return m_wrappee->name();
 }
 
 }

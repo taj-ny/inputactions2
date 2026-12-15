@@ -8,109 +8,109 @@ namespace InputActions
 
 JsInputDevice *JsInputEvent::sender() const
 {
-    return new JsInputDevice(parent().sender());
+    return new JsInputDevice(wrappee().sender());
 }
 
 void JsInputEvent::setSender(JsInputDevice *sender)
 {
-    parent().setSender(sender->parent());
+    wrappee().setSender(sender->wrappee());
 }
 
 JsKeyboardKeyEvent::JsKeyboardKeyEvent()
-    : m_parent({})
+    : m_wrappee({})
 {
 }
 
 JsKeyboardKeyEvent::JsKeyboardKeyEvent(JsInputDevice *sender)
-    : m_parent(sender->parent())
+    : m_wrappee(sender->wrappee())
 {
 }
 
-JsKeyboardKeyEvent::JsKeyboardKeyEvent(KeyboardKeyEvent parent)
-    : m_parent(std::move(parent))
+JsKeyboardKeyEvent::JsKeyboardKeyEvent(KeyboardKeyEvent wrappee)
+    : m_wrappee(std::move(wrappee))
 {
 }
 
 uint32_t JsKeyboardKeyEvent::key() const
 {
-    return m_parent.key();
+    return m_wrappee.key();
 }
 
 void JsKeyboardKeyEvent::setKey(uint32_t value)
 {
-    m_parent.setKey(value);
+    m_wrappee.setKey(value);
 }
 
 bool JsKeyboardKeyEvent::state() const
 {
-    return m_parent.state();
+    return m_wrappee.state();
 }
 
 void JsKeyboardKeyEvent::setState(bool value)
 {
-    m_parent.setState(value);
+    m_wrappee.setState(value);
 }
 
 JsPointerButtonEvent::JsPointerButtonEvent()
-    : m_parent({})
+    : m_wrappee({})
 {
 }
 
 JsPointerButtonEvent::JsPointerButtonEvent(JsInputDevice *sender)
-    : m_parent(sender->parent())
+    : m_wrappee(sender->wrappee())
 {
 }
 
-JsPointerButtonEvent::JsPointerButtonEvent(PointerButtonEvent parent)
-    : m_parent(std::move(parent))
+JsPointerButtonEvent::JsPointerButtonEvent(PointerButtonEvent wrappee)
+    : m_wrappee(std::move(wrappee))
 {
 }
 
 uint32_t JsPointerButtonEvent::button() const
 {
-    return m_parent.button();
+    return m_wrappee.button();
 }
 
 void JsPointerButtonEvent::setButton(uint32_t value)
 {
-    m_parent.setButton(value);
+    m_wrappee.setButton(value);
 }
 
 bool JsPointerButtonEvent::state() const
 {
-    return m_parent.state();
+    return m_wrappee.state();
 }
 
 void JsPointerButtonEvent::setState(bool value)
 {
-    m_parent.setState(value);
+    m_wrappee.setState(value);
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent()
-    : m_parent({})
+    : m_wrappee({})
 {
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent(JsInputDevice *sender)
-    : m_parent(sender->parent())
+    : m_wrappee(sender->wrappee())
 {
     setupPointWrappers();
 }
 
-JsPointerMotionEvent::JsPointerMotionEvent(PointerMotionEvent parent)
-    : m_parent(std::move(parent))
+JsPointerMotionEvent::JsPointerMotionEvent(PointerMotionEvent wrappee)
+    : m_wrappee(std::move(wrappee))
 {
     setupPointWrappers();
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent(const JsPointerMotionEvent &other)
-    : m_parent({})
+    : m_wrappee({})
 {
     *this = other;
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent(JsPointerMotionEvent &&other)
-    : m_parent({})
+    : m_wrappee({})
 {
     *this = other;
 }
@@ -139,37 +139,37 @@ void JsPointerMotionEvent::setDeltaUnaccelerated(JsPoint value)
 
 void JsPointerMotionEvent::setupPointWrappers()
 {
-    m_delta = JsPoint::wrap(m_parent.deltaRef());
-    m_deltaUnaccelerated = JsPoint::wrap(m_parent.deltaUnacceleratedRef());
+    m_delta = JsPoint::wrap(m_wrappee.deltaRef());
+    m_deltaUnaccelerated = JsPoint::wrap(m_wrappee.deltaUnacceleratedRef());
 }
 
 JsPointerMotionEvent &JsPointerMotionEvent::operator=(const JsPointerMotionEvent &other)
 {
-    m_parent = other.m_parent;
+    m_wrappee = other.m_wrappee;
     setupPointWrappers();
     return *this;
 }
 
 JsPointerMotionEvent &JsPointerMotionEvent::operator=(JsPointerMotionEvent &&other)
 {
-    std::swap(m_parent, other.m_parent);
+    std::swap(m_wrappee, other.m_wrappee);
     std::swap(m_delta, other.m_delta);
     std::swap(m_deltaUnaccelerated, other.m_deltaUnaccelerated);
     return *this;
 }
 
 JsPointerFrameEvent::JsPointerFrameEvent()
-    : m_parent({})
+    : m_wrappee({})
 {
 }
 
 JsPointerFrameEvent::JsPointerFrameEvent(JsInputDevice *sender)
-    : m_parent(sender->parent())
+    : m_wrappee(sender->wrappee())
 {
 }
 
-JsPointerFrameEvent::JsPointerFrameEvent(PointerFrameEvent parent)
-    : m_parent(std::move(parent))
+JsPointerFrameEvent::JsPointerFrameEvent(PointerFrameEvent wrappee)
+    : m_wrappee(std::move(wrappee))
 {
 }
 

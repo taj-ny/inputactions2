@@ -5,8 +5,8 @@
 namespace InputActions
 {
 
-JsInputEventContext::JsInputEventContext(InputEventContext &parent, Andromeda::Engine &engine)
-    : m_parent(&parent)
+JsInputEventContext::JsInputEventContext(InputEventContext &wrappee, Andromeda::Engine &engine)
+    : m_wrappee(&wrappee)
     , m_engine(engine)
 {
 }
@@ -18,7 +18,7 @@ bool JsInputEventContext::block() const
     if (!ensureObjectIsValid()) {
         return false;
     }
-    return m_parent->block();
+    return m_wrappee->block();
 }
 
 void JsInputEventContext::setBlock(bool value)
@@ -26,7 +26,7 @@ void JsInputEventContext::setBlock(bool value)
     if (!ensureObjectIsValid()) {
         return;
     }
-    m_parent->setBlock(value);
+    m_wrappee->setBlock(value);
 }
 
 bool JsInputEventContext::synthetic() const
@@ -34,17 +34,17 @@ bool JsInputEventContext::synthetic() const
     if (!ensureObjectIsValid()) {
         return false;
     }
-    return m_parent->synthetic();
+    return m_wrappee->synthetic();
 }
 
 void JsInputEventContext::invalidate()
 {
-    m_parent = {};
+    m_wrappee = {};
 }
 
 bool JsInputEventContext::ensureObjectIsValid() const
 {
-    if (!m_parent) {
+    if (!m_wrappee) {
         m_engine.qtEngine().throwError(QString("This C++ object referenced by this wrapper has been deleted and can no longer be used."));
         return false;
     }

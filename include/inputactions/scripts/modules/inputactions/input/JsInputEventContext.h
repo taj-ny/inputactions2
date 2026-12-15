@@ -21,7 +21,7 @@ class INPUTACTIONS_EXPORT JsInputEventContext : public QObject
     Q_PROPERTY(bool synthetic READ synthetic)
 
 public:
-    JsInputEventContext(InputEventContext &parent, Andromeda::Engine &engine);
+    JsInputEventContext(InputEventContext &wrappee, Andromeda::Engine &engine);
     ~JsInputEventContext();
 
     bool block() const;
@@ -34,7 +34,7 @@ public:
 private:
     bool ensureObjectIsValid() const;
 
-    InputEventContext *m_parent;
+    InputEventContext *m_wrappee;
     Andromeda::Engine &m_engine;
 };
 
