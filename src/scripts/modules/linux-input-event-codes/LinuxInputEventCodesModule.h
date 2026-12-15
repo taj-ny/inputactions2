@@ -1,16 +1,22 @@
 #pragma once
 
-#include <andromeda/modules/QJSValueBuiltinModule.h>
+#include <QJSValue>
+
+namespace Andromeda
+{
+class Engine;
+}
 
 namespace InputActions
 {
 
-class LinuxInputEventCodesModule : public Andromeda::QJSValueBuiltinModule
+class LinuxInputEventCodesModule
 {
 public:
-    LinuxInputEventCodesModule();
+    static QJSValue create(Andromeda::Engine &engine);
 
-    void initialize(QJSValue &self) override;
+private:
+    LinuxInputEventCodesModule() = default;
 };
 
 }

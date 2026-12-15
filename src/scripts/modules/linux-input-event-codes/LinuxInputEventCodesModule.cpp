@@ -1,19 +1,17 @@
 #include "LinuxInputEventCodesModule.h"
 #include "linux-input-event-codes.h"
+#include <andromeda/Engine.h>
 
 namespace InputActions
 {
 
-LinuxInputEventCodesModule::LinuxInputEventCodesModule()
-    : QJSValueBuiltinModule("linux/input-event-codes")
+QJSValue LinuxInputEventCodesModule::create(Andromeda::Engine &engine)
 {
-}
-
-void LinuxInputEventCodesModule::initialize(QJSValue &self)
-{
+    auto self = engine.qtEngine().newObject();
     for (const auto &[name, value] : LINUX_INPUT_EVENT_CODES) {
         self.setProperty(name, value);
     }
+    return self;
 }
 
 }

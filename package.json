@@ -1,0 +1,6 @@
+{
+  "name": "inputactions/types",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "types": "./ts-types/index.d.ts"
+}
