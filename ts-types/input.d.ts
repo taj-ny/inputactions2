@@ -18,7 +18,7 @@ declare module "inputactions" {
     interface InputDevice {
     }
 
-    interface InputEvent {
+    class InputEvent {
         sender: InputDevice;
     }
 

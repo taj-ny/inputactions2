@@ -47,10 +47,10 @@ public:
     void addDevice(InputDevice *device);
 
 protected:
-    bool keyboardKey(std::shared_ptr<InputDevice> sender, uint32_t key, bool state);
-    bool pointerButton(std::shared_ptr<InputDevice> sender, uint32_t button, bool state);
-    bool pointerFrame(std::shared_ptr<InputDevice> sender);
-    bool pointerMotion(std::shared_ptr<InputDevice> sender, QPointF delta, QPointF deltaUnaccelerated);
+    bool keyboardKey(InputDevice &sender, uint32_t key, bool state);
+    bool pointerButton(InputDevice &sender, uint32_t button, bool state);
+    bool pointerFrame(InputDevice &sender);
+    bool pointerMotion(InputDevice &sender, QPointF delta, QPointF deltaUnaccelerated);
 
     virtual void doEmitSyntheticEvent(const InputEvent &event) = 0;
 
@@ -59,7 +59,6 @@ protected:
 
 private:
     bool processEventInternal(const InputEvent &event, bool synthetic = false, InputEventHandler *start = {}, bool skipOne = false);
-    bool shouldIgnoreEvent(std::shared_ptr<InputDevice> sender);
 
     bool m_initialized{};
     bool m_ignoreEventsFromSource{};

@@ -3,7 +3,6 @@
 #include <QPointF>
 #include <cstdint>
 #include <inputactions/inputactions_export.h>
-#include <memory>
 
 namespace InputActions
 {
@@ -15,20 +14,20 @@ class INPUTACTIONS_EXPORT InputEvent
 public:
     virtual ~InputEvent() = default;
 
-    std::shared_ptr<InputDevice> sender() const { return m_sender; }
-    void setSender(std::shared_ptr<InputDevice> value) { m_sender = std::move(value); }
+    InputDevice &sender() const;
+    void setSender(InputDevice &value) { m_sender = &value; }
 
 protected:
-    InputEvent(std::shared_ptr<InputDevice> sender);
+    InputEvent(InputDevice &sender);
 
 private:
-    std::shared_ptr<InputDevice> m_sender;
+    InputDevice *m_sender;
 };
 
 class INPUTACTIONS_EXPORT KeyboardKeyEvent : public InputEvent
 {
 public:
-    KeyboardKeyEvent(std::shared_ptr<InputDevice> sender);
+    KeyboardKeyEvent(InputDevice &sender);
 
     uint32_t key() const { return m_key; }
     void setKey(uint32_t value) { m_key = value; }
@@ -44,7 +43,7 @@ private:
 class INPUTACTIONS_EXPORT PointerButtonEvent : public InputEvent
 {
 public:
-    PointerButtonEvent(std::shared_ptr<InputDevice> sender);
+    PointerButtonEvent(InputDevice &sender);
 
     uint32_t button() const { return m_button; }
     void setButton(uint32_t value) { m_button = value; }
@@ -60,7 +59,7 @@ private:
 class INPUTACTIONS_EXPORT PointerMotionEvent : public InputEvent
 {
 public:
-    PointerMotionEvent(std::shared_ptr<InputDevice> sender);
+    PointerMotionEvent(InputDevice &sender);
 
     QPointF delta() const { return m_delta; }
     QPointF &deltaRef() { return m_delta; }
@@ -78,7 +77,7 @@ private:
 class INPUTACTIONS_EXPORT PointerFrameEvent : public InputEvent
 {
 public:
-    PointerFrameEvent(std::shared_ptr<InputDevice> sender);
+    PointerFrameEvent(InputDevice &sender);
 };
 
 // class EvdevEvent

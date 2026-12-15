@@ -3,28 +3,33 @@
 namespace InputActions
 {
 
-InputEvent::InputEvent(std::shared_ptr<InputDevice> sender)
-    : m_sender(std::move(sender))
+InputEvent::InputEvent(InputDevice &sender)
+    : m_sender(&sender)
 {
 }
 
-KeyboardKeyEvent::KeyboardKeyEvent(std::shared_ptr<InputDevice> sender)
-    : InputEvent(std::move(sender))
+InputDevice &InputEvent::sender() const
+{
+    return *m_sender;
+}
+
+KeyboardKeyEvent::KeyboardKeyEvent(InputDevice &sender)
+    : InputEvent(sender)
 {
 }
 
-PointerButtonEvent::PointerButtonEvent(std::shared_ptr<InputDevice> sender)
-    : InputEvent(std::move(sender))
+PointerButtonEvent::PointerButtonEvent(InputDevice &sender)
+    : InputEvent(sender)
 {
 }
 
-PointerMotionEvent::PointerMotionEvent(std::shared_ptr<InputDevice> sender)
-    : InputEvent(std::move(sender))
+PointerMotionEvent::PointerMotionEvent(InputDevice &sender)
+    : InputEvent(sender)
 {
 }
 
-PointerFrameEvent::PointerFrameEvent(std::shared_ptr<InputDevice> sender)
-    : InputEvent(std::move(sender))
+PointerFrameEvent::PointerFrameEvent(InputDevice &sender)
+    : InputEvent(sender)
 {
 }
 

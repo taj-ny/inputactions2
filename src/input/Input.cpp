@@ -121,9 +121,9 @@ void Input::emitSyntheticEvent(const InputEvent &event)
     m_ignoreEventsFromSource = false;
 }
 
-bool Input::keyboardKey(std::shared_ptr<InputDevice> sender, uint32_t key, bool state)
+bool Input::keyboardKey(InputDevice &sender, uint32_t key, bool state)
 {
-    if (shouldIgnoreEvent(sender)) {
+    if (m_ignoreEventsFromSource) {
         return false;
     }
 
@@ -133,9 +133,9 @@ bool Input::keyboardKey(std::shared_ptr<InputDevice> sender, uint32_t key, bool 
     return processEventInternal(event);
 }
 
-bool Input::pointerButton(std::shared_ptr<InputDevice> sender, uint32_t button, bool state)
+bool Input::pointerButton(InputDevice &sender, uint32_t button, bool state)
 {
-    if (shouldIgnoreEvent(sender)) {
+    if (m_ignoreEventsFromSource) {
         return false;
     }
 
@@ -145,9 +145,9 @@ bool Input::pointerButton(std::shared_ptr<InputDevice> sender, uint32_t button, 
     return processEventInternal(event);
 }
 
-bool Input::pointerFrame(std::shared_ptr<InputDevice> sender)
+bool Input::pointerFrame(InputDevice &sender)
 {
-    if (shouldIgnoreEvent(sender)) {
+    if (m_ignoreEventsFromSource) {
         return false;
     }
 
@@ -155,9 +155,9 @@ bool Input::pointerFrame(std::shared_ptr<InputDevice> sender)
     return processEventInternal(event);
 }
 
-bool Input::pointerMotion(std::shared_ptr<InputDevice> sender, QPointF delta, QPointF deltaUnaccelerated)
+bool Input::pointerMotion(InputDevice &sender, QPointF delta, QPointF deltaUnaccelerated)
 {
-    if (shouldIgnoreEvent(sender)) {
+    if (m_ignoreEventsFromSource) {
         return false;
     }
 
@@ -165,11 +165,6 @@ bool Input::pointerMotion(std::shared_ptr<InputDevice> sender, QPointF delta, QP
     event.setDelta(std::move(delta));
     event.setDeltaUnaccelerated(std::move(delta));
     return processEventInternal(event);
-}
-
-bool Input::shouldIgnoreEvent(std::shared_ptr<InputDevice> sender)
-{
-    return m_ignoreEventsFromSource || !sender;
 }
 
 }

@@ -16,11 +16,6 @@ void JsInputEvent::setSender(JsInputDevice *sender)
     wrappee().setSender(sender->wrappee());
 }
 
-JsKeyboardKeyEvent::JsKeyboardKeyEvent()
-    : m_wrappee({})
-{
-}
-
 JsKeyboardKeyEvent::JsKeyboardKeyEvent(JsInputDevice *sender)
     : m_wrappee(sender->wrappee())
 {
@@ -33,27 +28,22 @@ JsKeyboardKeyEvent::JsKeyboardKeyEvent(KeyboardKeyEvent wrappee)
 
 uint32_t JsKeyboardKeyEvent::key() const
 {
-    return m_wrappee.key();
+    return m_wrappee->key();
 }
 
 void JsKeyboardKeyEvent::setKey(uint32_t value)
 {
-    m_wrappee.setKey(value);
+    m_wrappee->setKey(value);
 }
 
 bool JsKeyboardKeyEvent::state() const
 {
-    return m_wrappee.state();
+    return m_wrappee->state();
 }
 
 void JsKeyboardKeyEvent::setState(bool value)
 {
-    m_wrappee.setState(value);
-}
-
-JsPointerButtonEvent::JsPointerButtonEvent()
-    : m_wrappee({})
-{
+    m_wrappee->setState(value);
 }
 
 JsPointerButtonEvent::JsPointerButtonEvent(JsInputDevice *sender)
@@ -68,27 +58,22 @@ JsPointerButtonEvent::JsPointerButtonEvent(PointerButtonEvent wrappee)
 
 uint32_t JsPointerButtonEvent::button() const
 {
-    return m_wrappee.button();
+    return m_wrappee->button();
 }
 
 void JsPointerButtonEvent::setButton(uint32_t value)
 {
-    m_wrappee.setButton(value);
+    m_wrappee->setButton(value);
 }
 
 bool JsPointerButtonEvent::state() const
 {
-    return m_wrappee.state();
+    return m_wrappee->state();
 }
 
 void JsPointerButtonEvent::setState(bool value)
 {
-    m_wrappee.setState(value);
-}
-
-JsPointerMotionEvent::JsPointerMotionEvent()
-    : m_wrappee({})
-{
+    m_wrappee->setState(value);
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent(JsInputDevice *sender)
@@ -104,13 +89,11 @@ JsPointerMotionEvent::JsPointerMotionEvent(PointerMotionEvent wrappee)
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent(const JsPointerMotionEvent &other)
-    : m_wrappee({})
 {
     *this = other;
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent(JsPointerMotionEvent &&other)
-    : m_wrappee({})
 {
     *this = other;
 }
@@ -139,8 +122,8 @@ void JsPointerMotionEvent::setDeltaUnaccelerated(JsPoint value)
 
 void JsPointerMotionEvent::setupPointWrappers()
 {
-    m_delta = JsPoint::wrap(m_wrappee.deltaRef());
-    m_deltaUnaccelerated = JsPoint::wrap(m_wrappee.deltaUnacceleratedRef());
+    m_delta = JsPoint::wrap(m_wrappee->deltaRef());
+    m_deltaUnaccelerated = JsPoint::wrap(m_wrappee->deltaUnacceleratedRef());
 }
 
 JsPointerMotionEvent &JsPointerMotionEvent::operator=(const JsPointerMotionEvent &other)
@@ -156,11 +139,6 @@ JsPointerMotionEvent &JsPointerMotionEvent::operator=(JsPointerMotionEvent &&oth
     std::swap(m_delta, other.m_delta);
     std::swap(m_deltaUnaccelerated, other.m_deltaUnaccelerated);
     return *this;
-}
-
-JsPointerFrameEvent::JsPointerFrameEvent()
-    : m_wrappee({})
-{
 }
 
 JsPointerFrameEvent::JsPointerFrameEvent(JsInputDevice *sender)

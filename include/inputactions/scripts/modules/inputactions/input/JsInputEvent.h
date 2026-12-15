@@ -4,6 +4,7 @@
 #include <inputactions/input/InputEvent.h>
 #include <inputactions/inputactions_export.h>
 #include <inputactions/scripts/modules/inputactions/JsPoint.h>
+#include <optional>
 
 namespace Andromeda
 {
@@ -43,7 +44,7 @@ public:
     /**
      * For QVariant only. Creates an invalid object.
      */
-    JsKeyboardKeyEvent();
+    JsKeyboardKeyEvent() = default;
 
     Q_INVOKABLE JsKeyboardKeyEvent(JsInputDevice *sender);
     JsKeyboardKeyEvent(KeyboardKeyEvent wrappee);
@@ -54,11 +55,11 @@ public:
     bool state() const;
     void setState(bool value);
 
-    InputEvent &wrappee() override { return m_wrappee; }
-    const InputEvent &wrappee() const override { return m_wrappee; }
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
 
 private:
-    KeyboardKeyEvent m_wrappee;
+    std::optional<KeyboardKeyEvent> m_wrappee;
 };
 
 class INPUTACTIONS_EXPORT JsPointerButtonEvent : public JsInputEvent
@@ -72,7 +73,7 @@ public:
     /**
      * For QVariant only. Creates an invalid object.
      */
-    JsPointerButtonEvent();
+    JsPointerButtonEvent() = default;
 
     Q_INVOKABLE JsPointerButtonEvent(JsInputDevice *sender);
     JsPointerButtonEvent(PointerButtonEvent wrappee);
@@ -83,11 +84,11 @@ public:
     bool state() const;
     void setState(bool value);
 
-    InputEvent &wrappee() override { return m_wrappee; }
-    const InputEvent &wrappee() const override { return m_wrappee; }
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
 
 private:
-    PointerButtonEvent m_wrappee;
+    std::optional<PointerButtonEvent> m_wrappee;
 };
 
 class INPUTACTIONS_EXPORT JsPointerMotionEvent : public JsInputEvent
@@ -101,7 +102,7 @@ public:
     /**
      * For QVariant only. Creates an invalid object.
      */
-    JsPointerMotionEvent();
+    JsPointerMotionEvent() = default;
 
     Q_INVOKABLE JsPointerMotionEvent(JsInputDevice *sender);
     JsPointerMotionEvent(PointerMotionEvent wrappee);
@@ -115,8 +116,8 @@ public:
     JsPoint deltaUnaccelerated() const;
     void setDeltaUnaccelerated(JsPoint value);
 
-    InputEvent &wrappee() override { return m_wrappee; }
-    const InputEvent &wrappee() const override { return m_wrappee; }
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
 
     JsPointerMotionEvent &operator=(const JsPointerMotionEvent &);
     JsPointerMotionEvent &operator=(JsPointerMotionEvent &&);
@@ -124,7 +125,7 @@ public:
 private:
     void setupPointWrappers();
 
-    PointerMotionEvent m_wrappee;
+    std::optional<PointerMotionEvent> m_wrappee;
     JsPoint m_delta;
     JsPoint m_deltaUnaccelerated;
 };
@@ -137,16 +138,16 @@ public:
     /**
      * For QVariant only. Creates an invalid object.
      */
-    JsPointerFrameEvent();
+    JsPointerFrameEvent() = default;
 
     Q_INVOKABLE JsPointerFrameEvent(JsInputDevice *sender);
     JsPointerFrameEvent(PointerFrameEvent wrappee);
 
-    InputEvent &wrappee() override { return m_wrappee; }
-    const InputEvent &wrappee() const override { return m_wrappee; }
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
 
 private:
-    PointerFrameEvent m_wrappee;
+    std::optional<PointerFrameEvent> m_wrappee;
 };
 
 }

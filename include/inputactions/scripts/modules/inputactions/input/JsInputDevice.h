@@ -15,14 +15,14 @@ class INPUTACTIONS_EXPORT JsInputDevice : public QObject
     Q_PROPERTY(QString name READ name)
 
 public:
-    JsInputDevice(std::shared_ptr<InputDevice> wrappee);
+    JsInputDevice(InputDevice &wrappee);
 
     QString name() const;
 
-    std::shared_ptr<InputDevice> wrappee() const { return m_wrappee; }
+    InputDevice &wrappee() const { return m_wrappee; }
 
 private:
-    std::shared_ptr<InputDevice> m_wrappee;
+    InputDevice &m_wrappee;
 };
 
 }
