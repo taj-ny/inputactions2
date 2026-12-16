@@ -55,14 +55,16 @@ void Input::reset()
     m_eventHandlerChain.clear();
 }
 
-void Input::addDevice(InputDevice *device)
+void Input::addDevice(InputDevice &device)
 {
-    m_devices.push_back(device);
+    m_devices.push_back(&device);
+    Q_EMIT deviceAdded(device);
 }
 
-void Input::removeDevice(const InputDevice *device)
+void Input::removeDevice(InputDevice &device)
 {
-    std::erase(m_devices, device);
+    Q_EMIT deviceRemoved(device);
+    std::erase(m_devices, &device);
 }
 
 void Input::processEvent(const InputEvent &event, InputEventHandler *start, bool skipOne)

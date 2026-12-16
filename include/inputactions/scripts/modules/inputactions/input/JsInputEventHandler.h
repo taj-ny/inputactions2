@@ -12,6 +12,7 @@ class Engine;
 namespace InputActions
 {
 
+class JsInput;
 class JsInputEventContext;
 class JsKeyboardKeyEvent;
 class JsPointerButtonEvent;
@@ -21,7 +22,7 @@ class JsPointerMotionEvent;
 class INPUTACTIONS_EXPORT JsInputEventHandler : public InputEventHandler
 {
 public:
-    JsInputEventHandler(QJSValue object, Andromeda::Engine &engine);
+    JsInputEventHandler(QJSValue object, JsInput &input, Andromeda::Engine &engine);
 
     QJSValue object() const { return m_object; }
 
@@ -42,6 +43,7 @@ private:
     std::function<void(const JsPointerFrameEvent &, JsInputEventContext &)> m_pointerFrameHandler;
     std::function<void(const JsPointerMotionEvent &, JsInputEventContext &)> m_pointerMotionHandler;
 
+    JsInput &m_input;
     Andromeda::Engine &m_engine;
 };
 

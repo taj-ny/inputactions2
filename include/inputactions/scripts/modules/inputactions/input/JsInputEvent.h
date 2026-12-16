@@ -20,17 +20,21 @@ class INPUTACTIONS_EXPORT JsInputEvent
 {
     Q_GADGET
 
-    Q_PROPERTY(JsInputDevice *sender READ sender WRITE setSender)
+    Q_PROPERTY(QJSValue sender READ sender WRITE setSender)
 
 public:
-    JsInputDevice *sender() const;
-    void setSender(JsInputDevice *value);
+    QJSValue sender() const;
+    void setSender(QJSValue value);
 
     virtual InputEvent &wrappee() = 0;
     virtual const InputEvent &wrappee() const = 0;
 
 protected:
-    JsInputEvent() = default;
+    JsInputEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+
+private:
+    JsInputDevice *m_sender;
+    Andromeda::Engine *m_engine;
 };
 
 class INPUTACTIONS_EXPORT JsKeyboardKeyEvent : public JsInputEvent
@@ -44,10 +48,10 @@ public:
     /**
      * For QVariant only. Creates an invalid object.
      */
-    JsKeyboardKeyEvent() = default;
+    JsKeyboardKeyEvent();
 
-    Q_INVOKABLE JsKeyboardKeyEvent(JsInputDevice *sender);
-    JsKeyboardKeyEvent(KeyboardKeyEvent wrappee);
+    Q_INVOKABLE JsKeyboardKeyEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsKeyboardKeyEvent(KeyboardKeyEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
 
     uint32_t key() const;
     void setKey(uint32_t value);
@@ -73,10 +77,10 @@ public:
     /**
      * For QVariant only. Creates an invalid object.
      */
-    JsPointerButtonEvent() = default;
+    JsPointerButtonEvent();
 
-    Q_INVOKABLE JsPointerButtonEvent(JsInputDevice *sender);
-    JsPointerButtonEvent(PointerButtonEvent wrappee);
+    Q_INVOKABLE JsPointerButtonEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsPointerButtonEvent(PointerButtonEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
 
     uint32_t button() const;
     void setButton(uint32_t value);
@@ -102,10 +106,10 @@ public:
     /**
      * For QVariant only. Creates an invalid object.
      */
-    JsPointerMotionEvent() = default;
+    JsPointerMotionEvent();
 
-    Q_INVOKABLE JsPointerMotionEvent(JsInputDevice *sender);
-    JsPointerMotionEvent(PointerMotionEvent wrappee);
+    Q_INVOKABLE JsPointerMotionEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsPointerMotionEvent(PointerMotionEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
 
     JsPointerMotionEvent(const JsPointerMotionEvent &);
     JsPointerMotionEvent(JsPointerMotionEvent &&);
@@ -138,10 +142,10 @@ public:
     /**
      * For QVariant only. Creates an invalid object.
      */
-    JsPointerFrameEvent() = default;
+    JsPointerFrameEvent();
 
-    Q_INVOKABLE JsPointerFrameEvent(JsInputDevice *sender);
-    JsPointerFrameEvent(PointerFrameEvent wrappee);
+    Q_INVOKABLE JsPointerFrameEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsPointerFrameEvent(PointerFrameEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
 
     InputEvent &wrappee() override { return *m_wrappee; }
     const InputEvent &wrappee() const override { return *m_wrappee; }
@@ -151,5 +155,3 @@ private:
 };
 
 }
-
-Q_DECLARE_METATYPE(InputActions::JsPointerMotionEvent)

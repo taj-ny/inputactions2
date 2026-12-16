@@ -2,5 +2,8 @@
   "name": "inputactions/types",
   "version": "1.0.0",
   "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "andromeda": "git+https://codeberg.org/taj_ny/andromeda"
+  },
   "types": "./ts-types/index.d.ts"
 }

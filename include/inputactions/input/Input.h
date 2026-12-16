@@ -44,7 +44,9 @@ public:
      */
     virtual void reset();
 
-    void addDevice(InputDevice *device);
+Q_SIGNALS:
+    void deviceAdded(InputDevice &device);
+    void deviceRemoved(InputDevice &device);
 
 protected:
     bool keyboardKey(InputDevice &sender, uint32_t key, bool state);
@@ -55,7 +57,9 @@ protected:
     virtual void doEmitSyntheticEvent(const InputEvent &event) = 0;
 
     virtual void doInitialize() {}
-    virtual void removeDevice(const InputDevice *device);
+
+    void addDevice(InputDevice &device);
+    void removeDevice(InputDevice &device);
 
 private:
     bool processEventInternal(const InputEvent &event, bool synthetic = false, InputEventHandler *start = {}, bool skipOne = false);

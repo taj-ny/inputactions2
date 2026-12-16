@@ -6,23 +6,44 @@
 namespace InputActions
 {
 
-JsInputDevice *JsInputEvent::sender() const
+JsInputEvent::JsInputEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : m_sender(sender)
+    , m_engine(engine)
 {
-    return new JsInputDevice(wrappee().sender());
 }
 
-void JsInputEvent::setSender(JsInputDevice *sender)
+QJSValue JsInputEvent::sender() const
 {
+    return m_sender->jsValue();
+}
+
+void JsInputEvent::setSender(QJSValue value)
+{
+    const auto variant = value.toVariant();
+    if (!variant.canConvert(QMetaType::fromType<JsInputDevice *>())) {
+        m_engine->qtEngine().throwError(QJSValue::TypeError);
+        return;
+    }
+
+    auto *sender = variant.value<JsInputDevice *>();
     wrappee().setSender(sender->wrappee());
+    m_sender = sender;
 }
 
-JsKeyboardKeyEvent::JsKeyboardKeyEvent(JsInputDevice *sender)
-    : m_wrappee(sender->wrappee())
+JsKeyboardKeyEvent::JsKeyboardKeyEvent()
+    : JsInputEvent({}, {})
 {
 }
 
-JsKeyboardKeyEvent::JsKeyboardKeyEvent(KeyboardKeyEvent wrappee)
-    : m_wrappee(std::move(wrappee))
+JsKeyboardKeyEvent::JsKeyboardKeyEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+}
+
+JsKeyboardKeyEvent::JsKeyboardKeyEvent(KeyboardKeyEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(std::move(wrappee))
 {
 }
 
@@ -46,13 +67,20 @@ void JsKeyboardKeyEvent::setState(bool value)
     m_wrappee->setState(value);
 }
 
-JsPointerButtonEvent::JsPointerButtonEvent(JsInputDevice *sender)
-    : m_wrappee(sender->wrappee())
+JsPointerButtonEvent::JsPointerButtonEvent()
+    : JsInputEvent({}, {})
 {
 }
 
-JsPointerButtonEvent::JsPointerButtonEvent(PointerButtonEvent wrappee)
-    : m_wrappee(std::move(wrappee))
+JsPointerButtonEvent::JsPointerButtonEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+}
+
+JsPointerButtonEvent::JsPointerButtonEvent(PointerButtonEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(std::move(wrappee))
 {
 }
 
@@ -76,24 +104,33 @@ void JsPointerButtonEvent::setState(bool value)
     m_wrappee->setState(value);
 }
 
-JsPointerMotionEvent::JsPointerMotionEvent(JsInputDevice *sender)
-    : m_wrappee(sender->wrappee())
+JsPointerMotionEvent::JsPointerMotionEvent()
+    : JsInputEvent({}, {})
+{
+}
+
+JsPointerMotionEvent::JsPointerMotionEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
 {
     setupPointWrappers();
 }
 
-JsPointerMotionEvent::JsPointerMotionEvent(PointerMotionEvent wrappee)
-    : m_wrappee(std::move(wrappee))
+JsPointerMotionEvent::JsPointerMotionEvent(PointerMotionEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(std::move(wrappee))
 {
     setupPointWrappers();
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent(const JsPointerMotionEvent &other)
+    : JsInputEvent({}, {})
 {
     *this = other;
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent(JsPointerMotionEvent &&other)
+    : JsInputEvent({}, {})
 {
     *this = other;
 }
@@ -128,6 +165,7 @@ void JsPointerMotionEvent::setupPointWrappers()
 
 JsPointerMotionEvent &JsPointerMotionEvent::operator=(const JsPointerMotionEvent &other)
 {
+    setSender(other.sender());
     m_wrappee = other.m_wrappee;
     setupPointWrappers();
     return *this;
@@ -135,19 +173,30 @@ JsPointerMotionEvent &JsPointerMotionEvent::operator=(const JsPointerMotionEvent
 
 JsPointerMotionEvent &JsPointerMotionEvent::operator=(JsPointerMotionEvent &&other)
 {
+    auto tmpSender = sender();
+    setSender(other.sender());
+    other.setSender(tmpSender);
+
     std::swap(m_wrappee, other.m_wrappee);
     std::swap(m_delta, other.m_delta);
     std::swap(m_deltaUnaccelerated, other.m_deltaUnaccelerated);
     return *this;
 }
 
-JsPointerFrameEvent::JsPointerFrameEvent(JsInputDevice *sender)
-    : m_wrappee(sender->wrappee())
+JsPointerFrameEvent::JsPointerFrameEvent()
+    : JsInputEvent({}, {})
 {
 }
 
-JsPointerFrameEvent::JsPointerFrameEvent(PointerFrameEvent wrappee)
-    : m_wrappee(std::move(wrappee))
+JsPointerFrameEvent::JsPointerFrameEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+}
+
+JsPointerFrameEvent::JsPointerFrameEvent(PointerFrameEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(std::move(wrappee))
 {
 }
 

@@ -1,7 +1,17 @@
 declare module "inputactions" {
+    import { Signal } from "andromeda";
+
     const input: Input;
 
     interface Input {
+        /**
+         * This property always returns a new array.
+         */
+        readonly devices: InputDevice[];
+
+        readonly deviceAdded: Signal<[device: InputDevice]>;
+        readonly deviceRemoved: Signal<[device: InputDevice]>;
+
         /**
          * @param handler May be installed multiple times.
          * @param position If a different handler with the specified position already exists, this handler will be installed before.
@@ -16,9 +26,10 @@ declare module "inputactions" {
     }
 
     interface InputDevice {
+        readonly name: string;
     }
 
-    class InputEvent {
+    abstract class InputEvent {
         sender: InputDevice;
     }
 

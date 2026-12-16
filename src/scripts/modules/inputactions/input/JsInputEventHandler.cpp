@@ -1,6 +1,7 @@
 #include <andromeda/Engine.h>
 #include <inputactions/input/InputEvent.h>
 #include <inputactions/input/InputEventContext.h>
+#include <inputactions/scripts/modules/inputactions/input/JsInput.h>
 #include <inputactions/scripts/modules/inputactions/input/JsInputEvent.h>
 #include <inputactions/scripts/modules/inputactions/input/JsInputEventContext.h>
 #include <inputactions/scripts/modules/inputactions/input/JsInputEventHandler.h>
@@ -8,8 +9,9 @@
 namespace InputActions
 {
 
-JsInputEventHandler::JsInputEventHandler(QJSValue object, Andromeda::Engine &engine)
+JsInputEventHandler::JsInputEventHandler(QJSValue object, JsInput &input, Andromeda::Engine &engine)
     : m_object(std::move(object))
+    , m_input(input)
     , m_engine(engine)
 {
 }
@@ -57,7 +59,7 @@ void JsInputEventHandler::keyboardKey(const KeyboardKeyEvent &event, InputEventC
     if (!m_keyboardKeyHandler) {
         return;
     }
-    processEvent(m_engine, m_keyboardKeyHandler, JsKeyboardKeyEvent(event), context);
+    processEvent(m_engine, m_keyboardKeyHandler, JsKeyboardKeyEvent(event, m_input.wrapperForDevice(event.sender()), m_engine), context);
 }
 
 void JsInputEventHandler::pointerButton(const PointerButtonEvent &event, InputEventContext &context)
@@ -65,7 +67,7 @@ void JsInputEventHandler::pointerButton(const PointerButtonEvent &event, InputEv
     if (!m_pointerButtonHandler) {
         return;
     }
-    processEvent(m_engine, m_pointerButtonHandler, JsPointerButtonEvent(event), context);
+    processEvent(m_engine, m_pointerButtonHandler, JsPointerButtonEvent(event, m_input.wrapperForDevice(event.sender()), m_engine), context);
 }
 
 void JsInputEventHandler::pointerFrame(const PointerFrameEvent &event, InputEventContext &context)
@@ -73,7 +75,7 @@ void JsInputEventHandler::pointerFrame(const PointerFrameEvent &event, InputEven
     if (!m_pointerFrameHandler) {
         return;
     }
-    processEvent(m_engine, m_pointerFrameHandler, JsPointerFrameEvent(event), context);
+    processEvent(m_engine, m_pointerFrameHandler, JsPointerFrameEvent(event, m_input.wrapperForDevice(event.sender()), m_engine), context);
 }
 
 void JsInputEventHandler::pointerMotion(const PointerMotionEvent &event, InputEventContext &context)
@@ -81,7 +83,7 @@ void JsInputEventHandler::pointerMotion(const PointerMotionEvent &event, InputEv
     if (!m_pointerMotionHandler) {
         return;
     }
-    processEvent(m_engine, m_pointerMotionHandler, JsPointerMotionEvent(event), context);
+    processEvent(m_engine, m_pointerMotionHandler, JsPointerMotionEvent(event, m_input.wrapperForDevice(event.sender()), m_engine), context);
 }
 
 }

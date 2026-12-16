@@ -8,6 +8,4 @@ InputDevice::InputDevice(QString name)
 {
 }
 
-InputDevice::~InputDevice() = default;
-
 }
