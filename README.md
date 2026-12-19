@@ -1,6 +1,6 @@
 # InputActions²
 Library for processing, filtering and emitting input events with C++/JavaScript extension support. A fork of [InputActions](https://github.com/InputActions)
-but without declarative configuration, though I may write a plugin for that eventually.
+but without declarative configuration.
 
 Features:
 - input processing can be done in C++ or JavaScript
@@ -11,6 +11,7 @@ Features:
 # Dependencies
 - [Andromeda](https://github.com/taj-ny/andromeda)
 - Qt 6
+    - Core
     - DBus
 
 # Hosts
