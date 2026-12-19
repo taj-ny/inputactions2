@@ -118,19 +118,13 @@ JsPointerMotionEvent::JsPointerMotionEvent(JsInputDevice *sender, Andromeda::Eng
 
 JsPointerMotionEvent::JsPointerMotionEvent(PointerMotionEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
-    , m_wrappee(std::move(wrappee))
+    , m_wrappee(wrappee)
 {
     setupPointWrappers();
 }
 
 JsPointerMotionEvent::JsPointerMotionEvent(const JsPointerMotionEvent &other)
-    : JsInputEvent({}, {})
-{
-    *this = other;
-}
-
-JsPointerMotionEvent::JsPointerMotionEvent(JsPointerMotionEvent &&other)
-    : JsInputEvent({}, {})
+    : JsPointerMotionEvent()
 {
     *this = other;
 }
@@ -165,21 +159,9 @@ void JsPointerMotionEvent::setupPointWrappers()
 
 JsPointerMotionEvent &JsPointerMotionEvent::operator=(const JsPointerMotionEvent &other)
 {
-    setSender(other.sender());
+    *static_cast<JsInputEvent *>(this) = other;
     m_wrappee = other.m_wrappee;
     setupPointWrappers();
-    return *this;
-}
-
-JsPointerMotionEvent &JsPointerMotionEvent::operator=(JsPointerMotionEvent &&other)
-{
-    auto tmpSender = sender();
-    setSender(other.sender());
-    other.setSender(tmpSender);
-
-    std::swap(m_wrappee, other.m_wrappee);
-    std::swap(m_delta, other.m_delta);
-    std::swap(m_deltaUnaccelerated, other.m_deltaUnaccelerated);
     return *this;
 }
 
@@ -198,6 +180,67 @@ JsPointerFrameEvent::JsPointerFrameEvent(PointerFrameEvent wrappee, JsInputDevic
     : JsInputEvent(sender, &engine)
     , m_wrappee(std::move(wrappee))
 {
+}
+
+JsPointerScrollWheelEvent::JsPointerScrollWheelEvent()
+    : JsInputEvent({}, {})
+{
+}
+
+JsPointerScrollWheelEvent::JsPointerScrollWheelEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+    setupPointWrappers();
+}
+
+JsPointerScrollWheelEvent::JsPointerScrollWheelEvent(PointerScrollWheelEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(wrappee)
+{
+    setupPointWrappers();
+}
+
+JsPointerScrollWheelEvent::JsPointerScrollWheelEvent(const JsPointerScrollWheelEvent &other)
+    : JsPointerScrollWheelEvent()
+{
+    *this = other;
+}
+
+JsPoint JsPointerScrollWheelEvent::delta() const
+{
+    return m_delta;
+}
+
+void JsPointerScrollWheelEvent::setDelta(JsPoint value)
+{
+    m_delta.setX(value.x());
+    m_delta.setY(value.y());
+}
+
+JsPoint JsPointerScrollWheelEvent::deltaV120() const
+{
+    return m_deltaV120;
+}
+
+void JsPointerScrollWheelEvent::setDeltaV120(JsPoint value)
+{
+    m_deltaV120.setX(value.x());
+    m_deltaV120.setY(value.y());
+}
+
+void JsPointerScrollWheelEvent::setupPointWrappers()
+{
+    m_delta = JsPoint::wrap(m_wrappee->deltaRef());
+    m_deltaV120 = JsPoint::wrap(m_wrappee->deltaV120Ref());
+}
+
+JsPointerScrollWheelEvent &JsPointerScrollWheelEvent::operator=(const JsPointerScrollWheelEvent &other)
+{
+    *static_cast<JsInputEvent *>(this) = other;
+    m_wrappee = other.m_wrappee;
+    setupPointWrappers();
+    return *this;
 }
 
 }

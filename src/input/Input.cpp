@@ -25,7 +25,7 @@ Input::~Input() = default;
 void Input::installInputEventHandler(InputEventHandler &handler, uint32_t position)
 {
     auto it = std::upper_bound(m_eventHandlerChain.begin(), m_eventHandlerChain.end(), position, [](uint32_t position, const auto &handler) {
-        return handler->position < position;
+        return position < handler->position;
     });
 
     m_eventHandlerChain.insert(it, std::make_unique<InstalledInputEventHandler>(InstalledInputEventHandler{.handler = handler, .position = position}));
@@ -33,7 +33,7 @@ void Input::installInputEventHandler(InputEventHandler &handler, uint32_t positi
 
 void Input::uninstallInputEventHandler(InputEventHandler &handler)
 {
-    std::erase_if(m_eventHandlerChain, [handler](const auto &installedHandler) {
+    std::erase_if(m_eventHandlerChain, [&handler](const auto &installedHandler) {
         return &installedHandler->handler == &handler;
     });
 }
@@ -90,6 +90,10 @@ bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputE
     } else if (const auto *pointerMotionEvent = dynamic_cast<const PointerMotionEvent *>(&event)) {
         caller = [pointerMotionEvent](auto &handler, auto &context) {
             handler.pointerMotion(*pointerMotionEvent, context);
+        };
+    } else if (const auto *pointerScrollWheelEvent = dynamic_cast<const PointerScrollWheelEvent *>(&event)) {
+        caller = [pointerScrollWheelEvent](auto &handler, auto &context) {
+            handler.pointerScrollWheel(*pointerScrollWheelEvent, context);
         };
     }
 
@@ -166,6 +170,18 @@ bool Input::pointerMotion(InputDevice &sender, QPointF delta, QPointF deltaUnacc
     PointerMotionEvent event(sender);
     event.setDelta(std::move(delta));
     event.setDeltaUnaccelerated(std::move(delta));
+    return processEventInternal(event);
+}
+
+bool Input::pointerScrollWheel(InputDevice &sender, QPointF delta, QPointF deltaV120)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    PointerScrollWheelEvent event(sender);
+    event.setDelta(delta);
+    event.setDeltaV120(deltaV120);
     return processEventInternal(event);
 }
 

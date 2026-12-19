@@ -18,6 +18,7 @@ class JsKeyboardKeyEvent;
 class JsPointerButtonEvent;
 class JsPointerFrameEvent;
 class JsPointerMotionEvent;
+class JsPointerScrollWheelEvent;
 
 class INPUTACTIONS_EXPORT JsInputEventHandler : public InputEventHandler
 {
@@ -34,6 +35,7 @@ public:
     void pointerButton(const PointerButtonEvent &event, InputEventContext &context) override;
     void pointerFrame(const PointerFrameEvent &event, InputEventContext &context) override;
     void pointerMotion(const PointerMotionEvent &event, InputEventContext &context) override;
+    void pointerScrollWheel(const PointerScrollWheelEvent &event, InputEventContext &context) override;
 
 private:
     QJSValue m_object;
@@ -42,6 +44,7 @@ private:
     std::function<void(const JsPointerButtonEvent &, JsInputEventContext &)> m_pointerButtonHandler;
     std::function<void(const JsPointerFrameEvent &, JsInputEventContext &)> m_pointerFrameHandler;
     std::function<void(const JsPointerMotionEvent &, JsInputEventContext &)> m_pointerMotionHandler;
+    std::function<void(const JsPointerScrollWheelEvent &, JsInputEventContext &)> m_pointerScrollWheelHandler;
 
     JsInput &m_input;
     Andromeda::Engine &m_engine;

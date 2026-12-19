@@ -20,14 +20,14 @@ void JsInputEventHandler::initialize()
 {
     if (const auto acceptsEventFunc = m_object.property("acceptsEvent"); acceptsEventFunc.isCallable()) {
         m_acceptsEventHandler = [this, acceptsEventFunc = std::move(acceptsEventFunc)](const auto &event) {
-            return m_engine.catchCall(acceptsEventFunc, {m_engine.qtEngine().toScriptValue(event)}).toBool();
+            return m_engine.catchCallWithInstance(acceptsEventFunc, m_object, {m_engine.qtEngine().toScriptValue(event)}).toBool();
         };
     }
 
     const auto setupHandler = [this](auto &handler, const QString &name) {
         if (const auto handlerFunc = m_object.property(name); handlerFunc.isCallable()) {
             handler = [this, handlerFunc = std::move(handlerFunc)](const auto &event, auto &context) {
-                m_engine.catchCall(handlerFunc, {m_engine.qtEngine().toScriptValue(event), m_engine.qtEngine().newQObject(&context)});
+                m_engine.catchCallWithInstance(handlerFunc, m_object, {m_engine.qtEngine().toScriptValue(event), m_engine.qtEngine().newQObject(&context)});
             };
         }
     };
@@ -35,6 +35,7 @@ void JsInputEventHandler::initialize()
     setupHandler(m_pointerButtonHandler, "pointerButton");
     setupHandler(m_pointerFrameHandler, "pointerFrame");
     setupHandler(m_pointerMotionHandler, "pointerMotion");
+    setupHandler(m_pointerScrollWheelHandler, "pointerScrollWheel");
 }
 
 bool JsInputEventHandler::acceptsEvent(const InputEvent &event)
@@ -84,6 +85,14 @@ void JsInputEventHandler::pointerMotion(const PointerMotionEvent &event, InputEv
         return;
     }
     processEvent(m_engine, m_pointerMotionHandler, JsPointerMotionEvent(event, m_input.wrapperForDevice(event.sender()), m_engine), context);
+}
+
+void JsInputEventHandler::pointerScrollWheel(const PointerScrollWheelEvent &event, InputEventContext &context)
+{
+    if (!m_pointerScrollWheelHandler) {
+        return;
+    }
+    processEvent(m_engine, m_pointerScrollWheelHandler, JsPointerScrollWheelEvent(event, m_input.wrapperForDevice(event.sender()), m_engine), context);
 }
 
 }

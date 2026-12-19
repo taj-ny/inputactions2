@@ -11,14 +11,18 @@ namespace InputActions
 {
 
 Config::Config()
-    : m_input(InputActionsHost::instance().createInput())
-    , m_jsEngine(std::make_unique<Andromeda::Engine>())
-    , m_extensionManager(std::make_unique<Andromeda::ExtensionManager>(*m_jsEngine))
+    : m_input(InputActionsHost::instance().createInput().release())
+    , m_jsEngine(new Andromeda::Engine())
+    , m_extensionManager(new Andromeda::ExtensionManager(*m_jsEngine))
 {
+    m_input->setParent(this);
+    m_jsEngine->setParent(this);
+    m_extensionManager->setParent(this);
+
     m_jsEngine->qtEngine().installExtensions(QJSEngine::ConsoleExtension | QJSEngine::GarbageCollectionExtension);
 
     // temporary solution
-    connect(m_jsEngine.get(), &Andromeda::Engine::unhandledError, this, [](const auto &e) {
+    connect(m_jsEngine, &Andromeda::Engine::unhandledError, this, [](const auto &e) {
         qWarning() << e.what();
     });
 
@@ -35,6 +39,7 @@ Config::~Config() = default;
 
 QFuture<void> Config::destroyAndDeleteLater()
 {
+    m_input->reset();
     return m_extensionManager->executeUnloadPhase().then([this]() {
         deleteLater();
     });

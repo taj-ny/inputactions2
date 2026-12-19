@@ -9,7 +9,13 @@ declare module "inputactions" {
          */
         readonly devices: InputDevice[];
 
+        /**
+         * This signal is also called for all existing devices after the inputActionsInit phase, even though no devices are added physically.
+         */
         readonly deviceAdded: Signal<[device: InputDevice]>;
+        /**
+         * This signal is also called for all existing devices before the unload phase, even though no devices are removed physically.
+         */
         readonly deviceRemoved: Signal<[device: InputDevice]>;
 
         /**
@@ -75,10 +81,8 @@ declare module "inputactions" {
         keyboardKey?(event: KeyboardKeyEvent, context: InputEventContext): void;
         pointerButton?(event: PointerButtonEvent, context: InputEventContext): void;
         pointerFrame?(event: PointerFrameEvent, context: InputEventContext): void;
-        /**
-         * Emitting synthetic pointer motion events inside this handler is not supported due to KWin processes them.
-         */
         pointerMotion?(event: PointerMotionEvent, context: InputEventContext): void;
+        pointerScrollWheel?(event: PointerScrollWheelEvent, context: InputEventContext): void;
     }
 
     class KeyboardKeyEvent extends InputEvent {
@@ -125,6 +129,13 @@ declare module "inputactions" {
          * This property always returns the same object instance. Assigning a new value will not replace the instance, but only update its properties.
          */
         deltaUnaccelerated: Point;
+
+        constructor(sender: InputDevice);
+    }
+
+    class PointerScrollWheelEvent extends InputEvent {
+        delta: Point;
+        deltaV120: Point;
 
         constructor(sender: InputDevice);
     }

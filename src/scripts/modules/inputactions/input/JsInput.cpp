@@ -51,7 +51,7 @@ void JsInput::processEvent(QJSValue event, QJSValue startObject, bool skipOne)
     }
 
     const auto variant = event.toVariant();
-    const auto &actualEvent = *static_cast<const JsInputEvent *>(variant.data());
+    const auto &actualEvent = variant.data_ptr().get<JsInputEvent>();
     m_wrappee.processEvent(actualEvent.wrappee(), start, skipOne);
 }
 

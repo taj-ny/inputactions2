@@ -12,6 +12,7 @@ class KeyboardKeyEvent;
 class PointerButtonEvent;
 class PointerFrameEvent;
 class PointerMotionEvent;
+class PointerScrollWheelEvent;
 
 class INPUTACTIONS_EXPORT InputEventHandler
 {
@@ -25,6 +26,7 @@ public:
     virtual void pointerButton(const PointerButtonEvent &event, InputEventContext &context) {}
     virtual void pointerFrame(const PointerFrameEvent &event, InputEventContext &context) {}
     virtual void pointerMotion(const PointerMotionEvent &event, InputEventContext &context) {}
+    virtual void pointerScrollWheel(const PointerScrollWheelEvent &event, InputEventContext &context) {}
 
 protected:
     InputEventHandler() = default;

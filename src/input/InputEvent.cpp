@@ -33,4 +33,9 @@ PointerFrameEvent::PointerFrameEvent(InputDevice &sender)
 {
 }
 
+PointerScrollWheelEvent::PointerScrollWheelEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
 }

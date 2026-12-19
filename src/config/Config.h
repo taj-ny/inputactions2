@@ -31,9 +31,9 @@ public:
     QFuture<void> destroyAndDeleteLater();
 
 private:
-    std::unique_ptr<Input> m_input;
-    std::unique_ptr<Andromeda::Engine> m_jsEngine;
-    std::unique_ptr<Andromeda::ExtensionManager> m_extensionManager;
+    Input *m_input;
+    Andromeda::Engine *m_jsEngine;
+    Andromeda::ExtensionManager *m_extensionManager;
 };
 
 }

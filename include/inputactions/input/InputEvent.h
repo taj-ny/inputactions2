@@ -80,6 +80,24 @@ public:
     PointerFrameEvent(InputDevice &sender);
 };
 
+class INPUTACTIONS_EXPORT PointerScrollWheelEvent : public InputEvent
+{
+public:
+    PointerScrollWheelEvent(InputDevice &sender);
+
+    QPointF delta() const { return m_delta; }
+    QPointF &deltaRef() { return m_delta; }
+    void setDelta(QPointF value) { m_delta = value; }
+
+    QPointF deltaV120() const { return m_deltaV120; }
+    QPointF &deltaV120Ref() { return m_deltaV120; }
+    void setDeltaV120(QPointF value) { m_deltaV120 = value; }
+
+private:
+    QPointF m_delta;
+    QPointF m_deltaV120;
+};
+
 // class EvdevEvent
 // {
 // public:

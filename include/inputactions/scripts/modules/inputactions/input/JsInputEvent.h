@@ -112,7 +112,6 @@ public:
     JsPointerMotionEvent(PointerMotionEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
 
     JsPointerMotionEvent(const JsPointerMotionEvent &);
-    JsPointerMotionEvent(JsPointerMotionEvent &&);
 
     JsPoint delta() const;
     void setDelta(JsPoint value);
@@ -124,7 +123,6 @@ public:
     const InputEvent &wrappee() const override { return *m_wrappee; }
 
     JsPointerMotionEvent &operator=(const JsPointerMotionEvent &);
-    JsPointerMotionEvent &operator=(JsPointerMotionEvent &&);
 
 private:
     void setupPointWrappers();
@@ -152,6 +150,43 @@ public:
 
 private:
     std::optional<PointerFrameEvent> m_wrappee;
+};
+
+class INPUTACTIONS_EXPORT JsPointerScrollWheelEvent : public JsInputEvent
+{
+    Q_GADGET
+
+    Q_PROPERTY(JsPoint delta READ delta WRITE setDelta)
+    Q_PROPERTY(JsPoint deltaV120 READ deltaV120 WRITE setDeltaV120)
+
+public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsPointerScrollWheelEvent();
+
+    Q_INVOKABLE JsPointerScrollWheelEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsPointerScrollWheelEvent(PointerScrollWheelEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    JsPointerScrollWheelEvent(const JsPointerScrollWheelEvent &);
+
+    JsPoint delta() const;
+    void setDelta(JsPoint value);
+
+    JsPoint deltaV120() const;
+    void setDeltaV120(JsPoint value);
+
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
+
+    JsPointerScrollWheelEvent &operator=(const JsPointerScrollWheelEvent &);
+
+private:
+    void setupPointWrappers();
+
+    std::optional<PointerScrollWheelEvent> m_wrappee;
+    JsPoint m_delta;
+    JsPoint m_deltaV120;
 };
 
 }

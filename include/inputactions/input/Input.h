@@ -50,9 +50,11 @@ Q_SIGNALS:
 
 protected:
     bool keyboardKey(InputDevice &sender, uint32_t key, bool state);
+
     bool pointerButton(InputDevice &sender, uint32_t button, bool state);
     bool pointerFrame(InputDevice &sender);
     bool pointerMotion(InputDevice &sender, QPointF delta, QPointF deltaUnaccelerated);
+    bool pointerScrollWheel(InputDevice &sender, QPointF delta, QPointF deltaV120);
 
     virtual void doEmitSyntheticEvent(const InputEvent &event) = 0;
 
