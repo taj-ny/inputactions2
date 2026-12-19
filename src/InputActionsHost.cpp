@@ -17,7 +17,7 @@ InputActionsHost::~InputActionsHost()
     ConfigLoader::destroyInstance();
 }
 
-std::unique_ptr<Input> InputActionsHost::createInput()
+Input *InputActionsHost::createInput()
 {
     return m_inputFactory();
 }

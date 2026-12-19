@@ -11,7 +11,7 @@ class Input;
 
 class INPUTACTIONS_EXPORT InputActionsHost
 {
-    using InputFactory = std::function<std::unique_ptr<Input>()>;
+    using InputFactory = std::function<Input *()>;
 
 public:
     InputActionsHost(InputFactory inputFactory);
@@ -19,7 +19,7 @@ public:
 
     static InputActionsHost &instance() { return *s_instance; }
 
-    std::unique_ptr<Input> createInput();
+    Input *createInput();
 
 private:
     InputFactory m_inputFactory;

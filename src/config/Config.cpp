@@ -11,7 +11,7 @@ namespace InputActions
 {
 
 Config::Config()
-    : m_input(InputActionsHost::instance().createInput().release())
+    : m_input(InputActionsHost::instance().createInput())
     , m_jsEngine(new Andromeda::Engine())
     , m_extensionManager(new Andromeda::ExtensionManager(*m_jsEngine))
 {
