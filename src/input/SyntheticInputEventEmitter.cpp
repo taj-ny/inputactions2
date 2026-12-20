@@ -8,6 +8,7 @@ namespace InputActions
 SyntheticInputEventEmitter::SyntheticInputEventEmitter(Input &input)
     : m_input(input)
 {
+    setPosition(UINT32_MAX);
 }
 
 void SyntheticInputEventEmitter::event(const InputEvent &event, InputEventContext &context)

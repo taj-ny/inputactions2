@@ -14,6 +14,7 @@ JsInputEventHandler::JsInputEventHandler(QJSValue object, JsInput &input, Androm
     , m_input(input)
     , m_engine(engine)
 {
+    setPosition(m_object.property("position").toUInt());
 }
 
 void JsInputEventHandler::initialize()

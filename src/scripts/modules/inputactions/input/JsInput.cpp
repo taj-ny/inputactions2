@@ -20,11 +20,11 @@ JsInput::JsInput(Input &wrappee, Andromeda::Engine &engine)
 
 JsInput::~JsInput() = default;
 
-void JsInput::installInputEventHandler(const QJSValue &handler, uint32_t position)
+void JsInput::installInputEventHandler(const QJSValue &handler)
 {
     auto eventHandler = std::make_unique<JsInputEventHandler>(handler, *this, m_engine);
     eventHandler->initialize();
-    m_wrappee.installInputEventHandler(*eventHandler, position);
+    m_wrappee.installInputEventHandler(*eventHandler);
     m_eventHandlers.push_back(std::move(eventHandler));
 }
 

@@ -106,7 +106,15 @@ declare module "inputactions" {
      *     - [Compositor] further processing (e.g. global shortcuts), the event may be blocked here as well
      *     - [Compositor] forward the event to the focused application
      */
-    interface InputEventHandler {
+    class InputEventHandler {
+        /**
+         * Where to install the handler in the chain. Lower positions come first.
+         */
+        get position(): number;
+        protected set position(value: number);
+
+        protected constructor();
+
         keyboardKey?(event: KeyboardKeyEvent, context: InputEventContext): void;
         pointerButton?(event: PointerButtonEvent, context: InputEventContext): void;
         pointerFrame?(event: PointerFrameEvent, context: InputEventContext): void;

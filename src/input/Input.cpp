@@ -8,33 +8,27 @@
 namespace InputActions
 {
 
-struct InstalledInputEventHandler
-{
-    InputEventHandler &handler;
-    uint32_t position;
-};
-
 Input::Input()
     : m_syntheticInputEventEmitter(std::make_unique<SyntheticInputEventEmitter>(*this))
 {
-    installInputEventHandler(*m_syntheticInputEventEmitter, UINT32_MAX);
+    installInputEventHandler(*m_syntheticInputEventEmitter);
 }
 
 Input::~Input() = default;
 
-void Input::installInputEventHandler(InputEventHandler &handler, uint32_t position)
+void Input::installInputEventHandler(InputEventHandler &handler)
 {
-    auto it = std::upper_bound(m_eventHandlerChain.begin(), m_eventHandlerChain.end(), position, [](uint32_t position, const auto &handler) {
-        return position < handler->position;
+    auto it = std::upper_bound(m_eventHandlerChain.begin(), m_eventHandlerChain.end(), handler.position(), [](uint32_t position, const auto *handler) {
+        return position < handler->position();
     });
 
-    m_eventHandlerChain.insert(it, std::make_unique<InstalledInputEventHandler>(InstalledInputEventHandler{.handler = handler, .position = position}));
+    m_eventHandlerChain.insert(it, &handler);
 }
 
 void Input::uninstallInputEventHandler(InputEventHandler &handler)
 {
-    std::erase_if(m_eventHandlerChain, [&handler](const auto &installedHandler) {
-        return &installedHandler->handler == &handler;
+    std::erase_if(m_eventHandlerChain, [&handler](const auto *installedHandler) {
+        return installedHandler == &handler;
     });
 }
 
@@ -106,9 +100,9 @@ bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputE
     }
 
     bool reachedStart = start == nullptr;
-    for (const auto &installedHandler : m_eventHandlerChain) {
+    for (auto *handler : m_eventHandlerChain) {
         if (!reachedStart) {
-            if (&installedHandler->handler == start) {
+            if (handler == start) {
                 reachedStart = true;
                 if (omitStart) {
                     continue;
@@ -119,8 +113,8 @@ bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputE
         }
 
         InputEventContext context(synthetic);
-        installedHandler->handler.event(event, context);
-        caller(installedHandler->handler, context);
+        handler->event(event, context);
+        caller(*handler, context);
         if (context.block()) {
             return true;
         }

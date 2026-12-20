@@ -6,6 +6,8 @@
 namespace InputActions
 {
 
+static const uint32_t INPUT_EVENT_HANDLER_DEFAULT_POSITION = 1;
+
 class InputEvent;
 class InputEventContext;
 class KeyboardKeyEvent;
@@ -21,6 +23,11 @@ class INPUTACTIONS_EXPORT InputEventHandler
 public:
     virtual ~InputEventHandler() = default;
 
+    /**
+     * Where to install the handler in the chain. Lower positions come first.
+     */
+    uint32_t position() const { return m_position; }
+
     virtual bool acceptsEvent(const InputEvent &event) { return true; }
     virtual void event(const InputEvent &event, InputEventContext &context) {}
 
@@ -34,6 +41,11 @@ public:
 
 protected:
     InputEventHandler() = default;
+
+    void setPosition(uint32_t value) { m_position = value; }
+
+private:
+    uint32_t m_position = INPUT_EVENT_HANDLER_DEFAULT_POSITION;
 };
 
 }

@@ -26,7 +26,7 @@ public:
     Input();
     ~Input() override;
 
-    void installInputEventHandler(InputEventHandler &handler, uint32_t position);
+    void installInputEventHandler(InputEventHandler &handler);
     void uninstallInputEventHandler(InputEventHandler &handler);
 
     void processEvent(const InputEvent &event, InputEventHandler *start = {}, bool omitStart = true);
@@ -72,7 +72,7 @@ private:
 
     bool m_initialized{};
     bool m_ignoreEventsFromSource{};
-    std::vector<std::unique_ptr<InstalledInputEventHandler>> m_eventHandlerChain;
+    std::vector<InputEventHandler *> m_eventHandlerChain;
     std::vector<InputDevice *> m_devices;
     std::unique_ptr<SyntheticInputEventEmitter> m_syntheticInputEventEmitter;
 };

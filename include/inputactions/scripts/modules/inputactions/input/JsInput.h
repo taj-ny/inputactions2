@@ -37,7 +37,7 @@ public:
     Andromeda::Signal *deviceAddedSignal() const { return m_deviceAddedSignal; }
     Andromeda::Signal *deviceRemovedSignal() const { return m_deviceRemovedSignal; }
 
-    Q_INVOKABLE void installInputEventHandler(const QJSValue &handler, uint32_t position);
+    Q_INVOKABLE void installInputEventHandler(const QJSValue &handler);
     Q_INVOKABLE void uninstallInputEventHandler(const QJSValue &handler);
 
     Q_INVOKABLE void processEvent(QJSValue event, QJSValue startObject = QJSValue::UndefinedValue, bool skipOne = false);
