@@ -25,6 +25,48 @@ private:
     InputDevice *m_sender;
 };
 
+class INPUTACTIONS_EXPORT GestureSwipeBeginEvent : public InputEvent
+{
+public:
+    GestureSwipeBeginEvent(InputDevice &sender);
+
+    uint32_t fingerCount() const { return m_fingerCount; }
+    void setFingerCount(uint32_t value) { m_fingerCount = value; }
+
+private:
+    uint32_t m_fingerCount;
+};
+
+class INPUTACTIONS_EXPORT GestureSwipeUpdateEvent : public InputEvent
+{
+public:
+    GestureSwipeUpdateEvent(InputDevice &sender);
+
+    QPointF delta() const { return m_delta; }
+    QPointF &deltaRef() { return m_delta; }
+    void setDelta(QPointF value) { m_delta = value; }
+
+    QPointF deltaUnaccelerated() const { return m_deltaUnaccelerated; }
+    QPointF &deltaUnacceleratedRef() { return m_deltaUnaccelerated; }
+    void setDeltaUnaccelerated(QPointF value) { m_deltaUnaccelerated = value; }
+
+private:
+    QPointF m_delta;
+    QPointF m_deltaUnaccelerated;
+};
+
+class INPUTACTIONS_EXPORT GestureSwipeEndEvent : public InputEvent
+{
+public:
+    GestureSwipeEndEvent(InputDevice &sender);
+
+    bool cancelled() const { return m_cancelled; }
+    void setCancelled(bool value) { m_cancelled = value; }
+
+private:
+    bool m_cancelled{};
+};
+
 class INPUTACTIONS_EXPORT KeyboardKeyEvent : public InputEvent
 {
 public:

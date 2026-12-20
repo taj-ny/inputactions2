@@ -13,6 +13,21 @@ InputDevice &InputEvent::sender() const
     return *m_sender;
 }
 
+GestureSwipeBeginEvent::GestureSwipeBeginEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
+GestureSwipeUpdateEvent::GestureSwipeUpdateEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
+GestureSwipeEndEvent::GestureSwipeEndEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
 KeyboardKeyEvent::KeyboardKeyEvent(InputDevice &sender)
     : InputEvent(sender)
 {

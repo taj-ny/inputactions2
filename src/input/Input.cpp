@@ -69,7 +69,19 @@ void Input::processEvent(const InputEvent &event, InputEventHandler *start, bool
 bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputEventHandler *start, bool omitStart)
 {
     std::function<void(InputEventHandler & handler, InputEventContext & context)> caller;
-    if (const auto *keyboardKeyEvent = dynamic_cast<const KeyboardKeyEvent *>(&event)) {
+    if (const auto *gestureSwipeBeginEvent = dynamic_cast<const GestureSwipeBeginEvent *>(&event)) {
+        caller = [gestureSwipeBeginEvent](auto &handler, auto &context) {
+            handler.gestureSwipeBegin(*gestureSwipeBeginEvent, context);
+        };
+    } else if (const auto *gestureSwipeUpdateEvent = dynamic_cast<const GestureSwipeUpdateEvent *>(&event)) {
+        caller = [gestureSwipeUpdateEvent](auto &handler, auto &context) {
+            handler.gestureSwipeUpdate(*gestureSwipeUpdateEvent, context);
+        };
+    } else if (const auto *gestureSwipeEndEvent = dynamic_cast<const GestureSwipeEndEvent *>(&event)) {
+        caller = [gestureSwipeEndEvent](auto &handler, auto &context) {
+            handler.gestureSwipeEnd(*gestureSwipeEndEvent, context);
+        };
+    } else if (const auto *keyboardKeyEvent = dynamic_cast<const KeyboardKeyEvent *>(&event)) {
         caller = [keyboardKeyEvent](auto &handler, auto &context) {
             handler.keyboardKey(*keyboardKeyEvent, context);
         };
@@ -127,6 +139,40 @@ void Input::emitSyntheticEvent(const InputEvent &event)
     m_ignoreEventsFromSource = true;
     doEmitSyntheticEvent(event);
     m_ignoreEventsFromSource = false;
+}
+
+bool Input::gestureSwipeBegin(InputDevice &sender, uint32_t fingerCount)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    GestureSwipeBeginEvent event(sender);
+    event.setFingerCount(fingerCount);
+    return processEventInternal(event);
+}
+
+bool Input::gestureSwipeUpdate(InputDevice &sender, QPointF delta, QPointF deltaUnaccelerated)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    GestureSwipeUpdateEvent event(sender);
+    event.setDelta(delta);
+    event.setDeltaUnaccelerated(deltaUnaccelerated);
+    return processEventInternal(event);
+}
+
+bool Input::gestureSwipeEnd(InputDevice &sender, bool cancelled)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    GestureSwipeEndEvent event(sender);
+    event.setCancelled(cancelled);
+    return processEventInternal(event);
 }
 
 bool Input::keyboardKey(InputDevice &sender, uint32_t key, KeyboardKeyState state)

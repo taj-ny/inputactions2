@@ -115,13 +115,37 @@ declare module "inputactions" {
 
         protected constructor();
 
+        swipeGestureBegin?(event: SwipeGestureBeginEvent, context: InputEventContext): void;
+        swipeGestureUpdate?(event: SwipeGestureUpdateEvent, context: InputEventContext): void;
+        swipeGestureEnd?(event: SwipeGestureEndEvent, context: InputEventContext): void;
+
         keyboardKey?(event: KeyboardKeyEvent, context: InputEventContext): void;
+
         pointerButton?(event: PointerButtonEvent, context: InputEventContext): void;
         pointerFrame?(event: PointerFrameEvent, context: InputEventContext): void;
         pointerMotion?(event: PointerMotionEvent, context: InputEventContext): void;
         pointerScrollContinuous?(event: PointerScrollContinuousEvent, context: InputEventContext): void;
         pointerScrollFinger?(event: PointerScrollFingerEvent, context: InputEventContext): void;
         pointerScrollWheel?(event: PointerScrollWheelEvent, context: InputEventContext): void;
+    }
+
+    class SwipeGestureBeginEvent extends InputEvent {
+        fingerCount: number;
+
+        constructor(sender: InputDevice);
+    }
+
+    class SwipeGestureUpdateEvent extends InputEvent {
+        delta: Point;
+        deltaUnaccelerated: Point;
+
+        constructor(sender: InputDevice);
+    }
+
+    class SwipeGestureEndEvent extends InputEvent {
+        cancelled: boolean;
+
+        constructor(sender: InputDevice);
     }
 
     class KeyboardKeyEvent extends InputEvent {

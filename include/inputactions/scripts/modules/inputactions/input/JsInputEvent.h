@@ -37,6 +37,93 @@ private:
     Andromeda::Engine *m_engine;
 };
 
+class INPUTACTIONS_EXPORT JsGestureSwipeBeginEvent : public JsInputEvent
+{
+    Q_GADGET
+
+    Q_PROPERTY(uint32_t fingerCount READ fingerCount WRITE setFingerCount)
+
+public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsGestureSwipeBeginEvent();
+
+    Q_INVOKABLE JsGestureSwipeBeginEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsGestureSwipeBeginEvent(GestureSwipeBeginEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    uint32_t fingerCount() const;
+    void setFingerCount(uint32_t value);
+
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
+
+private:
+    std::optional<GestureSwipeBeginEvent> m_wrappee;
+};
+
+class INPUTACTIONS_EXPORT JsGestureSwipeUpdateEvent : public JsInputEvent
+{
+    Q_GADGET
+
+    Q_PROPERTY(JsPoint delta READ delta WRITE setDelta)
+    Q_PROPERTY(JsPoint deltaUnaccelerated READ deltaUnaccelerated WRITE setDeltaUnaccelerated)
+
+public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsGestureSwipeUpdateEvent();
+
+    Q_INVOKABLE JsGestureSwipeUpdateEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsGestureSwipeUpdateEvent(GestureSwipeUpdateEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    JsGestureSwipeUpdateEvent(const JsGestureSwipeUpdateEvent &);
+
+    JsPoint delta() const;
+    void setDelta(JsPoint value);
+
+    JsPoint deltaUnaccelerated() const;
+    void setDeltaUnaccelerated(JsPoint value);
+
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
+
+    JsGestureSwipeUpdateEvent &operator=(const JsGestureSwipeUpdateEvent &);
+
+private:
+    void setupPointWrappers();
+
+    std::optional<GestureSwipeUpdateEvent> m_wrappee;
+    JsPoint m_delta;
+    JsPoint m_deltaUnaccelerated;
+};
+
+class INPUTACTIONS_EXPORT JsGestureSwipeEndEvent : public JsInputEvent
+{
+    Q_GADGET
+
+    Q_PROPERTY(bool cancelled READ cancelled WRITE setCancelled)
+
+public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsGestureSwipeEndEvent();
+
+    Q_INVOKABLE JsGestureSwipeEndEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsGestureSwipeEndEvent(GestureSwipeEndEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    bool cancelled() const;
+    void setCancelled(bool value);
+
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
+
+private:
+    std::optional<GestureSwipeEndEvent> m_wrappee;
+};
+
 class INPUTACTIONS_EXPORT JsKeyboardKeyEvent : public JsInputEvent
 {
     Q_GADGET

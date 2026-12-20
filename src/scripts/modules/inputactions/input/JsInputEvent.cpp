@@ -67,6 +67,121 @@ void JsKeyboardKeyEvent::setState(KeyboardKeyState value)
     m_wrappee->setState(value);
 }
 
+JsGestureSwipeBeginEvent::JsGestureSwipeBeginEvent()
+    : JsInputEvent({}, {})
+{
+}
+
+JsGestureSwipeBeginEvent::JsGestureSwipeBeginEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+}
+
+JsGestureSwipeBeginEvent::JsGestureSwipeBeginEvent(GestureSwipeBeginEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(std::move(wrappee))
+{
+}
+
+uint32_t JsGestureSwipeBeginEvent::fingerCount() const
+{
+    return m_wrappee->fingerCount();
+}
+
+void JsGestureSwipeBeginEvent::setFingerCount(uint32_t value)
+{
+    m_wrappee->setFingerCount(value);
+}
+
+JsGestureSwipeUpdateEvent::JsGestureSwipeUpdateEvent()
+    : JsInputEvent({}, {})
+{
+}
+
+JsGestureSwipeUpdateEvent::JsGestureSwipeUpdateEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+    setupPointWrappers();
+}
+
+JsGestureSwipeUpdateEvent::JsGestureSwipeUpdateEvent(GestureSwipeUpdateEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(wrappee)
+{
+    setupPointWrappers();
+}
+
+JsGestureSwipeUpdateEvent::JsGestureSwipeUpdateEvent(const JsGestureSwipeUpdateEvent &other)
+    : JsGestureSwipeUpdateEvent()
+{
+    *this = other;
+}
+
+JsPoint JsGestureSwipeUpdateEvent::delta() const
+{
+    return m_delta;
+}
+
+void JsGestureSwipeUpdateEvent::setDelta(JsPoint value)
+{
+    m_delta.setX(value.x());
+    m_delta.setY(value.y());
+}
+
+JsPoint JsGestureSwipeUpdateEvent::deltaUnaccelerated() const
+{
+    return m_deltaUnaccelerated;
+}
+
+void JsGestureSwipeUpdateEvent::setDeltaUnaccelerated(JsPoint value)
+{
+    m_deltaUnaccelerated.setX(value.x());
+    m_deltaUnaccelerated.setY(value.y());
+}
+
+void JsGestureSwipeUpdateEvent::setupPointWrappers()
+{
+    m_delta = JsPoint::wrap(m_wrappee->deltaRef());
+    m_deltaUnaccelerated = JsPoint::wrap(m_wrappee->deltaUnacceleratedRef());
+}
+
+JsGestureSwipeUpdateEvent &JsGestureSwipeUpdateEvent::operator=(const JsGestureSwipeUpdateEvent &other)
+{
+    *static_cast<JsInputEvent *>(this) = other;
+    m_wrappee = other.m_wrappee;
+    setupPointWrappers();
+    return *this;
+}
+
+JsGestureSwipeEndEvent::JsGestureSwipeEndEvent()
+    : JsInputEvent({}, {})
+{
+}
+
+JsGestureSwipeEndEvent::JsGestureSwipeEndEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+}
+
+JsGestureSwipeEndEvent::JsGestureSwipeEndEvent(GestureSwipeEndEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(std::move(wrappee))
+{
+}
+
+bool JsGestureSwipeEndEvent::cancelled() const
+{
+    return m_wrappee->cancelled();
+}
+
+void JsGestureSwipeEndEvent::setCancelled(bool value)
+{
+    m_wrappee->setCancelled(value);
+}
+
 JsPointerButtonEvent::JsPointerButtonEvent()
     : JsInputEvent({}, {})
 {

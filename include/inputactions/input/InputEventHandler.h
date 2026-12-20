@@ -8,6 +8,9 @@ namespace InputActions
 
 static const uint32_t INPUT_EVENT_HANDLER_DEFAULT_POSITION = 1;
 
+class GestureSwipeBeginEvent;
+class GestureSwipeEndEvent;
+class GestureSwipeUpdateEvent;
 class InputEvent;
 class InputEventContext;
 class KeyboardKeyEvent;
@@ -31,7 +34,12 @@ public:
     virtual bool acceptsEvent(const InputEvent &event) { return true; }
     virtual void event(const InputEvent &event, InputEventContext &context) {}
 
+    virtual void gestureSwipeBegin(const GestureSwipeBeginEvent &event, InputEventContext &context) {}
+    virtual void gestureSwipeUpdate(const GestureSwipeUpdateEvent &event, InputEventContext &context) {}
+    virtual void gestureSwipeEnd(const GestureSwipeEndEvent &event, InputEventContext &context) {}
+
     virtual void keyboardKey(const KeyboardKeyEvent &event, InputEventContext &context) {}
+
     virtual void pointerButton(const PointerButtonEvent &event, InputEventContext &context) {}
     virtual void pointerFrame(const PointerFrameEvent &event, InputEventContext &context) {}
     virtual void pointerMotion(const PointerMotionEvent &event, InputEventContext &context) {}

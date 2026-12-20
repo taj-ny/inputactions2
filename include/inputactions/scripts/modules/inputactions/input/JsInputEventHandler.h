@@ -12,6 +12,9 @@ class Engine;
 namespace InputActions
 {
 
+class JsGestureSwipeBeginEvent;
+class JsGestureSwipeUpdateEvent;
+class JsGestureSwipeEndEvent;
 class JsInput;
 class JsInputEventContext;
 class JsKeyboardKeyEvent;
@@ -33,7 +36,12 @@ public:
 
     bool acceptsEvent(const InputEvent &event) override;
 
+    void gestureSwipeBegin(const GestureSwipeBeginEvent &event, InputEventContext &context) override;
+    void gestureSwipeUpdate(const GestureSwipeUpdateEvent &event, InputEventContext &context) override;
+    void gestureSwipeEnd(const GestureSwipeEndEvent &event, InputEventContext &context) override;
+
     void keyboardKey(const KeyboardKeyEvent &event, InputEventContext &context) override;
+
     void pointerButton(const PointerButtonEvent &event, InputEventContext &context) override;
     void pointerFrame(const PointerFrameEvent &event, InputEventContext &context) override;
     void pointerMotion(const PointerMotionEvent &event, InputEventContext &context) override;
@@ -44,6 +52,9 @@ public:
 private:
     QJSValue m_object;
     std::function<bool(const InputEvent &)> m_acceptsEventHandler;
+    std::function<void(const JsGestureSwipeBeginEvent &, JsInputEventContext &)> m_gestureSwipeBegin;
+    std::function<void(const JsGestureSwipeUpdateEvent &, JsInputEventContext &)> m_gestureSwipeUpdate;
+    std::function<void(const JsGestureSwipeEndEvent &, JsInputEventContext &)> m_gestureSwipeEnd;
     std::function<void(const JsKeyboardKeyEvent &, JsInputEventContext &)> m_keyboardKeyHandler;
     std::function<void(const JsPointerButtonEvent &, JsInputEventContext &)> m_pointerButtonHandler;
     std::function<void(const JsPointerFrameEvent &, JsInputEventContext &)> m_pointerFrameHandler;
