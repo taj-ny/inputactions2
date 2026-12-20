@@ -2,6 +2,7 @@
 
 #include <QPointF>
 #include <cstdint>
+#include <inputactions/enums.h>
 #include <inputactions/inputactions_export.h>
 
 namespace InputActions
@@ -32,12 +33,12 @@ public:
     uint32_t key() const { return m_key; }
     void setKey(uint32_t value) { m_key = value; }
 
-    bool state() const { return m_state; }
-    void setState(bool value) { m_state = value; }
+    KeyboardKeyState state() const { return m_state; }
+    void setState(KeyboardKeyState value) { m_state = value; }
 
 private:
     uint32_t m_key{};
-    bool m_state{};
+    KeyboardKeyState m_state{};
 };
 
 class INPUTACTIONS_EXPORT PointerButtonEvent : public InputEvent

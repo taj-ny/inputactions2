@@ -42,7 +42,7 @@ class INPUTACTIONS_EXPORT JsKeyboardKeyEvent : public JsInputEvent
     Q_GADGET
 
     Q_PROPERTY(uint32_t key READ key WRITE setKey)
-    Q_PROPERTY(bool state READ state WRITE setState)
+    Q_PROPERTY(KeyboardKeyState state READ state WRITE setState)
 
 public:
     /**
@@ -56,8 +56,8 @@ public:
     uint32_t key() const;
     void setKey(uint32_t value);
 
-    bool state() const;
-    void setState(bool value);
+    KeyboardKeyState state() const;
+    void setState(KeyboardKeyState value);
 
     InputEvent &wrappee() override { return *m_wrappee; }
     const InputEvent &wrappee() const override { return *m_wrappee; }

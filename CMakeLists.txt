@@ -77,6 +77,7 @@ target_sources(InputActions
             include/inputactions/scripts/modules/inputactions/input/JsInputEventContext.h
             include/inputactions/scripts/modules/inputactions/input/JsInputEventHandler.h
             include/inputactions/scripts/modules/inputactions/JsPoint.h
+            include/inputactions/enums.h
             include/inputactions/InputActionsHost.h
 )
 target_include_directories(InputActions

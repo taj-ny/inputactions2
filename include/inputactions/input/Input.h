@@ -16,6 +16,8 @@ class SyntheticInputEventEmitter;
 
 struct InstalledInputEventHandler;
 
+enum class KeyboardKeyState;
+
 class INPUTACTIONS_EXPORT Input : public QObject
 {
     Q_OBJECT
@@ -49,7 +51,7 @@ Q_SIGNALS:
     void deviceRemoved(InputDevice &device);
 
 protected:
-    bool keyboardKey(InputDevice &sender, uint32_t key, bool state);
+    bool keyboardKey(InputDevice &sender, uint32_t key, KeyboardKeyState state);
 
     bool pointerButton(InputDevice &sender, uint32_t button, bool state);
     bool pointerFrame(InputDevice &sender);

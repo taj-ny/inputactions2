@@ -1,7 +1,10 @@
 #include "InputActionsModule.h"
 #include <QJSEngine>
+#include <andromeda/meta-types/MetaQEnum.h>
+#include <inputactions/enums.h>
 #include <inputactions/scripts/modules/inputactions/JsPoint.h>
 #include <inputactions/scripts/modules/inputactions/input/JsInputEvent.h>
+#include <map>
 
 namespace InputActions
 {
@@ -20,6 +23,8 @@ QJSValue InputActionsModule::create(Input &input, Andromeda::Engine &engine)
     self.setProperty("PointerMotionEvent", engine.metaQGadget<JsPointerMotionEvent>()->jsValue());
     self.setProperty("PointerFrameEvent", engine.metaQGadget<JsPointerFrameEvent>()->jsValue());
     self.setProperty("Point", engine.metaQGadget<JsPoint>()->jsValue());
+
+    self.setProperty("KeyboardKeyState", engine.metaQEnum<KeyboardKeyState>().jsValue());
 
     return self;
 }

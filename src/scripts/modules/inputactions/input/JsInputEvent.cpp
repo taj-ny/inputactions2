@@ -57,12 +57,12 @@ void JsKeyboardKeyEvent::setKey(uint32_t value)
     m_wrappee->setKey(value);
 }
 
-bool JsKeyboardKeyEvent::state() const
+KeyboardKeyState JsKeyboardKeyEvent::state() const
 {
     return m_wrappee->state();
 }
 
-void JsKeyboardKeyEvent::setState(bool value)
+void JsKeyboardKeyEvent::setState(KeyboardKeyState value)
 {
     m_wrappee->setState(value);
 }

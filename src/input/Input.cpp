@@ -127,7 +127,7 @@ void Input::emitSyntheticEvent(const InputEvent &event)
     m_ignoreEventsFromSource = false;
 }
 
-bool Input::keyboardKey(InputDevice &sender, uint32_t key, bool state)
+bool Input::keyboardKey(InputDevice &sender, uint32_t key, KeyboardKeyState state)
 {
     if (m_ignoreEventsFromSource) {
         return false;

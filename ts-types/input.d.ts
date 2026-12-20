@@ -87,12 +87,15 @@ declare module "inputactions" {
 
     class KeyboardKeyEvent extends InputEvent {
         key: number;
-        /**
-         * True - pressed, false - released.
-         */
-        state: boolean;
+        state: KeyboardKeyState;
 
         constructor(sender: InputDevice);
+    }
+
+    enum KeyboardKeyState {
+        Released = 0,
+        Pressed = 1,
+        Repeated = 2
     }
 
     class Point {
