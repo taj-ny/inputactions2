@@ -152,6 +152,70 @@ private:
     std::optional<PointerFrameEvent> m_wrappee;
 };
 
+class INPUTACTIONS_EXPORT JsPointerScrollContinuousEvent : public JsInputEvent
+{
+    Q_GADGET
+
+    Q_PROPERTY(JsPoint delta READ delta WRITE setDelta)
+
+public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsPointerScrollContinuousEvent();
+
+    Q_INVOKABLE JsPointerScrollContinuousEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsPointerScrollContinuousEvent(PointerScrollContinuousEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    JsPointerScrollContinuousEvent(const JsPointerScrollContinuousEvent &);
+
+    JsPoint delta() const;
+    void setDelta(JsPoint value);
+
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
+
+    JsPointerScrollContinuousEvent &operator=(const JsPointerScrollContinuousEvent &);
+
+private:
+    void setupPointWrappers();
+
+    std::optional<PointerScrollContinuousEvent> m_wrappee;
+    JsPoint m_delta;
+};
+
+class INPUTACTIONS_EXPORT JsPointerScrollFingerEvent : public JsInputEvent
+{
+    Q_GADGET
+
+    Q_PROPERTY(JsPoint delta READ delta WRITE setDelta)
+
+public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsPointerScrollFingerEvent();
+
+    Q_INVOKABLE JsPointerScrollFingerEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsPointerScrollFingerEvent(PointerScrollFingerEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    JsPointerScrollFingerEvent(const JsPointerScrollFingerEvent &);
+
+    JsPoint delta() const;
+    void setDelta(JsPoint value);
+
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
+
+    JsPointerScrollFingerEvent &operator=(const JsPointerScrollFingerEvent &);
+
+private:
+    void setupPointWrappers();
+
+    std::optional<PointerScrollFingerEvent> m_wrappee;
+    JsPoint m_delta;
+};
+
 class INPUTACTIONS_EXPORT JsPointerScrollWheelEvent : public JsInputEvent
 {
     Q_GADGET

@@ -35,6 +35,8 @@ void JsInputEventHandler::initialize()
     setupHandler(m_pointerButtonHandler, "pointerButton");
     setupHandler(m_pointerFrameHandler, "pointerFrame");
     setupHandler(m_pointerMotionHandler, "pointerMotion");
+    setupHandler(m_pointerScrollContinuousHandler, "pointerScrollContinuous");
+    setupHandler(m_pointerScrollFingerHandler, "pointerScrollFinger");
     setupHandler(m_pointerScrollWheelHandler, "pointerScrollWheel");
 }
 
@@ -85,6 +87,25 @@ void JsInputEventHandler::pointerMotion(const PointerMotionEvent &event, InputEv
         return;
     }
     processEvent(m_engine, m_pointerMotionHandler, JsPointerMotionEvent(event, m_input.wrapperForDevice(event.sender()), m_engine), context);
+}
+
+void JsInputEventHandler::pointerScrollContinuous(const PointerScrollContinuousEvent &event, InputEventContext &context)
+{
+    if (!m_pointerScrollContinuousHandler) {
+        return;
+    }
+    processEvent(m_engine,
+                 m_pointerScrollContinuousHandler,
+                 JsPointerScrollContinuousEvent(event, m_input.wrapperForDevice(event.sender()), m_engine),
+                 context);
+}
+
+void JsInputEventHandler::pointerScrollFinger(const PointerScrollFingerEvent &event, InputEventContext &context)
+{
+    if (!m_pointerScrollFingerHandler) {
+        return;
+    }
+    processEvent(m_engine, m_pointerScrollFingerHandler, JsPointerScrollFingerEvent(event, m_input.wrapperForDevice(event.sender()), m_engine), context);
 }
 
 void JsInputEventHandler::pointerScrollWheel(const PointerScrollWheelEvent &event, InputEventContext &context)

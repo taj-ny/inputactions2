@@ -33,6 +33,16 @@ PointerFrameEvent::PointerFrameEvent(InputDevice &sender)
 {
 }
 
+PointerScrollContinuousEvent::PointerScrollContinuousEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
+PointerScrollFingerEvent::PointerScrollFingerEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
 PointerScrollWheelEvent::PointerScrollWheelEvent(InputDevice &sender)
     : InputEvent(sender)
 {

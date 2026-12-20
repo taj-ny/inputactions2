@@ -111,6 +111,8 @@ declare module "inputactions" {
         pointerButton?(event: PointerButtonEvent, context: InputEventContext): void;
         pointerFrame?(event: PointerFrameEvent, context: InputEventContext): void;
         pointerMotion?(event: PointerMotionEvent, context: InputEventContext): void;
+        pointerScrollContinuous?(event: PointerScrollContinuousEvent, context: InputEventContext): void;
+        pointerScrollFinger?(event: PointerScrollFingerEvent, context: InputEventContext): void;
         pointerScrollWheel?(event: PointerScrollWheelEvent, context: InputEventContext): void;
     }
 
@@ -161,6 +163,18 @@ declare module "inputactions" {
          * This property always returns the same object instance. Assigning a new value will not replace the instance, but only update its properties.
          */
         deltaUnaccelerated: Point;
+
+        constructor(sender: InputDevice);
+    }
+
+    class PointerScrollContinuousEvent extends InputEvent {
+        delta: Point;
+
+        constructor(sender: InputDevice);
+    }
+
+    class PointerScrollFingerEvent extends InputEvent {
+        delta: Point;
 
         constructor(sender: InputDevice);
     }

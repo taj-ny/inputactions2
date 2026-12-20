@@ -81,6 +81,32 @@ public:
     PointerFrameEvent(InputDevice &sender);
 };
 
+class INPUTACTIONS_EXPORT PointerScrollContinuousEvent : public InputEvent
+{
+public:
+    PointerScrollContinuousEvent(InputDevice &sender);
+
+    QPointF delta() const { return m_delta; }
+    QPointF &deltaRef() { return m_delta; }
+    void setDelta(QPointF value) { m_delta = value; }
+
+private:
+    QPointF m_delta;
+};
+
+class INPUTACTIONS_EXPORT PointerScrollFingerEvent : public InputEvent
+{
+public:
+    PointerScrollFingerEvent(InputDevice &sender);
+
+    QPointF delta() const { return m_delta; }
+    QPointF &deltaRef() { return m_delta; }
+    void setDelta(QPointF value) { m_delta = value; }
+
+private:
+    QPointF m_delta;
+};
+
 class INPUTACTIONS_EXPORT PointerScrollWheelEvent : public InputEvent
 {
 public:

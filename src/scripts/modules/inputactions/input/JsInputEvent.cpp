@@ -182,6 +182,104 @@ JsPointerFrameEvent::JsPointerFrameEvent(PointerFrameEvent wrappee, JsInputDevic
 {
 }
 
+JsPointerScrollContinuousEvent::JsPointerScrollContinuousEvent()
+    : JsInputEvent({}, {})
+{
+}
+
+JsPointerScrollContinuousEvent::JsPointerScrollContinuousEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+    setupPointWrappers();
+}
+
+JsPointerScrollContinuousEvent::JsPointerScrollContinuousEvent(PointerScrollContinuousEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(wrappee)
+{
+    setupPointWrappers();
+}
+
+JsPointerScrollContinuousEvent::JsPointerScrollContinuousEvent(const JsPointerScrollContinuousEvent &other)
+    : JsPointerScrollContinuousEvent()
+{
+    *this = other;
+}
+
+JsPoint JsPointerScrollContinuousEvent::delta() const
+{
+    return m_delta;
+}
+
+void JsPointerScrollContinuousEvent::setDelta(JsPoint value)
+{
+    m_delta.setX(value.x());
+    m_delta.setY(value.y());
+}
+
+void JsPointerScrollContinuousEvent::setupPointWrappers()
+{
+    m_delta = JsPoint::wrap(m_wrappee->deltaRef());
+}
+
+JsPointerScrollContinuousEvent &JsPointerScrollContinuousEvent::operator=(const JsPointerScrollContinuousEvent &other)
+{
+    *static_cast<JsInputEvent *>(this) = other;
+    m_wrappee = other.m_wrappee;
+    setupPointWrappers();
+    return *this;
+}
+
+JsPointerScrollFingerEvent::JsPointerScrollFingerEvent()
+    : JsInputEvent({}, {})
+{
+}
+
+JsPointerScrollFingerEvent::JsPointerScrollFingerEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+    setupPointWrappers();
+}
+
+JsPointerScrollFingerEvent::JsPointerScrollFingerEvent(PointerScrollFingerEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(wrappee)
+{
+    setupPointWrappers();
+}
+
+JsPointerScrollFingerEvent::JsPointerScrollFingerEvent(const JsPointerScrollFingerEvent &other)
+    : JsPointerScrollFingerEvent()
+{
+    *this = other;
+}
+
+JsPoint JsPointerScrollFingerEvent::delta() const
+{
+    return m_delta;
+}
+
+void JsPointerScrollFingerEvent::setDelta(JsPoint value)
+{
+    m_delta.setX(value.x());
+    m_delta.setY(value.y());
+}
+
+void JsPointerScrollFingerEvent::setupPointWrappers()
+{
+    m_delta = JsPoint::wrap(m_wrappee->deltaRef());
+}
+
+JsPointerScrollFingerEvent &JsPointerScrollFingerEvent::operator=(const JsPointerScrollFingerEvent &other)
+{
+    *static_cast<JsInputEvent *>(this) = other;
+    m_wrappee = other.m_wrappee;
+    setupPointWrappers();
+    return *this;
+}
+
 JsPointerScrollWheelEvent::JsPointerScrollWheelEvent()
     : JsInputEvent({}, {})
 {

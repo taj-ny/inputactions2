@@ -91,6 +91,14 @@ bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputE
         caller = [pointerMotionEvent](auto &handler, auto &context) {
             handler.pointerMotion(*pointerMotionEvent, context);
         };
+    } else if (const auto *pointerScrollContinuousEvent = dynamic_cast<const PointerScrollContinuousEvent *>(&event)) {
+        caller = [pointerScrollContinuousEvent](auto &handler, auto &context) {
+            handler.pointerScrollContinuous(*pointerScrollContinuousEvent, context);
+        };
+    } else if (const auto *pointerScrollFingerEvent = dynamic_cast<const PointerScrollFingerEvent *>(&event)) {
+        caller = [pointerScrollFingerEvent](auto &handler, auto &context) {
+            handler.pointerScrollFinger(*pointerScrollFingerEvent, context);
+        };
     } else if (const auto *pointerScrollWheelEvent = dynamic_cast<const PointerScrollWheelEvent *>(&event)) {
         caller = [pointerScrollWheelEvent](auto &handler, auto &context) {
             handler.pointerScrollWheel(*pointerScrollWheelEvent, context);
@@ -170,6 +178,28 @@ bool Input::pointerMotion(InputDevice &sender, QPointF delta, QPointF deltaUnacc
     PointerMotionEvent event(sender);
     event.setDelta(std::move(delta));
     event.setDeltaUnaccelerated(std::move(delta));
+    return processEventInternal(event);
+}
+
+bool Input::pointerScrollContinuous(InputDevice &sender, QPointF delta)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    PointerScrollContinuousEvent event(sender);
+    event.setDelta(delta);
+    return processEventInternal(event);
+}
+
+bool Input::pointerScrollFinger(InputDevice &sender, QPointF delta)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    PointerScrollFingerEvent event(sender);
+    event.setDelta(delta);
     return processEventInternal(event);
 }
 
