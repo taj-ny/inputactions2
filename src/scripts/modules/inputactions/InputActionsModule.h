@@ -19,13 +19,13 @@ class InputActionsModule : public QObject
     Q_PROPERTY(JsInput *input READ input)
 
 public:
+    InputActionsModule(Input &input, Andromeda::Engine &engine);
+
     static QJSValue create(Input &input, Andromeda::Engine &engine);
 
     JsInput *input() { return &m_input; }
 
 private:
-    InputActionsModule(Input &input, Andromeda::Engine &engine);
-
     JsInput m_input;
 };
 
