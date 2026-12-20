@@ -33,6 +33,35 @@ declare module "inputactions" {
 
     interface InputDevice {
         readonly name: string;
+
+        /**
+         * A truthy value if the device is a keyboard or null if it is not.
+         */
+        readonly keyboard: any | null;
+        /**
+         * A truthy value if the device is a pointer or null if it is not.
+         */
+        readonly pointer: any | null;
+        /**
+         * A truthy value if the device is a switch or null if it is not.
+         */
+        readonly switch: any | null;
+        /**
+         * A truthy value if the device is a tablet pad or null if it is not.
+         */
+        readonly tabletPad: any | null;
+        /**
+         * A truthy value if the device is a tablet tool or null if it is not.
+         */
+        readonly tabletTool: any | null;
+        /**
+         * A truthy value if the device is a touch or null if it is not.
+         */
+        readonly touch: any | null;
+        /**
+         * A truthy value if the device is a touchpad or null if it is not.
+         */
+        readonly touchpad: any | null;
     }
 
     abstract class InputEvent {
