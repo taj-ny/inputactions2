@@ -32,6 +32,8 @@ void JsInputEventHandler::initialize()
             };
         }
     };
+    setupHandler(m_gestureHoldBegin, "gestureHoldBegin");
+    setupHandler(m_gestureHoldEnd, "gestureHoldEnd");
     setupHandler(m_gestureSwipeBegin, "gestureSwipeBegin");
     setupHandler(m_gestureSwipeUpdate, "gestureSwipeUpdate");
     setupHandler(m_gestureSwipeEnd, "gestureSwipeEnd");
@@ -59,6 +61,22 @@ void processEvent(Andromeda::Engine &engine, const THandler &handler, const TEve
     auto *jsContext = new JsInputEventContext(context, engine);
     handler(event, *jsContext);
     jsContext->invalidate();
+}
+
+void JsInputEventHandler::gestureHoldBegin(const GestureHoldBeginEvent &event, InputEventContext &context)
+{
+    if (!m_gestureHoldBegin) {
+        return;
+    }
+    processEvent(m_engine, m_gestureHoldBegin, JsGestureHoldBeginEvent(event, m_input.wrapperForDevice(event.sender()), m_engine), context);
+}
+
+void JsInputEventHandler::gestureHoldEnd(const GestureHoldEndEvent &event, InputEventContext &context)
+{
+    if (!m_gestureHoldEnd) {
+        return;
+    }
+    processEvent(m_engine, m_gestureHoldEnd, JsGestureHoldEndEvent(event, m_input.wrapperForDevice(event.sender()), m_engine), context);
 }
 
 void JsInputEventHandler::gestureSwipeBegin(const GestureSwipeBeginEvent &event, InputEventContext &context)

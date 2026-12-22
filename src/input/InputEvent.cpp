@@ -13,6 +13,16 @@ InputDevice &InputEvent::sender() const
     return *m_sender;
 }
 
+GestureHoldBeginEvent::GestureHoldBeginEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
+GestureHoldEndEvent::GestureHoldEndEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
 GestureSwipeBeginEvent::GestureSwipeBeginEvent(InputDevice &sender)
     : InputEvent(sender)
 {

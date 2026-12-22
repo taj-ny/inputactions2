@@ -51,6 +51,9 @@ Q_SIGNALS:
     void deviceRemoved(InputDevice &device);
 
 protected:
+    bool gestureHoldBegin(InputDevice &sender, uint32_t fingerCount);
+    bool gestureHoldEnd(InputDevice &sender, bool cancelled);
+
     bool gestureSwipeBegin(InputDevice &sender, uint32_t fingerCount);
     bool gestureSwipeUpdate(InputDevice &sender, QPointF delta, QPointF deltaUnaccelerated);
     bool gestureSwipeEnd(InputDevice &sender, bool cancelled);

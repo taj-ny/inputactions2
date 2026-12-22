@@ -67,6 +67,60 @@ void JsKeyboardKeyEvent::setState(KeyboardKeyState value)
     m_wrappee->setState(value);
 }
 
+JsGestureHoldBeginEvent::JsGestureHoldBeginEvent()
+    : JsInputEvent({}, {})
+{
+}
+
+JsGestureHoldBeginEvent::JsGestureHoldBeginEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+}
+
+JsGestureHoldBeginEvent::JsGestureHoldBeginEvent(GestureHoldBeginEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(std::move(wrappee))
+{
+}
+
+uint32_t JsGestureHoldBeginEvent::fingerCount() const
+{
+    return m_wrappee->fingerCount();
+}
+
+void JsGestureHoldBeginEvent::setFingerCount(uint32_t value)
+{
+    m_wrappee->setFingerCount(value);
+}
+
+JsGestureHoldEndEvent::JsGestureHoldEndEvent()
+    : JsInputEvent({}, {})
+{
+}
+
+JsGestureHoldEndEvent::JsGestureHoldEndEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+}
+
+JsGestureHoldEndEvent::JsGestureHoldEndEvent(GestureHoldEndEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(std::move(wrappee))
+{
+}
+
+bool JsGestureHoldEndEvent::cancelled() const
+{
+    return m_wrappee->cancelled();
+}
+
+void JsGestureHoldEndEvent::setCancelled(bool value)
+{
+    m_wrappee->setCancelled(value);
+}
+
 JsGestureSwipeBeginEvent::JsGestureSwipeBeginEvent()
     : JsInputEvent({}, {})
 {

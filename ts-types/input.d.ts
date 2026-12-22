@@ -19,10 +19,9 @@ declare module "inputactions" {
         readonly deviceRemoved: Signal<[device: InputDevice]>;
 
         /**
-         * @param handler May be installed multiple times.
-         * @param position If a different handler with the specified position already exists, this handler will be installed before.
+         * Installs the specified handler in the chain at its requested position ({@link InputEventHandler.position}).
          */
-        installInputEventHandler(handler: InputEventHandler, position: number): void;
+        installInputEventHandler(handler: InputEventHandler): void;
         /**
          * @throws {Error} The specified handler is not installed.
          */
@@ -115,9 +114,12 @@ declare module "inputactions" {
 
         protected constructor();
 
-        swipeGestureBegin?(event: SwipeGestureBeginEvent, context: InputEventContext): void;
-        swipeGestureUpdate?(event: SwipeGestureUpdateEvent, context: InputEventContext): void;
-        swipeGestureEnd?(event: SwipeGestureEndEvent, context: InputEventContext): void;
+        gestureHoldBegin?(event: GestureHoldBeginEvent, context: InputEventContext): void;
+        gestureHoldEnd?(event: GestureHoldEndEvent, context: InputEventContext): void;
+
+        gestureSwipeBegin?(event: GestureSwipeBeginEvent, context: InputEventContext): void;
+        gestureSwipeUpdate?(event: GestureSwipeUpdateEvent, context: InputEventContext): void;
+        gestureSwipeEnd?(event: GestureSwipeEndEvent, context: InputEventContext): void;
 
         keyboardKey?(event: KeyboardKeyEvent, context: InputEventContext): void;
 
@@ -129,20 +131,32 @@ declare module "inputactions" {
         pointerScrollWheel?(event: PointerScrollWheelEvent, context: InputEventContext): void;
     }
 
-    class SwipeGestureBeginEvent extends InputEvent {
+    class GestureHoldBeginEvent extends InputEvent {
         fingerCount: number;
 
         constructor(sender: InputDevice);
     }
 
-    class SwipeGestureUpdateEvent extends InputEvent {
+    class GestureHoldEndEvent extends InputEvent {
+        cancelled: boolean;
+
+        constructor(sender: InputDevice);
+    }
+
+    class GestureSwipeBeginEvent extends InputEvent {
+        fingerCount: number;
+
+        constructor(sender: InputDevice);
+    }
+
+    class GestureSwipeUpdateEvent extends InputEvent {
         delta: Point;
         deltaUnaccelerated: Point;
 
         constructor(sender: InputDevice);
     }
 
-    class SwipeGestureEndEvent extends InputEvent {
+    class GestureSwipeEndEvent extends InputEvent {
         cancelled: boolean;
 
         constructor(sender: InputDevice);

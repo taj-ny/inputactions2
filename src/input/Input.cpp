@@ -69,7 +69,15 @@ void Input::processEvent(const InputEvent &event, InputEventHandler *start, bool
 bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputEventHandler *start, bool omitStart)
 {
     std::function<void(InputEventHandler & handler, InputEventContext & context)> caller;
-    if (const auto *gestureSwipeBeginEvent = dynamic_cast<const GestureSwipeBeginEvent *>(&event)) {
+    if (const auto *gestureHoldBeginEvent = dynamic_cast<const GestureHoldBeginEvent *>(&event)) {
+        caller = [gestureHoldBeginEvent](auto &handler, auto &context) {
+            handler.gestureHoldBegin(*gestureHoldBeginEvent, context);
+        };
+    } else if (const auto *gestureSwipeEndEvent = dynamic_cast<const GestureHoldEndEvent *>(&event)) {
+        caller = [gestureSwipeEndEvent](auto &handler, auto &context) {
+            handler.gestureHoldEnd(*gestureSwipeEndEvent, context);
+        };
+    } else if (const auto *gestureSwipeBeginEvent = dynamic_cast<const GestureSwipeBeginEvent *>(&event)) {
         caller = [gestureSwipeBeginEvent](auto &handler, auto &context) {
             handler.gestureSwipeBegin(*gestureSwipeBeginEvent, context);
         };
@@ -139,6 +147,28 @@ void Input::emitSyntheticEvent(const InputEvent &event)
     m_ignoreEventsFromSource = true;
     doEmitSyntheticEvent(event);
     m_ignoreEventsFromSource = false;
+}
+
+bool Input::gestureHoldBegin(InputDevice &sender, uint32_t fingerCount)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    GestureHoldBeginEvent event(sender);
+    event.setFingerCount(fingerCount);
+    return processEventInternal(event);
+}
+
+bool Input::gestureHoldEnd(InputDevice &sender, bool cancelled)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    GestureHoldEndEvent event(sender);
+    event.setCancelled(cancelled);
+    return processEventInternal(event);
 }
 
 bool Input::gestureSwipeBegin(InputDevice &sender, uint32_t fingerCount)

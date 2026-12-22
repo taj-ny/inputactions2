@@ -12,6 +12,8 @@ class Engine;
 namespace InputActions
 {
 
+class JsGestureHoldBeginEvent;
+class JsGestureHoldEndEvent;
 class JsGestureSwipeBeginEvent;
 class JsGestureSwipeUpdateEvent;
 class JsGestureSwipeEndEvent;
@@ -36,6 +38,9 @@ public:
 
     bool acceptsEvent(const InputEvent &event) override;
 
+    void gestureHoldBegin(const GestureHoldBeginEvent &event, InputEventContext &context) override;
+    void gestureHoldEnd(const GestureHoldEndEvent &event, InputEventContext &context) override;
+
     void gestureSwipeBegin(const GestureSwipeBeginEvent &event, InputEventContext &context) override;
     void gestureSwipeUpdate(const GestureSwipeUpdateEvent &event, InputEventContext &context) override;
     void gestureSwipeEnd(const GestureSwipeEndEvent &event, InputEventContext &context) override;
@@ -52,6 +57,8 @@ public:
 private:
     QJSValue m_object;
     std::function<bool(const InputEvent &)> m_acceptsEventHandler;
+    std::function<void(const JsGestureHoldBeginEvent &, JsInputEventContext &)> m_gestureHoldBegin;
+    std::function<void(const JsGestureHoldEndEvent &, JsInputEventContext &)> m_gestureHoldEnd;
     std::function<void(const JsGestureSwipeBeginEvent &, JsInputEventContext &)> m_gestureSwipeBegin;
     std::function<void(const JsGestureSwipeUpdateEvent &, JsInputEventContext &)> m_gestureSwipeUpdate;
     std::function<void(const JsGestureSwipeEndEvent &, JsInputEventContext &)> m_gestureSwipeEnd;

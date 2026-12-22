@@ -37,6 +37,56 @@ private:
     Andromeda::Engine *m_engine;
 };
 
+class INPUTACTIONS_EXPORT JsGestureHoldBeginEvent : public JsInputEvent
+{
+    Q_GADGET
+
+    Q_PROPERTY(uint32_t fingerCount READ fingerCount WRITE setFingerCount)
+
+public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsGestureHoldBeginEvent();
+
+    Q_INVOKABLE JsGestureHoldBeginEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsGestureHoldBeginEvent(GestureHoldBeginEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    uint32_t fingerCount() const;
+    void setFingerCount(uint32_t value);
+
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
+
+private:
+    std::optional<GestureHoldBeginEvent> m_wrappee;
+};
+
+class INPUTACTIONS_EXPORT JsGestureHoldEndEvent : public JsInputEvent
+{
+    Q_GADGET
+
+    Q_PROPERTY(bool cancelled READ cancelled WRITE setCancelled)
+
+public:
+    /**
+     * For QVariant only. Creates an invalid object.
+     */
+    JsGestureHoldEndEvent();
+
+    Q_INVOKABLE JsGestureHoldEndEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsGestureHoldEndEvent(GestureHoldEndEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    bool cancelled() const;
+    void setCancelled(bool value);
+
+    InputEvent &wrappee() override { return *m_wrappee; }
+    const InputEvent &wrappee() const override { return *m_wrappee; }
+
+private:
+    std::optional<GestureHoldEndEvent> m_wrappee;
+};
+
 class INPUTACTIONS_EXPORT JsGestureSwipeBeginEvent : public JsInputEvent
 {
     Q_GADGET
