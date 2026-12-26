@@ -5,8 +5,9 @@
 namespace InputActions
 {
 
-InputActionsHost::InputActionsHost(InputFactory inputFactory)
-    : m_inputFactory(inputFactory)
+InputActionsHost::InputActionsHost(QString id, InputFactory inputFactory)
+    : m_id(id)
+    , m_inputFactory(inputFactory)
 {
     s_instance = this;
     ConfigLoader::instance().load();
