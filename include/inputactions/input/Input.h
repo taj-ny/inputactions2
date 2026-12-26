@@ -68,7 +68,7 @@ protected:
     bool gestureSwipeUpdate(InputDevice &sender, QPointF delta, QPointF deltaUnaccelerated);
     bool gestureSwipeEnd(InputDevice &sender, bool cancelled);
 
-    bool keyboardKey(InputDevice &sender, uint32_t key, KeyboardKeyState state);
+    bool keyboardKey(InputDevice &sender, uint32_t keySym, uint32_t scanCode, KeyboardKeyState state);
 
     bool pointerButton(InputDevice &sender, uint32_t button, bool state);
     bool pointerFrame(InputDevice &sender);

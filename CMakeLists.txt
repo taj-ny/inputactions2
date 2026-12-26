@@ -22,6 +22,8 @@ find_package(Qt6 CONFIG REQUIRED COMPONENTS
     Core
     DBus
 )
+find_package(PkgConfig REQUIRED)
+pkg_search_module(XKB REQUIRED xkbcommon)
 if(NOT TARGET Andromeda::Andromeda)
     find_package(Andromeda CONFIG REQUIRED)
 endif()
@@ -58,6 +60,7 @@ target_sources(InputActions
         src/scripts/modules/inputactions/InputActionsModule.cpp
         src/scripts/modules/inputactions/JsPoint.cpp
         src/scripts/modules/linux-input-event-codes/LinuxInputEventCodesModule.cpp
+        src/scripts/modules/xkbcommon/XkbCommonKeySymsModule.cpp
         src/InputActionsHost.cpp
     PUBLIC
         FILE_SET public_headers
@@ -83,6 +86,7 @@ target_sources(InputActions
 target_include_directories(InputActions
     PRIVATE
         src
+        ${XKB_INCLUDE_DIRS}
 )
 target_link_libraries(InputActions
     PUBLIC
@@ -90,6 +94,7 @@ target_link_libraries(InputActions
     PRIVATE
         Andromeda::Andromeda
         Qt6::DBus
+        ${XKB_LIBRARIES}
 )
 
 generate_export_header(InputActions

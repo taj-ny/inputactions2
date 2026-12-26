@@ -1,6 +1,7 @@
 #include "RuntimePlugin.h"
 #include "scripts/modules/inputactions/InputActionsModule.h"
 #include "scripts/modules/linux-input-event-codes/LinuxInputEventCodesModule.h"
+#include "scripts/modules/xkbcommon/XkbCommonKeySymsModule.h"
 #include <andromeda/Engine.h>
 #include <andromeda/extensions/ExtensionMetadata.h>
 #include <andromeda/plugins/runtime/RuntimePluginInitEvent.h>
@@ -17,6 +18,7 @@ QFuture<void> RuntimePlugin::runtimeInit(Andromeda::RuntimePluginInitEvent &even
 {
     event.registerBuiltinModule("inputactions", InputActionsModule::create(m_input, event.engine()));
     event.registerBuiltinModule("linux/input-event-codes", LinuxInputEventCodesModule::create(event.engine()));
+    event.registerBuiltinModule("xkbcommon/keysyms", XkbCommonKeySymsModule::create(event.engine()));
     return QtFuture::makeReadyVoidFuture();
 }
 

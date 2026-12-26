@@ -13,6 +13,7 @@ Features:
 - Qt 6
     - Core
     - DBus
+- xkbcommon
 
 # Hosts
 The library does not source and generate input events on its own, it requires a host that will load the library, implement the necessary functions and provide
@@ -31,7 +32,7 @@ class ExampleHandler extends InputEventHandler {
 
     // Remap minus keyboard key to left mouse button
     keyboardKey(event: KeyboardKeyEvent, context: InputEventContext): void {
-        if (event.state == KeyboardKeyState.Repeated || event.key != KEY_MINUS) {
+        if (event.state == KeyboardKeyState.Repeated || event.scanCode != KEY_MINUS) {
             return;
         }
 

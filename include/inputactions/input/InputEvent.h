@@ -159,8 +159,19 @@ class INPUTACTIONS_EXPORT KeyboardKeyEvent : public InputEvent
 public:
     KeyboardKeyEvent(InputDevice &sender);
 
-    uint32_t key() const { return m_key; }
-    void setKey(uint32_t value) { m_key = value; }
+    /**
+     * The symbol generated from the key, affected by the layout and modifiers. See xkbcommon/xkbcommon-keysyms.h for the full list.
+     *
+     * This property is not used when emitting events.
+     */
+    uint32_t keySym() const { return m_keySym; }
+    void setKeySym(uint32_t value) { m_keySym = value; }
+
+    /**
+     * The physical key on the keyboard, not affected by the layout or modifiers. See linux/input-event-codes.h for the full list (KEY_ prefix).
+     */
+    uint32_t scanCode() const { return m_scanCode; }
+    void setScanCode(uint32_t value) { m_scanCode = value; }
 
     KeyboardKeyState state() const { return m_state; }
     void setState(KeyboardKeyState value) { m_state = value; }
@@ -168,7 +179,8 @@ public:
     bool operator==(const KeyboardKeyEvent &) const = default;
 
 private:
-    uint32_t m_key{};
+    uint32_t m_keySym{};
+    uint32_t m_scanCode{};
     KeyboardKeyState m_state{};
 };
 

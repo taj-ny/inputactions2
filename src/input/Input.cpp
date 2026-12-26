@@ -236,14 +236,15 @@ bool Input::gestureSwipeEnd(InputDevice &sender, bool cancelled)
     return processEventInternal(*event);
 }
 
-bool Input::keyboardKey(InputDevice &sender, uint32_t key, KeyboardKeyState state)
+bool Input::keyboardKey(InputDevice &sender, uint32_t keySym, uint32_t scanCode, KeyboardKeyState state)
 {
     if (m_ignoreEventsFromSource) {
         return false;
     }
 
     const auto event = std::make_shared<KeyboardKeyEvent>(sender);
-    event->setKey(key);
+    event->setKeySym(keySym);
+    event->setScanCode(scanCode);
     event->setState(state);
     return processEventInternal(*event);
 }

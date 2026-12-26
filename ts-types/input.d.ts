@@ -191,7 +191,16 @@ declare module "inputactions" {
     }
 
     class KeyboardKeyEvent extends InputEvent {
-        key: number;
+        /**
+         * The symbol generated from the key, affected by the layout and modifiers. See the xkbcommon/keysyms module for the full list.
+         *
+         * This property is not used when emitting events.
+         */
+        keySym: number;
+        /**
+         * The physical key on the keyboard, not affected by the layout or modifiers. See the linux/input-event-codes module for the full list (KEY_ prefix).
+         */
+        scanCode: number;
         state: KeyboardKeyState;
 
         constructor(sender: InputDevice);

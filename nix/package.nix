@@ -2,6 +2,8 @@
   andromeda,
   cmake,
   extra-cmake-modules,
+  libxkbcommon,
+  pkg-config,
   qttools,
   stdenv,
   wrapQtAppsHook,
@@ -22,6 +24,8 @@ stdenv.mkDerivation {
 
   buildInputs = [
     andromeda
+    libxkbcommon
+    pkg-config
     qttools
   ];
 }

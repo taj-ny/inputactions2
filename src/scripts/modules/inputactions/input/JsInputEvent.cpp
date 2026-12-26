@@ -42,14 +42,24 @@ JsKeyboardKeyEvent::JsKeyboardKeyEvent(Andromeda::CopyOnDeleteRef<KeyboardKeyEve
 {
 }
 
-uint32_t JsKeyboardKeyEvent::key() const
+uint32_t JsKeyboardKeyEvent::keySym() const
 {
-    return m_wrappee->key();
+    return m_wrappee->keySym();
 }
 
-void JsKeyboardKeyEvent::setKey(uint32_t value)
+void JsKeyboardKeyEvent::setKeySym(uint32_t value)
 {
-    m_wrappee->setKey(value);
+    m_wrappee->setKeySym(value);
+}
+
+uint32_t JsKeyboardKeyEvent::scanCode() const
+{
+    return m_wrappee->scanCode();
+}
+
+void JsKeyboardKeyEvent::setScanCode(uint32_t value)
+{
+    m_wrappee->setScanCode(value);
 }
 
 KeyboardKeyState JsKeyboardKeyEvent::state() const

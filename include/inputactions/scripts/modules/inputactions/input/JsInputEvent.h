@@ -222,15 +222,19 @@ class INPUTACTIONS_EXPORT JsKeyboardKeyEvent : public JsInputEvent
 {
     Q_OBJECT
 
-    Q_PROPERTY(uint32_t key READ key WRITE setKey)
+    Q_PROPERTY(uint32_t keySym READ keySym WRITE setKeySym)
+    Q_PROPERTY(uint32_t scanCode READ scanCode WRITE setScanCode)
     Q_PROPERTY(KeyboardKeyState state READ state WRITE setState)
 
 public:
     Q_INVOKABLE JsKeyboardKeyEvent(JsInputDevice *sender, Andromeda::Engine *engine);
     JsKeyboardKeyEvent(Andromeda::CopyOnDeleteRef<KeyboardKeyEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
 
-    uint32_t key() const;
-    void setKey(uint32_t value);
+    uint32_t keySym() const;
+    void setKeySym(uint32_t value);
+
+    uint32_t scanCode() const;
+    void setScanCode(uint32_t value);
 
     KeyboardKeyState state() const;
     void setState(KeyboardKeyState value);
