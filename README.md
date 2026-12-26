@@ -21,15 +21,34 @@ input events. The following hosts are available:
 
 # Example
 ```ts
-import { input, InputEventContext, InputEventHandler, PointerButtonEvent } from "inputactions";
-import { BTN_MIDDLE, BTN_RIGHT } from "linux/input-event-codes";
+import { GestureSwipeUpdateEvent, input, InputEventContext, InputEventHandler, KeyboardKeyEvent, KeyboardKeyState, PointerButtonEvent } from "inputactions";
+import { BTN_LEFT, BTN_MIDDLE, BTN_RIGHT, KEY_MINUS } from "linux/input-event-codes";
 
 class ExampleHandler extends InputEventHandler {
     constructor() {
         super();
     }
 
-    // Remap middle button to right
+    // Remap minus keyboard key to left mouse button
+    keyboardKey(event: KeyboardKeyEvent, context: InputEventContext): void {
+        if (event.state == KeyboardKeyState.Repeated || event.key != KEY_MINUS) {
+            return;
+        }
+
+        const buttonEvent = new PointerButtonEvent(event.sender); // the sender should be an actual pointer device but it works for now
+        buttonEvent.button = BTN_LEFT;
+        buttonEvent.state = event.state == KeyboardKeyState.Pressed;
+        context.processEvent(buttonEvent);
+        context.block = true;
+    }
+
+    // Increase speed of swipe gestures
+    gestureSwipeUpdate(event: GestureSwipeUpdateEvent, context: InputEventContext): void {
+        event.deltaUnaccelerated.x *= 2;
+        event.deltaUnaccelerated.y *= 2;
+    }
+
+    // Remap middle mouse button to right
     pointerButton(event: PointerButtonEvent, context: InputEventContext): void {
         if (event.button == BTN_MIDDLE && !event.sender.touchpad) {
             event.button = BTN_RIGHT;
