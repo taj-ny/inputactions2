@@ -49,6 +49,7 @@ public:
     void pointerButton(PointerButtonEvent &event, InputEventContext &context) override;
     void pointerFrame(PointerFrameEvent &event, InputEventContext &context) override;
     void pointerMotion(PointerMotionEvent &event, InputEventContext &context) override;
+    void pointerMotionAbsolute(PointerMotionAbsoluteEvent &event, InputEventContext &context) override;
     void pointerScrollContinuous(PointerScrollContinuousEvent &event, InputEventContext &context) override;
     void pointerScrollFinger(PointerScrollFingerEvent &event, InputEventContext &context) override;
     void pointerScrollWheel(PointerScrollWheelEvent &event, InputEventContext &context) override;

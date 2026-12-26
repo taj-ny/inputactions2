@@ -18,6 +18,7 @@ class InputEventContext;
 class KeyboardKeyEvent;
 class PointerButtonEvent;
 class PointerFrameEvent;
+class PointerMotionAbsoluteEvent;
 class PointerMotionEvent;
 class PointerScrollContinuousEvent;
 class PointerScrollFingerEvent;
@@ -51,6 +52,7 @@ public:
     virtual void pointerButton(PointerButtonEvent &event, InputEventContext &context) {}
     virtual void pointerFrame(PointerFrameEvent &event, InputEventContext &context) {}
     virtual void pointerMotion(PointerMotionEvent &event, InputEventContext &context) {}
+    virtual void pointerMotionAbsolute(PointerMotionAbsoluteEvent &event, InputEventContext &context) {}
     virtual void pointerScrollContinuous(PointerScrollContinuousEvent &event, InputEventContext &context) {}
     virtual void pointerScrollFinger(PointerScrollFingerEvent &event, InputEventContext &context) {}
     virtual void pointerScrollWheel(PointerScrollWheelEvent &event, InputEventContext &context) {}

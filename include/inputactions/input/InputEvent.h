@@ -139,6 +139,21 @@ private:
     bool m_state{};
 };
 
+class INPUTACTIONS_EXPORT PointerMotionAbsoluteEvent : public InputEvent
+{
+public:
+    PointerMotionAbsoluteEvent(InputDevice &sender);
+
+    QPointF position() const { return m_position; }
+    QPointF &positionRef() { return m_position; }
+    void setPosition(QPointF value) { m_position = value; }
+
+    bool operator==(const PointerMotionAbsoluteEvent &) const = default;
+
+private:
+    QPointF m_position;
+};
+
 class INPUTACTIONS_EXPORT PointerMotionEvent : public InputEvent
 {
 public:

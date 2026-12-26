@@ -107,6 +107,8 @@ bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputE
         caller = MAKE_CALLER(pointerFrame, pointerFrameEvent);
     } else if (const auto *pointerMotionEvent = dynamic_cast<const PointerMotionEvent *>(&event)) {
         caller = MAKE_CALLER(pointerMotion, pointerMotionEvent);
+    } else if (const auto *pointerMotionAbsoluteEvent = dynamic_cast<const PointerMotionAbsoluteEvent *>(&event)) {
+        caller = MAKE_CALLER(pointerMotionAbsolute, pointerMotionAbsoluteEvent);
     } else if (const auto *pointerScrollContinuousEvent = dynamic_cast<const PointerScrollContinuousEvent *>(&event)) {
         caller = MAKE_CALLER(pointerScrollContinuous, pointerScrollContinuousEvent);
     } else if (const auto *pointerScrollFingerEvent = dynamic_cast<const PointerScrollFingerEvent *>(&event)) {
@@ -236,6 +238,17 @@ bool Input::pointerMotion(InputDevice &sender, QPointF delta, QPointF deltaUnacc
     const auto event = std::make_shared<PointerMotionEvent>(sender);
     event->setDelta(std::move(delta));
     event->setDeltaUnaccelerated(std::move(delta));
+    return processEventInternal(*event);
+}
+
+bool Input::pointerMotionAbsolute(InputDevice &sender, QPointF position)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    const auto event = std::make_shared<PointerMotionAbsoluteEvent>(sender);
+    event->setPosition(position);
     return processEventInternal(*event);
 }
 

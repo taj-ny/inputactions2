@@ -48,6 +48,11 @@ PointerButtonEvent::PointerButtonEvent(InputDevice &sender)
 {
 }
 
+PointerMotionAbsoluteEvent::PointerMotionAbsoluteEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
 PointerMotionEvent::PointerMotionEvent(InputDevice &sender)
     : InputEvent(sender)
 {

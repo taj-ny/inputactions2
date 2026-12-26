@@ -229,6 +229,39 @@ void JsPointerButtonEvent::setState(bool value)
     m_wrappee->setState(value);
 }
 
+JsPointerMotionAbsoluteEvent::JsPointerMotionAbsoluteEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+    setupPointProxies();
+}
+
+JsPointerMotionAbsoluteEvent::JsPointerMotionAbsoluteEvent(Andromeda::CopyOnDeleteRef<PointerMotionAbsoluteEvent> wrappee, JsInputDevice *sender,
+                                                           Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(wrappee)
+{
+    setupPointProxies();
+}
+
+JsPoint JsPointerMotionAbsoluteEvent::position() const
+{
+    return m_position;
+}
+
+void JsPointerMotionAbsoluteEvent::setPosition(JsPoint value)
+{
+    m_position.setX(value.x());
+    m_position.setY(value.y());
+}
+
+void JsPointerMotionAbsoluteEvent::setupPointProxies()
+{
+    m_position = JsPoint::proxy([this]() -> QPointF & {
+        return m_wrappee->positionRef();
+    });
+}
+
 JsPointerMotionEvent::JsPointerMotionEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())

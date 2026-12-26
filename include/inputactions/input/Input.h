@@ -69,6 +69,7 @@ protected:
     bool pointerButton(InputDevice &sender, uint32_t button, bool state);
     bool pointerFrame(InputDevice &sender);
     bool pointerMotion(InputDevice &sender, QPointF delta, QPointF deltaUnaccelerated);
+    bool pointerMotionAbsolute(InputDevice &sender, QPointF position);
     bool pointerScrollContinuous(InputDevice &sender, QPointF delta);
     bool pointerScrollFinger(InputDevice &sender, QPointF delta);
     bool pointerScrollWheel(InputDevice &sender, QPointF delta, QPointF deltaV120);

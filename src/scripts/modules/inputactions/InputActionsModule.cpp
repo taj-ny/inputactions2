@@ -30,6 +30,7 @@ QJSValue InputActionsModule::create(Input &input, Andromeda::Engine &engine)
     self.setProperty("KeyboardKeyEvent", engine.metaQObject<JsKeyboardKeyEvent>()->jsValue());
     self.setProperty("Point", engine.metaQGadget<JsPoint>()->jsValue());
     self.setProperty("PointerButtonEvent", engine.metaQObject<JsPointerButtonEvent>()->jsValue());
+    self.setProperty("PointerMotionAbsoluteEvent", engine.metaQObject<JsPointerMotionAbsoluteEvent>()->jsValue());
     self.setProperty("PointerMotionEvent", engine.metaQObject<JsPointerMotionEvent>()->jsValue());
     self.setProperty("PointerFrameEvent", engine.metaQObject<JsPointerFrameEvent>()->jsValue());
     self.setProperty("PointerScrollContinuousEvent", engine.metaQObject<JsPointerScrollContinuousEvent>()->jsValue());

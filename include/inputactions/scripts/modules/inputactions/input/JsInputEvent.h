@@ -194,6 +194,29 @@ private:
     Andromeda::CopyOnDeleteRef<PointerButtonEvent> m_wrappee;
 };
 
+class INPUTACTIONS_EXPORT JsPointerMotionAbsoluteEvent : public JsInputEvent
+{
+    Q_OBJECT
+
+    Q_PROPERTY(JsPoint position READ position WRITE setPosition)
+
+public:
+    Q_INVOKABLE JsPointerMotionAbsoluteEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsPointerMotionAbsoluteEvent(Andromeda::CopyOnDeleteRef<PointerMotionAbsoluteEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    JsPoint position() const;
+    void setPosition(JsPoint value);
+
+    InputEvent &wrappee() override { return m_wrappee.value(); }
+    const InputEvent &wrappee() const override { return m_wrappee.value(); }
+
+private:
+    void setupPointProxies();
+
+    Andromeda::CopyOnDeleteRef<PointerMotionAbsoluteEvent> m_wrappee;
+    JsPoint m_position;
+};
+
 class INPUTACTIONS_EXPORT JsPointerMotionEvent : public JsInputEvent
 {
     Q_OBJECT

@@ -129,6 +129,7 @@ declare module "inputactions" {
         pointerButton?(event: PointerButtonEvent, context: InputEventContext): void;
         pointerFrame?(event: PointerFrameEvent, context: InputEventContext): void;
         pointerMotion?(event: PointerMotionEvent, context: InputEventContext): void;
+        pointerMotionAbsolute?(event: PointerMotionAbsoluteEvent, context: InputEventContext): void;
         pointerScrollContinuous?(event: PointerScrollContinuousEvent, context: InputEventContext): void;
         pointerScrollFinger?(event: PointerScrollFingerEvent, context: InputEventContext): void;
         pointerScrollWheel?(event: PointerScrollWheelEvent, context: InputEventContext): void;
@@ -200,6 +201,12 @@ declare module "inputactions" {
     }
 
     class PointerFrameEvent extends InputEvent {
+        constructor(sender: InputDevice);
+    }
+
+    class PointerMotionAbsoluteEvent extends InputEvent {
+        position: Point;
+
         constructor(sender: InputDevice);
     }
 
