@@ -25,6 +25,8 @@ public:
 
     JsInput *input() { return &m_input; }
 
+    Q_INVOKABLE void reload();
+
 private:
     JsInput m_input;
 };

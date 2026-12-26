@@ -1,4 +1,7 @@
 #include "InputActionsModule.h"
+#include "config/ConfigLoader.h"
+#include <QAbstractEventDispatcher>
+#include <QCoreApplication>
 #include <QJSEngine>
 #include <andromeda/EmbeddedScript.h>
 #include <andromeda/meta-types/MetaQEnum.h>
@@ -47,6 +50,11 @@ QJSValue InputActionsModule::create(Input &input, Andromeda::Engine &engine)
     self.setProperty("InputEventHandler", engine.call(inputEventHandlerFunc, {INPUT_EVENT_HANDLER_DEFAULT_POSITION}));
 
     return self;
+}
+
+void InputActionsModule::reload()
+{
+    ConfigLoader::instance().load();
 }
 
 }

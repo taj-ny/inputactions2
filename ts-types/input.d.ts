@@ -3,6 +3,11 @@ declare module "inputactions" {
 
     const input: Input;
 
+    /**
+     * Initiates an InputActions² reload. This function returns before the engine is destroyed.
+     */
+    function reload(): void;
+
     interface Input {
         /**
          * This property always returns a new array.
