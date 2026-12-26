@@ -23,7 +23,6 @@ JsInput::~JsInput() = default;
 void JsInput::installInputEventHandler(const QJSValue &handler)
 {
     auto eventHandler = std::make_unique<JsInputEventHandler>(handler, *this, m_engine);
-    eventHandler->initialize();
     m_wrappee.installInputEventHandler(*eventHandler);
     m_eventHandlers.push_back(std::move(eventHandler));
 }
@@ -39,20 +38,14 @@ void JsInput::uninstallInputEventHandler(const QJSValue &handler)
     });
 }
 
-void JsInput::processEvent(QJSValue event, QJSValue startObject, bool skipOne)
+void JsInput::emitEvent(JsInputEvent *event)
 {
-    InputEventHandler *start{};
-    if (!startObject.isUndefined()) {
-        for (const auto &handler : m_eventHandlers) {
-            if (handler->object().strictlyEquals(startObject)) {
-                start = handler.get();
-            }
-        }
-    }
+    m_wrappee.emitEvent(event->wrappee());
+}
 
-    const auto variant = event.toVariant();
-    const auto &actualEvent = variant.data_ptr().get<JsInputEvent>();
-    m_wrappee.processEvent(actualEvent.wrappee(), start, skipOne);
+void JsInput::processEvent(JsInputEvent *event)
+{
+    m_wrappee.processEvent(event->wrappee());
 }
 
 JsInputDevice *JsInput::wrapperForDevice(InputDevice &device)

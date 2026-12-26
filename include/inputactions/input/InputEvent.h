@@ -18,6 +18,8 @@ public:
     InputDevice &sender() const;
     void setSender(InputDevice &value) { m_sender = &value; }
 
+    bool operator==(const InputEvent &) const = default;
+
 protected:
     InputEvent(InputDevice &sender);
 
@@ -33,6 +35,8 @@ public:
     uint32_t fingerCount() const { return m_fingerCount; }
     void setFingerCount(uint32_t value) { m_fingerCount = value; }
 
+    bool operator==(const GestureHoldBeginEvent &) const = default;
+
 private:
     uint32_t m_fingerCount;
 };
@@ -45,6 +49,8 @@ public:
     bool cancelled() const { return m_cancelled; }
     void setCancelled(bool value) { m_cancelled = value; }
 
+    bool operator==(const GestureHoldEndEvent &) const = default;
+
 private:
     bool m_cancelled{};
 };
@@ -56,6 +62,8 @@ public:
 
     uint32_t fingerCount() const { return m_fingerCount; }
     void setFingerCount(uint32_t value) { m_fingerCount = value; }
+
+    bool operator==(const GestureSwipeBeginEvent &) const = default;
 
 private:
     uint32_t m_fingerCount;
@@ -74,6 +82,8 @@ public:
     QPointF &deltaUnacceleratedRef() { return m_deltaUnaccelerated; }
     void setDeltaUnaccelerated(QPointF value) { m_deltaUnaccelerated = value; }
 
+    bool operator==(const GestureSwipeUpdateEvent &) const = default;
+
 private:
     QPointF m_delta;
     QPointF m_deltaUnaccelerated;
@@ -86,6 +96,8 @@ public:
 
     bool cancelled() const { return m_cancelled; }
     void setCancelled(bool value) { m_cancelled = value; }
+
+    bool operator==(const GestureSwipeEndEvent &) const = default;
 
 private:
     bool m_cancelled{};
@@ -102,6 +114,8 @@ public:
     KeyboardKeyState state() const { return m_state; }
     void setState(KeyboardKeyState value) { m_state = value; }
 
+    bool operator==(const KeyboardKeyEvent &) const = default;
+
 private:
     uint32_t m_key{};
     KeyboardKeyState m_state{};
@@ -117,6 +131,8 @@ public:
 
     bool state() const { return m_state; }
     void setState(bool value) { m_state = value; }
+
+    bool operator==(const PointerButtonEvent &) const = default;
 
 private:
     uint32_t m_button{};
@@ -136,6 +152,8 @@ public:
     QPointF &deltaUnacceleratedRef() { return m_deltaUnaccelerated; }
     void setDeltaUnaccelerated(QPointF value) { m_deltaUnaccelerated = value; }
 
+    bool operator==(const PointerMotionEvent &) const = default;
+
 private:
     QPointF m_delta;
     QPointF m_deltaUnaccelerated;
@@ -145,6 +163,8 @@ class INPUTACTIONS_EXPORT PointerFrameEvent : public InputEvent
 {
 public:
     PointerFrameEvent(InputDevice &sender);
+
+    bool operator==(const PointerFrameEvent &) const = default;
 };
 
 class INPUTACTIONS_EXPORT PointerScrollContinuousEvent : public InputEvent
@@ -155,6 +175,8 @@ public:
     QPointF delta() const { return m_delta; }
     QPointF &deltaRef() { return m_delta; }
     void setDelta(QPointF value) { m_delta = value; }
+
+    bool operator==(const PointerScrollContinuousEvent &) const = default;
 
 private:
     QPointF m_delta;
@@ -168,6 +190,8 @@ public:
     QPointF delta() const { return m_delta; }
     QPointF &deltaRef() { return m_delta; }
     void setDelta(QPointF value) { m_delta = value; }
+
+    bool operator==(const PointerScrollFingerEvent &) const = default;
 
 private:
     QPointF m_delta;
@@ -185,6 +209,8 @@ public:
     QPointF deltaV120() const { return m_deltaV120; }
     QPointF &deltaV120Ref() { return m_deltaV120; }
     void setDeltaV120(QPointF value) { m_deltaV120 = value; }
+
+    bool operator==(const PointerScrollWheelEvent &) const = default;
 
 private:
     QPointF m_delta;

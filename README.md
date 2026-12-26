@@ -1,6 +1,6 @@
 # InputActions²
 Library for processing, filtering and emitting input events with C++/JavaScript extension support. A fork of [InputActions](https://github.com/InputActions)
-but without declarative configuration.
+but without declarative configuration. For personal use, not intended to be used by others.
 
 Features:
 - input processing can be done in C++ or JavaScript
@@ -18,3 +18,23 @@ Features:
 The library does not source and generate input events on its own, it requires a host that will load the library, implement the necessary functions and provide
 input events. The following hosts are available:
 - [InputActions² KWin Host](https://github.com/taj-ny/inputactions-kwin-host) - For KDE Plasma
+
+# Example
+```ts
+import { input, InputEventContext, InputEventHandler, PointerButtonEvent } from "inputactions";
+import { BTN_MIDDLE, BTN_RIGHT } from "linux/input-event-codes";
+
+class ExampleHandler extends InputEventHandler {
+    constructor() {
+        super();
+    }
+
+    // Remap middle button to right
+    pointerButton(event: PointerButtonEvent, context: InputEventContext): void {
+        if (event.button == BTN_MIDDLE && !event.sender.touchpad) {
+            event.button = BTN_RIGHT;
+        }
+    }
+}
+input.installInputEventHandler(new ExampleHandler());
+```

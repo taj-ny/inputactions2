@@ -12,7 +12,7 @@ class SyntheticInputEventEmitter : public InputEventHandler
 public:
     SyntheticInputEventEmitter(Input &input);
 
-    void event(const InputEvent &event, InputEventContext &context) override;
+    bool event(InputEvent &event, InputEventContext &context) override;
 
 private:
     Input &m_input;

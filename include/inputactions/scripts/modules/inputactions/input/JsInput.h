@@ -40,7 +40,8 @@ public:
     Q_INVOKABLE void installInputEventHandler(const QJSValue &handler);
     Q_INVOKABLE void uninstallInputEventHandler(const QJSValue &handler);
 
-    Q_INVOKABLE void processEvent(QJSValue event, QJSValue startObject = QJSValue::UndefinedValue, bool skipOne = false);
+    Q_INVOKABLE void emitEvent(JsInputEvent *event);
+    Q_INVOKABLE void processEvent(JsInputEvent *event);
 
     JsInputDevice *wrapperForDevice(InputDevice &device);
 

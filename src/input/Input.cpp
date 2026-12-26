@@ -61,62 +61,58 @@ void Input::removeDevice(InputDevice &device)
     std::erase(m_devices, &device);
 }
 
-void Input::processEvent(const InputEvent &event, InputEventHandler *start, bool skipOne)
+void Input::processEvent(const InputEvent &event)
 {
-    processEventInternal(event, true, start, skipOne);
+    processEventInternal(event, true);
+}
+
+void Input::emitEvent(const InputEvent &event)
+{
+    m_ignoreEventsFromSource = true;
+    doEmitSyntheticEvent(event);
+    m_ignoreEventsFromSource = false;
 }
 
 bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputEventHandler *start, bool omitStart)
 {
+#define MAKE_CALLER(_func, _event)           \
+    [_event](auto &handler, auto &context) { \
+        auto copy = *_event;                 \
+        if (handler.event(copy, context)) {  \
+            handler._func(copy, context);    \
+        }                                    \
+                                             \
+        if (*_event != copy) {               \
+            context.setBlock(true);          \
+            context.processEvent(copy);      \
+        }                                    \
+    }
+
     std::function<void(InputEventHandler & handler, InputEventContext & context)> caller;
     if (const auto *gestureHoldBeginEvent = dynamic_cast<const GestureHoldBeginEvent *>(&event)) {
-        caller = [gestureHoldBeginEvent](auto &handler, auto &context) {
-            handler.gestureHoldBegin(*gestureHoldBeginEvent, context);
-        };
-    } else if (const auto *gestureSwipeEndEvent = dynamic_cast<const GestureHoldEndEvent *>(&event)) {
-        caller = [gestureSwipeEndEvent](auto &handler, auto &context) {
-            handler.gestureHoldEnd(*gestureSwipeEndEvent, context);
-        };
+        caller = MAKE_CALLER(gestureHoldBegin, gestureHoldBeginEvent);
+    } else if (const auto *gestureHoldEndEvent = dynamic_cast<const GestureHoldEndEvent *>(&event)) {
+        caller = MAKE_CALLER(gestureHoldEnd, gestureHoldEndEvent);
     } else if (const auto *gestureSwipeBeginEvent = dynamic_cast<const GestureSwipeBeginEvent *>(&event)) {
-        caller = [gestureSwipeBeginEvent](auto &handler, auto &context) {
-            handler.gestureSwipeBegin(*gestureSwipeBeginEvent, context);
-        };
+        caller = MAKE_CALLER(gestureSwipeBegin, gestureSwipeBeginEvent);
     } else if (const auto *gestureSwipeUpdateEvent = dynamic_cast<const GestureSwipeUpdateEvent *>(&event)) {
-        caller = [gestureSwipeUpdateEvent](auto &handler, auto &context) {
-            handler.gestureSwipeUpdate(*gestureSwipeUpdateEvent, context);
-        };
+        caller = MAKE_CALLER(gestureSwipeUpdate, gestureSwipeUpdateEvent);
     } else if (const auto *gestureSwipeEndEvent = dynamic_cast<const GestureSwipeEndEvent *>(&event)) {
-        caller = [gestureSwipeEndEvent](auto &handler, auto &context) {
-            handler.gestureSwipeEnd(*gestureSwipeEndEvent, context);
-        };
+        caller = MAKE_CALLER(gestureSwipeEnd, gestureSwipeEndEvent);
     } else if (const auto *keyboardKeyEvent = dynamic_cast<const KeyboardKeyEvent *>(&event)) {
-        caller = [keyboardKeyEvent](auto &handler, auto &context) {
-            handler.keyboardKey(*keyboardKeyEvent, context);
-        };
+        caller = MAKE_CALLER(keyboardKey, keyboardKeyEvent);
     } else if (const auto *pointerButtonEvent = dynamic_cast<const PointerButtonEvent *>(&event)) {
-        caller = [pointerButtonEvent](auto &handler, auto &context) {
-            handler.pointerButton(*pointerButtonEvent, context);
-        };
+        caller = MAKE_CALLER(pointerButton, pointerButtonEvent);
     } else if (const auto *pointerFrameEvent = dynamic_cast<const PointerFrameEvent *>(&event)) {
-        caller = [pointerFrameEvent](auto &handler, auto &context) {
-            handler.pointerFrame(*pointerFrameEvent, context);
-        };
+        caller = MAKE_CALLER(pointerFrame, pointerFrameEvent);
     } else if (const auto *pointerMotionEvent = dynamic_cast<const PointerMotionEvent *>(&event)) {
-        caller = [pointerMotionEvent](auto &handler, auto &context) {
-            handler.pointerMotion(*pointerMotionEvent, context);
-        };
+        caller = MAKE_CALLER(pointerMotion, pointerMotionEvent);
     } else if (const auto *pointerScrollContinuousEvent = dynamic_cast<const PointerScrollContinuousEvent *>(&event)) {
-        caller = [pointerScrollContinuousEvent](auto &handler, auto &context) {
-            handler.pointerScrollContinuous(*pointerScrollContinuousEvent, context);
-        };
+        caller = MAKE_CALLER(pointerScrollContinuous, pointerScrollContinuousEvent);
     } else if (const auto *pointerScrollFingerEvent = dynamic_cast<const PointerScrollFingerEvent *>(&event)) {
-        caller = [pointerScrollFingerEvent](auto &handler, auto &context) {
-            handler.pointerScrollFinger(*pointerScrollFingerEvent, context);
-        };
+        caller = MAKE_CALLER(pointerScrollFinger, pointerScrollFingerEvent);
     } else if (const auto *pointerScrollWheelEvent = dynamic_cast<const PointerScrollWheelEvent *>(&event)) {
-        caller = [pointerScrollWheelEvent](auto &handler, auto &context) {
-            handler.pointerScrollWheel(*pointerScrollWheelEvent, context);
-        };
+        caller = MAKE_CALLER(pointerScrollWheel, pointerScrollWheelEvent);
     }
 
     bool reachedStart = start == nullptr;
@@ -132,21 +128,13 @@ bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputE
             }
         }
 
-        InputEventContext context(synthetic);
-        handler->event(event, context);
+        InputEventContext context(*this, *handler, synthetic);
         caller(*handler, context);
         if (context.block()) {
             return true;
         }
     }
-    return false;
-}
-
-void Input::emitSyntheticEvent(const InputEvent &event)
-{
-    m_ignoreEventsFromSource = true;
-    doEmitSyntheticEvent(event);
-    m_ignoreEventsFromSource = false;
+    return synthetic;
 }
 
 bool Input::gestureHoldBegin(InputDevice &sender, uint32_t fingerCount)
@@ -155,9 +143,9 @@ bool Input::gestureHoldBegin(InputDevice &sender, uint32_t fingerCount)
         return false;
     }
 
-    GestureHoldBeginEvent event(sender);
-    event.setFingerCount(fingerCount);
-    return processEventInternal(event);
+    const auto event = std::make_shared<GestureHoldBeginEvent>(sender);
+    event->setFingerCount(fingerCount);
+    return processEventInternal(*event);
 }
 
 bool Input::gestureHoldEnd(InputDevice &sender, bool cancelled)
@@ -166,9 +154,9 @@ bool Input::gestureHoldEnd(InputDevice &sender, bool cancelled)
         return false;
     }
 
-    GestureHoldEndEvent event(sender);
-    event.setCancelled(cancelled);
-    return processEventInternal(event);
+    const auto event = std::make_shared<GestureHoldEndEvent>(sender);
+    event->setCancelled(cancelled);
+    return processEventInternal(*event);
 }
 
 bool Input::gestureSwipeBegin(InputDevice &sender, uint32_t fingerCount)
@@ -177,9 +165,9 @@ bool Input::gestureSwipeBegin(InputDevice &sender, uint32_t fingerCount)
         return false;
     }
 
-    GestureSwipeBeginEvent event(sender);
-    event.setFingerCount(fingerCount);
-    return processEventInternal(event);
+    const auto event = std::make_shared<GestureSwipeBeginEvent>(sender);
+    event->setFingerCount(fingerCount);
+    return processEventInternal(*event);
 }
 
 bool Input::gestureSwipeUpdate(InputDevice &sender, QPointF delta, QPointF deltaUnaccelerated)
@@ -188,10 +176,10 @@ bool Input::gestureSwipeUpdate(InputDevice &sender, QPointF delta, QPointF delta
         return false;
     }
 
-    GestureSwipeUpdateEvent event(sender);
-    event.setDelta(delta);
-    event.setDeltaUnaccelerated(deltaUnaccelerated);
-    return processEventInternal(event);
+    const auto event = std::make_shared<GestureSwipeUpdateEvent>(sender);
+    event->setDelta(delta);
+    event->setDeltaUnaccelerated(deltaUnaccelerated);
+    return processEventInternal(*event);
 }
 
 bool Input::gestureSwipeEnd(InputDevice &sender, bool cancelled)
@@ -200,9 +188,9 @@ bool Input::gestureSwipeEnd(InputDevice &sender, bool cancelled)
         return false;
     }
 
-    GestureSwipeEndEvent event(sender);
-    event.setCancelled(cancelled);
-    return processEventInternal(event);
+    const auto event = std::make_shared<GestureSwipeEndEvent>(sender);
+    event->setCancelled(cancelled);
+    return processEventInternal(*event);
 }
 
 bool Input::keyboardKey(InputDevice &sender, uint32_t key, KeyboardKeyState state)
@@ -211,10 +199,10 @@ bool Input::keyboardKey(InputDevice &sender, uint32_t key, KeyboardKeyState stat
         return false;
     }
 
-    KeyboardKeyEvent event(sender);
-    event.setKey(key);
-    event.setState(state);
-    return processEventInternal(event);
+    const auto event = std::make_shared<KeyboardKeyEvent>(sender);
+    event->setKey(key);
+    event->setState(state);
+    return processEventInternal(*event);
 }
 
 bool Input::pointerButton(InputDevice &sender, uint32_t button, bool state)
@@ -223,10 +211,10 @@ bool Input::pointerButton(InputDevice &sender, uint32_t button, bool state)
         return false;
     }
 
-    PointerButtonEvent event(sender);
-    event.setButton(button);
-    event.setState(state);
-    return processEventInternal(event);
+    const auto event = std::make_shared<PointerButtonEvent>(sender);
+    event->setButton(button);
+    event->setState(state);
+    return processEventInternal(*event);
 }
 
 bool Input::pointerFrame(InputDevice &sender)
@@ -235,8 +223,8 @@ bool Input::pointerFrame(InputDevice &sender)
         return false;
     }
 
-    PointerFrameEvent event(sender);
-    return processEventInternal(event);
+    const auto event = std::make_shared<PointerFrameEvent>(sender);
+    return processEventInternal(*event);
 }
 
 bool Input::pointerMotion(InputDevice &sender, QPointF delta, QPointF deltaUnaccelerated)
@@ -245,10 +233,10 @@ bool Input::pointerMotion(InputDevice &sender, QPointF delta, QPointF deltaUnacc
         return false;
     }
 
-    PointerMotionEvent event(sender);
-    event.setDelta(std::move(delta));
-    event.setDeltaUnaccelerated(std::move(delta));
-    return processEventInternal(event);
+    const auto event = std::make_shared<PointerMotionEvent>(sender);
+    event->setDelta(std::move(delta));
+    event->setDeltaUnaccelerated(std::move(delta));
+    return processEventInternal(*event);
 }
 
 bool Input::pointerScrollContinuous(InputDevice &sender, QPointF delta)
@@ -257,9 +245,9 @@ bool Input::pointerScrollContinuous(InputDevice &sender, QPointF delta)
         return false;
     }
 
-    PointerScrollContinuousEvent event(sender);
-    event.setDelta(delta);
-    return processEventInternal(event);
+    const auto event = std::make_shared<PointerScrollContinuousEvent>(sender);
+    event->setDelta(delta);
+    return processEventInternal(*event);
 }
 
 bool Input::pointerScrollFinger(InputDevice &sender, QPointF delta)
@@ -268,9 +256,9 @@ bool Input::pointerScrollFinger(InputDevice &sender, QPointF delta)
         return false;
     }
 
-    PointerScrollFingerEvent event(sender);
-    event.setDelta(delta);
-    return processEventInternal(event);
+    const auto event = std::make_shared<PointerScrollFingerEvent>(sender);
+    event->setDelta(delta);
+    return processEventInternal(*event);
 }
 
 bool Input::pointerScrollWheel(InputDevice &sender, QPointF delta, QPointF deltaV120)
@@ -279,10 +267,10 @@ bool Input::pointerScrollWheel(InputDevice &sender, QPointF delta, QPointF delta
         return false;
     }
 
-    PointerScrollWheelEvent event(sender);
-    event.setDelta(delta);
-    event.setDeltaV120(deltaV120);
-    return processEventInternal(event);
+    const auto event = std::make_shared<PointerScrollWheelEvent>(sender);
+    event->setDelta(delta);
+    event->setDeltaV120(deltaV120);
+    return processEventInternal(*event);
 }
 
 }

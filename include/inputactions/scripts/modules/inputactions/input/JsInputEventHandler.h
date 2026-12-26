@@ -18,6 +18,7 @@ class JsGestureSwipeBeginEvent;
 class JsGestureSwipeUpdateEvent;
 class JsGestureSwipeEndEvent;
 class JsInput;
+class JsInputEvent;
 class JsInputEventContext;
 class JsKeyboardKeyEvent;
 class JsPointerButtonEvent;
@@ -36,39 +37,24 @@ public:
 
     void initialize();
 
-    bool acceptsEvent(const InputEvent &event) override;
+    void gestureHoldBegin(GestureHoldBeginEvent &event, InputEventContext &context) override;
+    void gestureHoldEnd(GestureHoldEndEvent &event, InputEventContext &context) override;
 
-    void gestureHoldBegin(const GestureHoldBeginEvent &event, InputEventContext &context) override;
-    void gestureHoldEnd(const GestureHoldEndEvent &event, InputEventContext &context) override;
+    void gestureSwipeBegin(GestureSwipeBeginEvent &event, InputEventContext &context) override;
+    void gestureSwipeUpdate(GestureSwipeUpdateEvent &event, InputEventContext &context) override;
+    void gestureSwipeEnd(GestureSwipeEndEvent &event, InputEventContext &context) override;
 
-    void gestureSwipeBegin(const GestureSwipeBeginEvent &event, InputEventContext &context) override;
-    void gestureSwipeUpdate(const GestureSwipeUpdateEvent &event, InputEventContext &context) override;
-    void gestureSwipeEnd(const GestureSwipeEndEvent &event, InputEventContext &context) override;
+    void keyboardKey(KeyboardKeyEvent &event, InputEventContext &context) override;
 
-    void keyboardKey(const KeyboardKeyEvent &event, InputEventContext &context) override;
-
-    void pointerButton(const PointerButtonEvent &event, InputEventContext &context) override;
-    void pointerFrame(const PointerFrameEvent &event, InputEventContext &context) override;
-    void pointerMotion(const PointerMotionEvent &event, InputEventContext &context) override;
-    void pointerScrollContinuous(const PointerScrollContinuousEvent &event, InputEventContext &context) override;
-    void pointerScrollFinger(const PointerScrollFingerEvent &event, InputEventContext &context) override;
-    void pointerScrollWheel(const PointerScrollWheelEvent &event, InputEventContext &context) override;
+    void pointerButton(PointerButtonEvent &event, InputEventContext &context) override;
+    void pointerFrame(PointerFrameEvent &event, InputEventContext &context) override;
+    void pointerMotion(PointerMotionEvent &event, InputEventContext &context) override;
+    void pointerScrollContinuous(PointerScrollContinuousEvent &event, InputEventContext &context) override;
+    void pointerScrollFinger(PointerScrollFingerEvent &event, InputEventContext &context) override;
+    void pointerScrollWheel(PointerScrollWheelEvent &event, InputEventContext &context) override;
 
 private:
     QJSValue m_object;
-    std::function<bool(const InputEvent &)> m_acceptsEventHandler;
-    std::function<void(const JsGestureHoldBeginEvent &, JsInputEventContext &)> m_gestureHoldBegin;
-    std::function<void(const JsGestureHoldEndEvent &, JsInputEventContext &)> m_gestureHoldEnd;
-    std::function<void(const JsGestureSwipeBeginEvent &, JsInputEventContext &)> m_gestureSwipeBegin;
-    std::function<void(const JsGestureSwipeUpdateEvent &, JsInputEventContext &)> m_gestureSwipeUpdate;
-    std::function<void(const JsGestureSwipeEndEvent &, JsInputEventContext &)> m_gestureSwipeEnd;
-    std::function<void(const JsKeyboardKeyEvent &, JsInputEventContext &)> m_keyboardKeyHandler;
-    std::function<void(const JsPointerButtonEvent &, JsInputEventContext &)> m_pointerButtonHandler;
-    std::function<void(const JsPointerFrameEvent &, JsInputEventContext &)> m_pointerFrameHandler;
-    std::function<void(const JsPointerMotionEvent &, JsInputEventContext &)> m_pointerMotionHandler;
-    std::function<void(const JsPointerScrollContinuousEvent &, JsInputEventContext &)> m_pointerScrollContinuousHandler;
-    std::function<void(const JsPointerScrollFingerEvent &, JsInputEventContext &)> m_pointerScrollFingerHandler;
-    std::function<void(const JsPointerScrollWheelEvent &, JsInputEventContext &)> m_pointerScrollWheelHandler;
 
     JsInput &m_input;
     Andromeda::Engine &m_engine;

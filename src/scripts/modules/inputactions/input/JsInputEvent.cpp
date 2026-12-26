@@ -30,20 +30,15 @@ void JsInputEvent::setSender(QJSValue value)
     m_sender = sender;
 }
 
-JsKeyboardKeyEvent::JsKeyboardKeyEvent()
-    : JsInputEvent({}, {})
-{
-}
-
 JsKeyboardKeyEvent::JsKeyboardKeyEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
 }
 
-JsKeyboardKeyEvent::JsKeyboardKeyEvent(KeyboardKeyEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsKeyboardKeyEvent::JsKeyboardKeyEvent(Andromeda::CopyOnDeleteRef<KeyboardKeyEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
-    , m_wrappee(std::move(wrappee))
+    , m_wrappee(wrappee)
 {
 }
 
@@ -67,20 +62,15 @@ void JsKeyboardKeyEvent::setState(KeyboardKeyState value)
     m_wrappee->setState(value);
 }
 
-JsGestureHoldBeginEvent::JsGestureHoldBeginEvent()
-    : JsInputEvent({}, {})
-{
-}
-
 JsGestureHoldBeginEvent::JsGestureHoldBeginEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
 }
 
-JsGestureHoldBeginEvent::JsGestureHoldBeginEvent(GestureHoldBeginEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsGestureHoldBeginEvent::JsGestureHoldBeginEvent(Andromeda::CopyOnDeleteRef<GestureHoldBeginEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
-    , m_wrappee(std::move(wrappee))
+    , m_wrappee(wrappee)
 {
 }
 
@@ -94,20 +84,15 @@ void JsGestureHoldBeginEvent::setFingerCount(uint32_t value)
     m_wrappee->setFingerCount(value);
 }
 
-JsGestureHoldEndEvent::JsGestureHoldEndEvent()
-    : JsInputEvent({}, {})
-{
-}
-
 JsGestureHoldEndEvent::JsGestureHoldEndEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
 }
 
-JsGestureHoldEndEvent::JsGestureHoldEndEvent(GestureHoldEndEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsGestureHoldEndEvent::JsGestureHoldEndEvent(Andromeda::CopyOnDeleteRef<GestureHoldEndEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
-    , m_wrappee(std::move(wrappee))
+    , m_wrappee(wrappee)
 {
 }
 
@@ -121,20 +106,15 @@ void JsGestureHoldEndEvent::setCancelled(bool value)
     m_wrappee->setCancelled(value);
 }
 
-JsGestureSwipeBeginEvent::JsGestureSwipeBeginEvent()
-    : JsInputEvent({}, {})
-{
-}
-
 JsGestureSwipeBeginEvent::JsGestureSwipeBeginEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
 }
 
-JsGestureSwipeBeginEvent::JsGestureSwipeBeginEvent(GestureSwipeBeginEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsGestureSwipeBeginEvent::JsGestureSwipeBeginEvent(Andromeda::CopyOnDeleteRef<GestureSwipeBeginEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
-    , m_wrappee(std::move(wrappee))
+    , m_wrappee(wrappee)
 {
 }
 
@@ -148,29 +128,29 @@ void JsGestureSwipeBeginEvent::setFingerCount(uint32_t value)
     m_wrappee->setFingerCount(value);
 }
 
-JsGestureSwipeUpdateEvent::JsGestureSwipeUpdateEvent()
-    : JsInputEvent({}, {})
-{
-}
-
 JsGestureSwipeUpdateEvent::JsGestureSwipeUpdateEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
-    setupPointWrappers();
+    setupPointProxies();
 }
 
-JsGestureSwipeUpdateEvent::JsGestureSwipeUpdateEvent(GestureSwipeUpdateEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsGestureSwipeUpdateEvent::JsGestureSwipeUpdateEvent(Andromeda::CopyOnDeleteRef<GestureSwipeUpdateEvent> wrappee, JsInputDevice *sender,
+                                                     Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
     , m_wrappee(wrappee)
 {
-    setupPointWrappers();
+    setupPointProxies();
 }
 
-JsGestureSwipeUpdateEvent::JsGestureSwipeUpdateEvent(const JsGestureSwipeUpdateEvent &other)
-    : JsGestureSwipeUpdateEvent()
+void JsGestureSwipeUpdateEvent::setupPointProxies()
 {
-    *this = other;
+    m_delta = JsPoint::proxy([this]() -> QPointF & {
+        return m_wrappee->deltaRef();
+    });
+    m_deltaUnaccelerated = JsPoint::proxy([this]() -> QPointF & {
+        return m_wrappee->deltaUnacceleratedRef();
+    });
 }
 
 JsPoint JsGestureSwipeUpdateEvent::delta() const
@@ -195,34 +175,15 @@ void JsGestureSwipeUpdateEvent::setDeltaUnaccelerated(JsPoint value)
     m_deltaUnaccelerated.setY(value.y());
 }
 
-void JsGestureSwipeUpdateEvent::setupPointWrappers()
-{
-    m_delta = JsPoint::wrap(m_wrappee->deltaRef());
-    m_deltaUnaccelerated = JsPoint::wrap(m_wrappee->deltaUnacceleratedRef());
-}
-
-JsGestureSwipeUpdateEvent &JsGestureSwipeUpdateEvent::operator=(const JsGestureSwipeUpdateEvent &other)
-{
-    *static_cast<JsInputEvent *>(this) = other;
-    m_wrappee = other.m_wrappee;
-    setupPointWrappers();
-    return *this;
-}
-
-JsGestureSwipeEndEvent::JsGestureSwipeEndEvent()
-    : JsInputEvent({}, {})
-{
-}
-
 JsGestureSwipeEndEvent::JsGestureSwipeEndEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
 }
 
-JsGestureSwipeEndEvent::JsGestureSwipeEndEvent(GestureSwipeEndEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsGestureSwipeEndEvent::JsGestureSwipeEndEvent(Andromeda::CopyOnDeleteRef<GestureSwipeEndEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
-    , m_wrappee(std::move(wrappee))
+    , m_wrappee(wrappee)
 {
 }
 
@@ -236,20 +197,15 @@ void JsGestureSwipeEndEvent::setCancelled(bool value)
     m_wrappee->setCancelled(value);
 }
 
-JsPointerButtonEvent::JsPointerButtonEvent()
-    : JsInputEvent({}, {})
-{
-}
-
 JsPointerButtonEvent::JsPointerButtonEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
 }
 
-JsPointerButtonEvent::JsPointerButtonEvent(PointerButtonEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsPointerButtonEvent::JsPointerButtonEvent(Andromeda::CopyOnDeleteRef<PointerButtonEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
-    , m_wrappee(std::move(wrappee))
+    , m_wrappee(wrappee)
 {
 }
 
@@ -273,29 +229,18 @@ void JsPointerButtonEvent::setState(bool value)
     m_wrappee->setState(value);
 }
 
-JsPointerMotionEvent::JsPointerMotionEvent()
-    : JsInputEvent({}, {})
-{
-}
-
 JsPointerMotionEvent::JsPointerMotionEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
-    setupPointWrappers();
+    setupPointProxies();
 }
 
-JsPointerMotionEvent::JsPointerMotionEvent(PointerMotionEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsPointerMotionEvent::JsPointerMotionEvent(Andromeda::CopyOnDeleteRef<PointerMotionEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
     , m_wrappee(wrappee)
 {
-    setupPointWrappers();
-}
-
-JsPointerMotionEvent::JsPointerMotionEvent(const JsPointerMotionEvent &other)
-    : JsPointerMotionEvent()
-{
-    *this = other;
+    setupPointProxies();
 }
 
 JsPoint JsPointerMotionEvent::delta() const
@@ -320,23 +265,14 @@ void JsPointerMotionEvent::setDeltaUnaccelerated(JsPoint value)
     m_deltaUnaccelerated.setY(value.y());
 }
 
-void JsPointerMotionEvent::setupPointWrappers()
+void JsPointerMotionEvent::setupPointProxies()
 {
-    m_delta = JsPoint::wrap(m_wrappee->deltaRef());
-    m_deltaUnaccelerated = JsPoint::wrap(m_wrappee->deltaUnacceleratedRef());
-}
-
-JsPointerMotionEvent &JsPointerMotionEvent::operator=(const JsPointerMotionEvent &other)
-{
-    *static_cast<JsInputEvent *>(this) = other;
-    m_wrappee = other.m_wrappee;
-    setupPointWrappers();
-    return *this;
-}
-
-JsPointerFrameEvent::JsPointerFrameEvent()
-    : JsInputEvent({}, {})
-{
+    m_delta = JsPoint::proxy([this]() -> QPointF & {
+        return m_wrappee->deltaRef();
+    });
+    m_deltaUnaccelerated = JsPoint::proxy([this]() -> QPointF & {
+        return m_wrappee->deltaUnacceleratedRef();
+    });
 }
 
 JsPointerFrameEvent::JsPointerFrameEvent(JsInputDevice *sender, Andromeda::Engine *engine)
@@ -345,14 +281,9 @@ JsPointerFrameEvent::JsPointerFrameEvent(JsInputDevice *sender, Andromeda::Engin
 {
 }
 
-JsPointerFrameEvent::JsPointerFrameEvent(PointerFrameEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsPointerFrameEvent::JsPointerFrameEvent(Andromeda::CopyOnDeleteRef<PointerFrameEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
-    , m_wrappee(std::move(wrappee))
-{
-}
-
-JsPointerScrollContinuousEvent::JsPointerScrollContinuousEvent()
-    : JsInputEvent({}, {})
+    , m_wrappee(wrappee)
 {
 }
 
@@ -360,20 +291,15 @@ JsPointerScrollContinuousEvent::JsPointerScrollContinuousEvent(JsInputDevice *se
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
-    setupPointWrappers();
+    setupPointProxies();
 }
 
-JsPointerScrollContinuousEvent::JsPointerScrollContinuousEvent(PointerScrollContinuousEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsPointerScrollContinuousEvent::JsPointerScrollContinuousEvent(Andromeda::CopyOnDeleteRef<PointerScrollContinuousEvent> wrappee, JsInputDevice *sender,
+                                                               Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
     , m_wrappee(wrappee)
 {
-    setupPointWrappers();
-}
-
-JsPointerScrollContinuousEvent::JsPointerScrollContinuousEvent(const JsPointerScrollContinuousEvent &other)
-    : JsPointerScrollContinuousEvent()
-{
-    *this = other;
+    setupPointProxies();
 }
 
 JsPoint JsPointerScrollContinuousEvent::delta() const
@@ -387,42 +313,26 @@ void JsPointerScrollContinuousEvent::setDelta(JsPoint value)
     m_delta.setY(value.y());
 }
 
-void JsPointerScrollContinuousEvent::setupPointWrappers()
+void JsPointerScrollContinuousEvent::setupPointProxies()
 {
-    m_delta = JsPoint::wrap(m_wrappee->deltaRef());
-}
-
-JsPointerScrollContinuousEvent &JsPointerScrollContinuousEvent::operator=(const JsPointerScrollContinuousEvent &other)
-{
-    *static_cast<JsInputEvent *>(this) = other;
-    m_wrappee = other.m_wrappee;
-    setupPointWrappers();
-    return *this;
-}
-
-JsPointerScrollFingerEvent::JsPointerScrollFingerEvent()
-    : JsInputEvent({}, {})
-{
+    m_delta = JsPoint::proxy([this]() -> QPointF & {
+        return m_wrappee->deltaRef();
+    });
 }
 
 JsPointerScrollFingerEvent::JsPointerScrollFingerEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
-    setupPointWrappers();
+    setupPointProxies();
 }
 
-JsPointerScrollFingerEvent::JsPointerScrollFingerEvent(PointerScrollFingerEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsPointerScrollFingerEvent::JsPointerScrollFingerEvent(Andromeda::CopyOnDeleteRef<PointerScrollFingerEvent> wrappee, JsInputDevice *sender,
+                                                       Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
     , m_wrappee(wrappee)
 {
-    setupPointWrappers();
-}
-
-JsPointerScrollFingerEvent::JsPointerScrollFingerEvent(const JsPointerScrollFingerEvent &other)
-    : JsPointerScrollFingerEvent()
-{
-    *this = other;
+    setupPointProxies();
 }
 
 JsPoint JsPointerScrollFingerEvent::delta() const
@@ -436,42 +346,26 @@ void JsPointerScrollFingerEvent::setDelta(JsPoint value)
     m_delta.setY(value.y());
 }
 
-void JsPointerScrollFingerEvent::setupPointWrappers()
+void JsPointerScrollFingerEvent::setupPointProxies()
 {
-    m_delta = JsPoint::wrap(m_wrappee->deltaRef());
-}
-
-JsPointerScrollFingerEvent &JsPointerScrollFingerEvent::operator=(const JsPointerScrollFingerEvent &other)
-{
-    *static_cast<JsInputEvent *>(this) = other;
-    m_wrappee = other.m_wrappee;
-    setupPointWrappers();
-    return *this;
-}
-
-JsPointerScrollWheelEvent::JsPointerScrollWheelEvent()
-    : JsInputEvent({}, {})
-{
+    m_delta = JsPoint::proxy([this]() -> QPointF & {
+        return m_wrappee->deltaRef();
+    });
 }
 
 JsPointerScrollWheelEvent::JsPointerScrollWheelEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())
 {
-    setupPointWrappers();
+    setupPointProxies();
 }
 
-JsPointerScrollWheelEvent::JsPointerScrollWheelEvent(PointerScrollWheelEvent wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+JsPointerScrollWheelEvent::JsPointerScrollWheelEvent(Andromeda::CopyOnDeleteRef<PointerScrollWheelEvent> wrappee, JsInputDevice *sender,
+                                                     Andromeda::Engine &engine)
     : JsInputEvent(sender, &engine)
     , m_wrappee(wrappee)
 {
-    setupPointWrappers();
-}
-
-JsPointerScrollWheelEvent::JsPointerScrollWheelEvent(const JsPointerScrollWheelEvent &other)
-    : JsPointerScrollWheelEvent()
-{
-    *this = other;
+    setupPointProxies();
 }
 
 JsPoint JsPointerScrollWheelEvent::delta() const
@@ -496,18 +390,14 @@ void JsPointerScrollWheelEvent::setDeltaV120(JsPoint value)
     m_deltaV120.setY(value.y());
 }
 
-void JsPointerScrollWheelEvent::setupPointWrappers()
+void JsPointerScrollWheelEvent::setupPointProxies()
 {
-    m_delta = JsPoint::wrap(m_wrappee->deltaRef());
-    m_deltaV120 = JsPoint::wrap(m_wrappee->deltaV120Ref());
-}
-
-JsPointerScrollWheelEvent &JsPointerScrollWheelEvent::operator=(const JsPointerScrollWheelEvent &other)
-{
-    *static_cast<JsInputEvent *>(this) = other;
-    m_wrappee = other.m_wrappee;
-    setupPointWrappers();
-    return *this;
+    m_delta = JsPoint::proxy([this]() -> QPointF & {
+        return m_wrappee->deltaRef();
+    });
+    m_deltaV120 = JsPoint::proxy([this]() -> QPointF & {
+        return m_wrappee->deltaV120Ref();
+    });
 }
 
 }

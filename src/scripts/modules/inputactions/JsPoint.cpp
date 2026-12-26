@@ -13,10 +13,10 @@ JsPoint::JsPoint(QPointF point)
 {
 }
 
-JsPoint JsPoint::wrap(QPointF &point)
+JsPoint JsPoint::proxy(std::function<QPointF &()> point)
 {
     JsPoint result;
-    result.m_point = &point;
+    result.m_point = point;
     return result;
 }
 
@@ -56,8 +56,8 @@ QPointF &JsPoint::point()
     return std::visit(overloads{[](QPointF &point) -> QPointF & {
                                     return point;
                                 },
-                                [](QPointF *point) -> QPointF & {
-                                    return *point;
+                                [](std::function<QPointF &()> func) -> QPointF & {
+                                    return func();
                                 }},
                       m_point);
 }
@@ -67,8 +67,8 @@ const QPointF &JsPoint::point() const
     return std::visit(overloads{[](const QPointF &point) -> const QPointF & {
                                     return point;
                                 },
-                                [](const QPointF *point) -> const QPointF & {
-                                    return *point;
+                                [](std::function<QPointF &()> func) -> const QPointF & {
+                                    return func();
                                 }},
                       m_point);
 }

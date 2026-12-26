@@ -27,7 +27,14 @@ declare module "inputactions" {
          */
         uninstallInputEventHandler(handler: InputEventHandler): void;
 
-        processEvent(event: InputEvent, start: InputEventHandler | undefined, skipOne: boolean | undefined): void;
+        /**
+         * Emits the specified input event without sending it through the handler chain.
+         */
+        emitEvent(event: InputEvent): void;
+        /**
+         * Sends the specified input event through the handler chain then emits it if not blocked.
+         */
+        processEvent(event: InputEvent): void;
     }
 
     interface InputDevice {
@@ -69,41 +76,26 @@ declare module "inputactions" {
 
     interface InputEventContext {
         /**
-         * Whether to block this event from being processed by further handlers in the chain as well as the compositor.
+         * Whether to block the event, preventing it from reaching the next handler. Changing this property after the event handler function has returned has
+         * no effect.
          */
         block: boolean;
         /**
-         * Whether this is an artificially-created input event that did not originate from an input device. Synthetic event processing slightly differs from normal
-         * event processing, see {@link InputEventHandler} for more information.
+         * Whether this is an artificial input event that did not originate from an input device. Real events which had their properties modified also count as
+         * synthetic.
          */
         readonly synthetic: boolean;
 
         /**
-         * Emits a synthetic input event starting from the next InputEventHandler in the chain. Synthetic event processing slightly differs from normal event
-         * processing, see {@link InputEventHandler} for more information.
+         * Sends the specified input event through the handler chain starting from the next handler, then emits the event if not blocked.
+         *
+         * If the InputEventHandler is no longer installed, this method does nothing.
          */
-        emit(event: InputEvent): void;
+        processEvent(event: InputEvent): void;
     }
 
     /**
-     * Processes, filters and emits input events.
-     *
-     * Events are provided to handlers by value, any changes to their properties have no effect and will not be visible to further handlers. To modify an event,
-     * block it by setting {@link InputEventContext.block} to true, change its properties (or create a new event) then emit it with {@link InputEventContext.emit}.
-     *
-     * Normal input event processing:
-     *     - [Compositor] initial processing, usually without side effects
-     *     - [InputActions²] send the event through the InputEventHandler chain and optionally block the event here
-     *     - [Compositor] further processing (e.g. global shortcuts), the event may be blocked here as well
-     *     - [Compositor] forward the event to the focused application
-     *
-     * Synthetic input event processing:
-     *     - [InputActions²] send the event through the InputEventHandler chain (not necessarily starting from the first handler) and optionally block the event
-     *                       here
-     *     - [InputActions²] convert the synthetic event to a compositor event and emit it
-     *     - [Compositor] initial processing, usually without side effects
-     *     - [Compositor] further processing (e.g. global shortcuts), the event may be blocked here as well
-     *     - [Compositor] forward the event to the focused application
+     * Processes, filters and emits input events. Events may be modified by simply changing their properties.
      */
     class InputEventHandler {
         /**
@@ -113,6 +105,12 @@ declare module "inputactions" {
         protected set position(value: number);
 
         protected constructor();
+
+        /**
+         * Generic method called for all events.
+         * @returns Whether to call the specialized event method. Default: true
+         */
+        event?(event: InputEvent, context: InputEventContext): boolean;
 
         gestureHoldBegin?(event: GestureHoldBeginEvent, context: InputEventContext): void;
         gestureHoldEnd?(event: GestureHoldEndEvent, context: InputEventContext): void;
@@ -201,13 +199,7 @@ declare module "inputactions" {
     }
 
     class PointerMotionEvent extends InputEvent {
-        /**
-         * This property always returns the same object instance. Assigning a new value will not replace the instance, but only update its properties.
-         */
         delta: Point;
-        /**
-         * This property always returns the same object instance. Assigning a new value will not replace the instance, but only update its properties.
-         */
         deltaUnaccelerated: Point;
 
         constructor(sender: InputDevice);

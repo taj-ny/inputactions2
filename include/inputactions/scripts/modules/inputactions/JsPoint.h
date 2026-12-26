@@ -20,7 +20,7 @@ public:
     Q_INVOKABLE JsPoint(double x, double y);
     JsPoint(QPointF point);
 
-    static JsPoint wrap(QPointF &point);
+    static JsPoint proxy(std::function<QPointF &()> point);
 
     double x() const;
     void setX(double value);
@@ -34,7 +34,7 @@ private:
     QPointF &point();
     const QPointF &point() const;
 
-    std::variant<QPointF, QPointF *> m_point;
+    std::variant<QPointF, std::function<QPointF &()>> m_point;
 };
 
 }

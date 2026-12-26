@@ -11,11 +11,12 @@ SyntheticInputEventEmitter::SyntheticInputEventEmitter(Input &input)
     setPosition(UINT32_MAX);
 }
 
-void SyntheticInputEventEmitter::event(const InputEvent &event, InputEventContext &context)
+bool SyntheticInputEventEmitter::event(InputEvent &event, InputEventContext &context)
 {
     if (context.synthetic()) {
-        m_input.emitSyntheticEvent(event);
+        m_input.emitEvent(event);
     }
+    return false;
 }
 
 }

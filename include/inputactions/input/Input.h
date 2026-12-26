@@ -29,8 +29,14 @@ public:
     void installInputEventHandler(InputEventHandler &handler);
     void uninstallInputEventHandler(InputEventHandler &handler);
 
-    void processEvent(const InputEvent &event, InputEventHandler *start = {}, bool omitStart = true);
-    void emitSyntheticEvent(const InputEvent &event);
+    /**
+     * Emits the specified input event without sending it through the handler chain.
+     */
+    void emitEvent(const InputEvent &event);
+    /**
+     * Sends the specified input event through the handler chain then emits it if not blocked.
+     */
+    void processEvent(const InputEvent &event);
 
     /**
      * Detects and adds devices.
@@ -75,13 +81,15 @@ protected:
     void removeDevice(InputDevice &device);
 
 private:
-    bool processEventInternal(const InputEvent &event, bool synthetic = false, InputEventHandler *start = {}, bool skipOne = false);
+    bool processEventInternal(const InputEvent &event, bool synthetic = false, InputEventHandler *start = {}, bool skipOne = true);
 
     bool m_initialized{};
     bool m_ignoreEventsFromSource{};
     std::vector<InputEventHandler *> m_eventHandlerChain;
     std::vector<InputDevice *> m_devices;
     std::unique_ptr<SyntheticInputEventEmitter> m_syntheticInputEventEmitter;
+
+    friend class InputEventContext;
 };
 
 }

@@ -1,6 +1,9 @@
 #pragma once
 
+#include <QJSValue>
 #include <QObject>
+#include <andromeda/memory/CopyOnDeleteRef.h>
+#include <inputactions/input/InputEventContext.h>
 #include <inputactions/inputactions_export.h>
 
 namespace Andromeda
@@ -11,7 +14,7 @@ class Engine;
 namespace InputActions
 {
 
-class InputEventContext;
+class JsInputEvent;
 
 class INPUTACTIONS_EXPORT JsInputEventContext : public QObject
 {
@@ -21,7 +24,7 @@ class INPUTACTIONS_EXPORT JsInputEventContext : public QObject
     Q_PROPERTY(bool synthetic READ synthetic)
 
 public:
-    JsInputEventContext(InputEventContext &wrappee, Andromeda::Engine &engine);
+    JsInputEventContext(Andromeda::CopyOnDeleteRef<InputEventContext> wrappee, Andromeda::Engine &engine);
     ~JsInputEventContext();
 
     bool block() const;
@@ -29,12 +32,10 @@ public:
 
     bool synthetic() const;
 
-    void invalidate();
+    Q_INVOKABLE void processEvent(JsInputEvent *event);
 
 private:
-    bool ensureObjectIsValid() const;
-
-    InputEventContext *m_wrappee;
+    Andromeda::CopyOnDeleteRef<InputEventContext> m_wrappee;
     Andromeda::Engine &m_engine;
 };
 
