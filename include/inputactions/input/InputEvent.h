@@ -38,7 +38,7 @@ public:
     bool operator==(const GestureHoldBeginEvent &) const = default;
 
 private:
-    uint32_t m_fingerCount;
+    uint32_t m_fingerCount{};
 };
 
 class INPUTACTIONS_EXPORT GestureHoldEndEvent : public InputEvent
@@ -55,6 +55,57 @@ private:
     bool m_cancelled{};
 };
 
+class INPUTACTIONS_EXPORT GesturePinchBeginEvent : public InputEvent
+{
+public:
+    GesturePinchBeginEvent(InputDevice &sender);
+
+    uint32_t fingerCount() const { return m_fingerCount; }
+    void setFingerCount(uint32_t value) { m_fingerCount = value; }
+
+    bool operator==(const GesturePinchBeginEvent &) const = default;
+
+private:
+    uint32_t m_fingerCount{};
+};
+
+class INPUTACTIONS_EXPORT GesturePinchUpdateEvent : public InputEvent
+{
+public:
+    GesturePinchUpdateEvent(InputDevice &sender);
+
+    double angleDelta() const { return m_angleDelta; }
+    void setAngleDelta(double value) { m_angleDelta = value; }
+
+    QPointF delta() const { return m_delta; }
+    QPointF &deltaRef() { return m_delta; }
+    void setDelta(QPointF value) { m_delta = value; }
+
+    double scale() const { return m_scale; }
+    void setScale(double value) { m_scale = value; }
+
+    bool operator==(const GesturePinchUpdateEvent &) const = default;
+
+private:
+    double m_angleDelta{};
+    QPointF m_delta;
+    double m_scale{};
+};
+
+class INPUTACTIONS_EXPORT GesturePinchEndEvent : public InputEvent
+{
+public:
+    GesturePinchEndEvent(InputDevice &sender);
+
+    bool cancelled() const { return m_cancelled; }
+    void setCancelled(bool value) { m_cancelled = value; }
+
+    bool operator==(const GesturePinchEndEvent &) const = default;
+
+private:
+    bool m_cancelled{};
+};
+
 class INPUTACTIONS_EXPORT GestureSwipeBeginEvent : public InputEvent
 {
 public:
@@ -66,7 +117,7 @@ public:
     bool operator==(const GestureSwipeBeginEvent &) const = default;
 
 private:
-    uint32_t m_fingerCount;
+    uint32_t m_fingerCount{};
 };
 
 class INPUTACTIONS_EXPORT GestureSwipeUpdateEvent : public InputEvent

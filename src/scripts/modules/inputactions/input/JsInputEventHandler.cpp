@@ -45,6 +45,9 @@ JsInputEventHandler::JsInputEventHandler(QJSValue object, JsInput &input, Androm
 
 EVENT_HANDLER(gestureHoldBegin, GestureHoldBeginEvent)
 EVENT_HANDLER(gestureHoldEnd, GestureHoldEndEvent)
+EVENT_HANDLER(gesturePinchBegin, GesturePinchBeginEvent)
+EVENT_HANDLER(gesturePinchUpdate, GesturePinchUpdateEvent)
+EVENT_HANDLER(gesturePinchEnd, GesturePinchEndEvent)
 EVENT_HANDLER(gestureSwipeBegin, GestureSwipeBeginEvent)
 EVENT_HANDLER(gestureSwipeUpdate, GestureSwipeUpdateEvent)
 EVENT_HANDLER(gestureSwipeEnd, GestureSwipeEndEvent)

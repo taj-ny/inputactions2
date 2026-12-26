@@ -106,6 +106,103 @@ void JsGestureHoldEndEvent::setCancelled(bool value)
     m_wrappee->setCancelled(value);
 }
 
+JsGesturePinchBeginEvent::JsGesturePinchBeginEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+}
+
+JsGesturePinchBeginEvent::JsGesturePinchBeginEvent(Andromeda::CopyOnDeleteRef<GesturePinchBeginEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(wrappee)
+{
+}
+
+uint32_t JsGesturePinchBeginEvent::fingerCount() const
+{
+    return m_wrappee->fingerCount();
+}
+
+void JsGesturePinchBeginEvent::setFingerCount(uint32_t value)
+{
+    m_wrappee->setFingerCount(value);
+}
+
+JsGesturePinchUpdateEvent::JsGesturePinchUpdateEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+    setupPointProxies();
+}
+
+JsGesturePinchUpdateEvent::JsGesturePinchUpdateEvent(Andromeda::CopyOnDeleteRef<GesturePinchUpdateEvent> wrappee, JsInputDevice *sender,
+                                                     Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(wrappee)
+{
+    setupPointProxies();
+}
+
+void JsGesturePinchUpdateEvent::setupPointProxies()
+{
+    m_delta = JsPoint::proxy([this]() -> QPointF & {
+        return m_wrappee->deltaRef();
+    });
+}
+
+double JsGesturePinchUpdateEvent::angleDelta() const
+{
+    return m_wrappee->angleDelta();
+}
+
+void JsGesturePinchUpdateEvent::setAngleDelta(double value)
+{
+    m_wrappee->setAngleDelta(value);
+}
+
+JsPoint JsGesturePinchUpdateEvent::delta() const
+{
+    return m_delta;
+}
+
+void JsGesturePinchUpdateEvent::setDelta(JsPoint value)
+{
+    m_delta.setX(value.x());
+    m_delta.setY(value.y());
+}
+
+double JsGesturePinchUpdateEvent::scale() const
+{
+    return m_wrappee->scale();
+}
+
+void JsGesturePinchUpdateEvent::setScale(double value)
+{
+    m_wrappee->setScale(value);
+}
+
+JsGesturePinchEndEvent::JsGesturePinchEndEvent(JsInputDevice *sender, Andromeda::Engine *engine)
+    : JsInputEvent(sender, engine)
+    , m_wrappee(sender->wrappee())
+{
+}
+
+JsGesturePinchEndEvent::JsGesturePinchEndEvent(Andromeda::CopyOnDeleteRef<GesturePinchEndEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine)
+    : JsInputEvent(sender, &engine)
+    , m_wrappee(wrappee)
+{
+}
+
+bool JsGesturePinchEndEvent::cancelled() const
+{
+    return m_wrappee->cancelled();
+}
+
+void JsGesturePinchEndEvent::setCancelled(bool value)
+{
+    m_wrappee->setCancelled(value);
+}
+
 JsGestureSwipeBeginEvent::JsGestureSwipeBeginEvent(JsInputDevice *sender, Andromeda::Engine *engine)
     : JsInputEvent(sender, engine)
     , m_wrappee(sender->wrappee())

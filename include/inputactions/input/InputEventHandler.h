@@ -10,6 +10,9 @@ static const uint32_t INPUT_EVENT_HANDLER_DEFAULT_POSITION = 1;
 
 class GestureHoldBeginEvent;
 class GestureHoldEndEvent;
+class GesturePinchBeginEvent;
+class GesturePinchEndEvent;
+class GesturePinchUpdateEvent;
 class GestureSwipeBeginEvent;
 class GestureSwipeEndEvent;
 class GestureSwipeUpdateEvent;
@@ -42,6 +45,10 @@ public:
 
     virtual void gestureHoldBegin(GestureHoldBeginEvent &event, InputEventContext &context) {}
     virtual void gestureHoldEnd(GestureHoldEndEvent &event, InputEventContext &context) {}
+
+    virtual void gesturePinchBegin(GesturePinchBeginEvent &event, InputEventContext &context) {}
+    virtual void gesturePinchUpdate(GesturePinchUpdateEvent &event, InputEventContext &context) {}
+    virtual void gesturePinchEnd(GesturePinchEndEvent &event, InputEventContext &context) {}
 
     virtual void gestureSwipeBegin(GestureSwipeBeginEvent &event, InputEventContext &context) {}
     virtual void gestureSwipeUpdate(GestureSwipeUpdateEvent &event, InputEventContext &context) {}

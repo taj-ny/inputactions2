@@ -93,6 +93,12 @@ bool Input::processEventInternal(const InputEvent &event, bool synthetic, InputE
         caller = MAKE_CALLER(gestureHoldBegin, gestureHoldBeginEvent);
     } else if (const auto *gestureHoldEndEvent = dynamic_cast<const GestureHoldEndEvent *>(&event)) {
         caller = MAKE_CALLER(gestureHoldEnd, gestureHoldEndEvent);
+    } else if (const auto *gesturePinchBeginEvent = dynamic_cast<const GesturePinchBeginEvent *>(&event)) {
+        caller = MAKE_CALLER(gesturePinchBegin, gesturePinchBeginEvent);
+    } else if (const auto *gesturePinchUpdateEvent = dynamic_cast<const GesturePinchUpdateEvent *>(&event)) {
+        caller = MAKE_CALLER(gesturePinchUpdate, gesturePinchUpdateEvent);
+    } else if (const auto *gesturePinchEndEvent = dynamic_cast<const GesturePinchEndEvent *>(&event)) {
+        caller = MAKE_CALLER(gesturePinchEnd, gesturePinchEndEvent);
     } else if (const auto *gestureSwipeBeginEvent = dynamic_cast<const GestureSwipeBeginEvent *>(&event)) {
         caller = MAKE_CALLER(gestureSwipeBegin, gestureSwipeBeginEvent);
     } else if (const auto *gestureSwipeUpdateEvent = dynamic_cast<const GestureSwipeUpdateEvent *>(&event)) {
@@ -157,6 +163,41 @@ bool Input::gestureHoldEnd(InputDevice &sender, bool cancelled)
     }
 
     const auto event = std::make_shared<GestureHoldEndEvent>(sender);
+    event->setCancelled(cancelled);
+    return processEventInternal(*event);
+}
+
+bool Input::gesturePinchBegin(InputDevice &sender, uint32_t fingerCount)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    const auto event = std::make_shared<GesturePinchBeginEvent>(sender);
+    event->setFingerCount(fingerCount);
+    return processEventInternal(*event);
+}
+
+bool Input::gesturePinchUpdate(InputDevice &sender, double angleDelta, QPointF delta, double scale)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    const auto event = std::make_shared<GesturePinchUpdateEvent>(sender);
+    event->setAngleDelta(angleDelta);
+    event->setDelta(delta);
+    event->setScale(scale);
+    return processEventInternal(*event);
+}
+
+bool Input::gesturePinchEnd(InputDevice &sender, bool cancelled)
+{
+    if (m_ignoreEventsFromSource) {
+        return false;
+    }
+
+    const auto event = std::make_shared<GesturePinchEndEvent>(sender);
     event->setCancelled(cancelled);
     return processEventInternal(*event);
 }

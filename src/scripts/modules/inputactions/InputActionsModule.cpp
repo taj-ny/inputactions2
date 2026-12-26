@@ -24,6 +24,9 @@ QJSValue InputActionsModule::create(Input &input, Andromeda::Engine &engine)
 
     self.setProperty("GestureHoldBeginEvent", engine.metaQObject<JsGestureHoldBeginEvent>()->jsValue());
     self.setProperty("GestureHoldEndEvent", engine.metaQObject<JsGestureHoldEndEvent>()->jsValue());
+    self.setProperty("GesturePinchBeginEvent", engine.metaQObject<JsGesturePinchBeginEvent>()->jsValue());
+    self.setProperty("GesturePinchEndEvent", engine.metaQObject<JsGesturePinchEndEvent>()->jsValue());
+    self.setProperty("GesturePinchUpdateEvent", engine.metaQObject<JsGesturePinchUpdateEvent>()->jsValue());
     self.setProperty("GestureSwipeBeginEvent", engine.metaQObject<JsGestureSwipeBeginEvent>()->jsValue());
     self.setProperty("GestureSwipeEndEvent", engine.metaQObject<JsGestureSwipeEndEvent>()->jsValue());
     self.setProperty("GestureSwipeUpdateEvent", engine.metaQObject<JsGestureSwipeUpdateEvent>()->jsValue());

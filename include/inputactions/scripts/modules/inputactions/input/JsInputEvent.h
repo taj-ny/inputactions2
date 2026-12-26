@@ -78,6 +78,78 @@ private:
     Andromeda::CopyOnDeleteRef<GestureHoldEndEvent> m_wrappee;
 };
 
+class INPUTACTIONS_EXPORT JsGesturePinchBeginEvent : public JsInputEvent
+{
+    Q_OBJECT
+
+    Q_PROPERTY(uint32_t fingerCount READ fingerCount WRITE setFingerCount)
+
+public:
+    Q_INVOKABLE JsGesturePinchBeginEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsGesturePinchBeginEvent(Andromeda::CopyOnDeleteRef<GesturePinchBeginEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    uint32_t fingerCount() const;
+    void setFingerCount(uint32_t value);
+
+    InputEvent &wrappee() override { return m_wrappee.value(); }
+    const InputEvent &wrappee() const override { return m_wrappee.value(); }
+
+private:
+    Andromeda::CopyOnDeleteRef<GesturePinchBeginEvent> m_wrappee;
+};
+
+class INPUTACTIONS_EXPORT JsGesturePinchUpdateEvent : public JsInputEvent
+{
+    Q_OBJECT
+
+    Q_PROPERTY(double angleDelta READ angleDelta WRITE setAngleDelta)
+    Q_PROPERTY(JsPoint delta READ delta WRITE setDelta)
+    Q_PROPERTY(double scale READ scale WRITE setScale)
+
+public:
+    Q_INVOKABLE JsGesturePinchUpdateEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsGesturePinchUpdateEvent(Andromeda::CopyOnDeleteRef<GesturePinchUpdateEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    double angleDelta() const;
+    void setAngleDelta(double value);
+
+    JsPoint delta() const;
+    void setDelta(JsPoint value);
+
+    double scale() const;
+    void setScale(double value);
+
+    InputEvent &wrappee() override { return m_wrappee.value(); }
+    const InputEvent &wrappee() const override { return m_wrappee.value(); }
+
+private:
+    void setupPointProxies();
+
+    Andromeda::CopyOnDeleteRef<GesturePinchUpdateEvent> m_wrappee;
+    JsPoint m_delta;
+    JsPoint m_deltaUnaccelerated;
+};
+
+class INPUTACTIONS_EXPORT JsGesturePinchEndEvent : public JsInputEvent
+{
+    Q_OBJECT
+
+    Q_PROPERTY(bool cancelled READ cancelled WRITE setCancelled)
+
+public:
+    Q_INVOKABLE JsGesturePinchEndEvent(JsInputDevice *sender, Andromeda::Engine *engine);
+    JsGesturePinchEndEvent(Andromeda::CopyOnDeleteRef<GesturePinchEndEvent> wrappee, JsInputDevice *sender, Andromeda::Engine &engine);
+
+    bool cancelled() const;
+    void setCancelled(bool value);
+
+    InputEvent &wrappee() override { return m_wrappee.value(); }
+    const InputEvent &wrappee() const override { return m_wrappee.value(); }
+
+private:
+    Andromeda::CopyOnDeleteRef<GesturePinchEndEvent> m_wrappee;
+};
+
 class INPUTACTIONS_EXPORT JsGestureSwipeBeginEvent : public JsInputEvent
 {
     Q_OBJECT

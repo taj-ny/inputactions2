@@ -120,6 +120,10 @@ declare module "inputactions" {
         gestureHoldBegin?(event: GestureHoldBeginEvent, context: InputEventContext): void;
         gestureHoldEnd?(event: GestureHoldEndEvent, context: InputEventContext): void;
 
+        gesturePinchBegin?(event: GesturePinchBeginEvent, context: InputEventContext): void;
+        gesturePinchUpdate?(event: GesturePinchUpdateEvent, context: InputEventContext): void;
+        gesturePinchEnd?(event: GesturePinchEndEvent, context: InputEventContext): void;
+
         gestureSwipeBegin?(event: GestureSwipeBeginEvent, context: InputEventContext): void;
         gestureSwipeUpdate?(event: GestureSwipeUpdateEvent, context: InputEventContext): void;
         gestureSwipeEnd?(event: GestureSwipeEndEvent, context: InputEventContext): void;
@@ -142,6 +146,26 @@ declare module "inputactions" {
     }
 
     class GestureHoldEndEvent extends InputEvent {
+        cancelled: boolean;
+
+        constructor(sender: InputDevice);
+    }
+
+    class GesturePinchBeginEvent extends InputEvent {
+        fingerCount: number;
+
+        constructor(sender: InputDevice);
+    }
+
+    class GesturePinchUpdateEvent extends InputEvent {
+        angleDelta: number;
+        delta: Point;
+        scale: number;
+
+        constructor(sender: InputDevice);
+    }
+
+    class GesturePinchEndEvent extends InputEvent {
         cancelled: boolean;
 
         constructor(sender: InputDevice);

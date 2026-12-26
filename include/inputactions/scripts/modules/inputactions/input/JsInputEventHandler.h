@@ -40,6 +40,10 @@ public:
     void gestureHoldBegin(GestureHoldBeginEvent &event, InputEventContext &context) override;
     void gestureHoldEnd(GestureHoldEndEvent &event, InputEventContext &context) override;
 
+    void gesturePinchBegin(GesturePinchBeginEvent &event, InputEventContext &context) override;
+    void gesturePinchUpdate(GesturePinchUpdateEvent &event, InputEventContext &context) override;
+    void gesturePinchEnd(GesturePinchEndEvent &event, InputEventContext &context) override;
+
     void gestureSwipeBegin(GestureSwipeBeginEvent &event, InputEventContext &context) override;
     void gestureSwipeUpdate(GestureSwipeUpdateEvent &event, InputEventContext &context) override;
     void gestureSwipeEnd(GestureSwipeEndEvent &event, InputEventContext &context) override;

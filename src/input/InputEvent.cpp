@@ -23,6 +23,21 @@ GestureHoldEndEvent::GestureHoldEndEvent(InputDevice &sender)
 {
 }
 
+GesturePinchBeginEvent::GesturePinchBeginEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
+GesturePinchUpdateEvent::GesturePinchUpdateEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
+GesturePinchEndEvent::GesturePinchEndEvent(InputDevice &sender)
+    : InputEvent(sender)
+{
+}
+
 GestureSwipeBeginEvent::GestureSwipeBeginEvent(InputDevice &sender)
     : InputEvent(sender)
 {
